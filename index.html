@@ -3129,7 +3129,7 @@
       if (!AI_BRIDGE_URL || !AI_BRIDGE_URL.startsWith('https://')) return null;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 14000);
+      const timer = setTimeout(() => ctrl.abort(), 30000);
       try {
         const res = await fetch(AI_BRIDGE_URL, {
           method: 'POST',
