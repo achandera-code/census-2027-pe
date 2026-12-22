@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <style>
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       height: 100%;
@@ -238,18 +239,133 @@
       outline: none;
     }
     .field-input:focus { border-color: #125699; box-shadow: 0 0 0 3px rgba(18, 86, 153, 0.12); }
-    /* DARK MODE (EASY ON EYES) */
-    .dark-mode .app-shell { background: #0f172a; color: #e2e8f0; }
-    .dark-mode .app-scroll { background: #0f172a; }
-    .dark-mode .m3-card, .dark-mode .m3-tile { background: #1e293b; border-color: #334155; color: #f1f5f9; }
-    .dark-mode .m3-tile .text-slate-900, .dark-mode .m3-card .text-slate-900 { color: #f8fafc !important; }
-    .dark-mode .m3-tile .text-slate-500, .dark-mode .m3-card .text-slate-500, .dark-mode .m3-card .text-slate-600 { color: #cbd5e1 !important; }
-    .dark-mode .bottom-nav { background: #1e293b; border-top-color: #334155; }
-    .dark-mode .sheet-card { background: #1e293b; color: #f1f5f9; }
-    .dark-mode .drawer-panel { background: #1e293b; color: #f1f5f9; }
+    /* SLEEK PROFESSIONAL CREDIT BANNER */
+    .credit-ribbon {
+      background: linear-gradient(90deg, #0b3a69 0%, #125699 50%, #0b3a69 100%);
+      color: #e0f2fe;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      padding: 3.5px 10px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .credit-ribbon a { color: #fde68a; text-decoration: none; font-weight: 800; }
+    .credit-ribbon a:hover { text-decoration: underline; }
+
+    /* POLISHED MATERIAL 3 CARDS */
+    .m3-card {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .m3-tile {
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    /* COMPREHENSIVE HIGH-CONTRAST DARK MODE (WCAG AAA) */
+    .dark-mode body { background: #020617 !important; color: #f1f5f9 !important; }
+    .dark-mode .app-shell { background: #0b1220 !important; color: #f1f5f9 !important; box-shadow: none !important; }
+    .dark-mode .app-scroll { background: #0b1220 !important; }
+    .dark-mode .app-bar { background: linear-gradient(135deg, #0f294a 0%, #091a32 100%) !important; border-bottom: 1px solid #1e3a5f; }
+    .dark-mode .credit-ribbon { background: linear-gradient(90deg, #091a32 0%, #0f294a 50%, #091a32 100%) !important; border-top-color: #1e3a5f !important; color: #bae6fd !important; }
+
+    .dark-mode .m3-card,
+    .dark-mode .m3-tile {
+      background: #151f32 !important;
+      background-image: none !important;
+      border-color: #283650 !important;
+      color: #f1f5f9 !important;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    /* Brand & Dark Text -> Luminous High-Contrast Text */
+    .dark-mode .text-\[\#0b3a69\],
+    .dark-mode .text-\[\#0f4c81\],
+    .dark-mode .text-\[\#125699\] { color: #7dd3fc !important; }
+    .dark-mode .text-slate-900 { color: #f8fafc !important; }
+    .dark-mode .text-slate-800 { color: #e2e8f0 !important; }
+    .dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+    .dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    .dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    .dark-mode .text-slate-400 { color: #94a3b8 !important; }
+
+    /* Tinted Surface Cards & Mini-Boxes */
+    .dark-mode .bg-white,
+    .dark-mode .bg-white\/90 { background: #1e293b !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    .dark-mode .bg-slate-50,
+    .dark-mode .bg-slate-50\/50 { background: #111a2c !important; border-color: #283650 !important; }
+    .dark-mode .bg-slate-100 { background: #263449 !important; color: #e2e8f0 !important; }
+    .dark-mode .hover\:bg-slate-50:hover { background: #1e2c44 !important; }
+    .dark-mode .border-slate-100,
+    .dark-mode .border-slate-200 { border-color: #283650 !important; }
+
+    .dark-mode .bg-amber-50,
+    .dark-mode .from-amber-50 { background: rgba(245, 158, 11, 0.14) !important; background-image: none !important; border-color: rgba(245, 158, 11, 0.38) !important; }
+    .dark-mode .bg-amber-100,
+    .dark-mode .bg-amber-200\/80 { background: rgba(245, 158, 11, 0.24) !important; color: #fde68a !important; }
+    .dark-mode .text-amber-950,
+    .dark-mode .text-amber-900 { color: #fde68a !important; }
+    .dark-mode .text-amber-800 { color: #fcd34d !important; }
+
+    .dark-mode .bg-emerald-50 { background: rgba(16, 185, 129, 0.14) !important; border-color: rgba(16, 185, 129, 0.38) !important; }
+    .dark-mode .bg-emerald-100 { background: rgba(16, 185, 129, 0.24) !important; color: #6ee7b7 !important; }
+    .dark-mode .text-emerald-950,
+    .dark-mode .text-emerald-900,
+    .dark-mode .text-emerald-800,
+    .dark-mode .text-emerald-700 { color: #6ee7b7 !important; }
+
+    .dark-mode .bg-purple-50 { background: rgba(168, 85, 247, 0.15) !important; border-color: rgba(168, 85, 247, 0.38) !important; }
+    .dark-mode .bg-purple-100 { background: rgba(168, 85, 247, 0.24) !important; color: #e9d5ff !important; }
+    .dark-mode .text-purple-950,
+    .dark-mode .text-purple-900,
+    .dark-mode .text-purple-800,
+    .dark-mode .text-purple-700 { color: #d8b4fe !important; }
+
+    .dark-mode .bg-blue-50,
+    .dark-mode .bg-blue-50\/50,
+    .dark-mode .bg-blue-50\/40 { background: rgba(56, 189, 248, 0.13) !important; border-color: rgba(56, 189, 248, 0.35) !important; }
+    .dark-mode .bg-blue-100 { background: rgba(56, 189, 248, 0.24) !important; color: #bae6fd !important; }
+    .dark-mode .text-blue-950,
+    .dark-mode .text-blue-900,
+    .dark-mode .text-blue-800 { color: #bae6fd !important; }
+
+    .dark-mode .bg-rose-50 { background: rgba(244, 63, 94, 0.15) !important; border-color: rgba(244, 63, 94, 0.38) !important; }
+    .dark-mode .bg-rose-100 { background: rgba(244, 63, 94, 0.24) !important; color: #fecdd3 !important; }
+    .dark-mode .text-rose-950,
+    .dark-mode .text-rose-900,
+    .dark-mode .text-rose-800,
+    .dark-mode .text-rose-700 { color: #fda4af !important; }
+
+    .dark-mode .bg-sky-100 { background: rgba(14, 165, 233, 0.24) !important; color: #bae6fd !important; }
+    .dark-mode .text-sky-900 { color: #bae6fd !important; }
+    .dark-mode .bg-violet-100 { background: rgba(139, 92, 246, 0.24) !important; color: #ddd6fe !important; }
+    .dark-mode .bg-red-100 { background: rgba(239, 68, 68, 0.24) !important; color: #fecaca !important; }
+    .dark-mode .bg-pink-100 { background: rgba(236, 72, 153, 0.24) !important; color: #fbcfe8 !important; }
+    .dark-mode .text-pink-900 { color: #fbcfe8 !important; }
+    .dark-mode .bg-indigo-100 { background: rgba(99, 102, 241, 0.24) !important; color: #c7d2fe !important; }
+    .dark-mode .text-indigo-900 { color: #c7d2fe !important; }
+    .dark-mode .bg-teal-100 { background: rgba(20, 184, 166, 0.24) !important; color: #99f6e4 !important; }
+    .dark-mode .text-teal-900 { color: #99f6e4 !important; }
+
+    /* Chips, Bottom Nav, Drawer, Sheet & Inputs in Dark Mode */
+    .dark-mode .chip { background: #151f32 !important; border-color: #334155 !important; color: #cbd5e1 !important; }
+    .dark-mode .chip.active { background: #0284c7 !important; border-color: #38bdf8 !important; color: #ffffff !important; }
+    .dark-mode .bottom-nav { background: #111a2c !important; border-top-color: #283650 !important; }
+    .dark-mode .nav-btn { color: #94a3b8 !important; }
+    .dark-mode .nav-btn.active { color: #7dd3fc !important; }
+    .dark-mode .nav-btn.active .nav-pill { background: rgba(56, 189, 248, 0.22) !important; }
+    .dark-mode .sheet-card { background: #151f32 !important; color: #f1f5f9 !important; }
+    .dark-mode .drawer-panel { background: #151f32 !important; color: #f1f5f9 !important; }
     .dark-mode .drawer-item { color: #f1f5f9 !important; }
-    .dark-mode .drawer-item:hover { background: #334155 !important; }
-    .dark-mode input, .dark-mode select { background: #0f172a; color: #f8fafc; border-color: #475569; }
+    .dark-mode .drawer-item:hover { background: #1e2c44 !important; }
+    .dark-mode input, .dark-mode select, .dark-mode .field-input { background: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
+    .dark-mode #homeSearchInput { background: #0f172a !important; color: #f8fafc !important; border: 1px solid #38bdf8 !important; }
+    .dark-mode #btnVoiceSearch { background: #1e293b !important; color: #7dd3fc !important; }
   </style>
   <meta name="theme-color" content="#0f4c81" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -260,7 +376,7 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=7" />
+  <link rel="stylesheet" href="./app.css?v=8" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -284,13 +400,20 @@
     <!-- MAIN SCROLLABLE VIEWPORT -->
     <main class="app-scroll" id="mainScroll"></main>
 
+    <!-- SLEEK FOOTER CREDIT BANNER -->
+    <div class="credit-ribbon">
+      <span>✨ તૈયાર કરનાર: એ.વી.ચાંડેરા</span>
+      <span>•</span>
+      <a href="tel:7600960074">📞 7600960074</a>
+    </div>
+
     <!-- BOTTOM NAVIGATION BAR -->
     <nav class="bottom-nav" aria-label="મુખ્ય મેનુ">
       <button type="button" class="nav-btn active" data-tab="home">
         <span class="nav-pill">🏠</span><span>હોમ</span>
       </button>
       <button type="button" class="nav-btn" data-tab="cases">
-        <span class="nav-pill">🧭</span><span>32 કેસ</span>
+        <span class="nav-pill">🧭</span><span>46 કેસ</span>
       </button>
       <button type="button" class="nav-btn" data-tab="questions">
         <span class="nav-pill">📋</span><span>પ્રશ્નો 1-40</span>
@@ -314,7 +437,7 @@
         </div>
         <div class="mt-3 text-base font-extrabold">ફિલ્ડ સમજૂતી માસ્ટર એપ</div>
         <div class="text-xs text-blue-100 mt-0.5">ભારતની જનગણના 2027 (તબક્કો-2 PE)</div>
-        <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">તૈયાર કરનાર: A.v. chandera</div>
+        <div class="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold">તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)</div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
@@ -337,7 +460,7 @@
       </div>
 
       <div class="p-3 border-t border-slate-200 bg-slate-50 text-center">
-        <div class="text-xs font-extrabold text-[#0f4c81]">A.v. chandera</div>
+        <div class="text-[11px] font-extrabold text-[#0f4c81]">એ.વી.ચાંડેરા (7600960074)</div>
         <div class="text-[10.5px] text-slate-500 mt-0.5">ગણતરીદાર ફિલ્ડ માર્ગદર્શિકા • 2027</div>
       </div>
     </aside>
@@ -1010,6 +1133,50 @@
       { n:40, g:'g6', t:'ડ્રાઇવિંગ લાયસન્સ (DL)', who:'પાત્ર વય (16/18+ એપ મુજબ)', desc:'માન્ય ડ્રાઇવિંગ લાયસન્સ છે કે નહીં — માત્ર "હા" કે "ના" પસંદ કરવું.', ex:'હા / ના (DL નંબર નથી લખવાનો)', warn:'ડ્રાઇવિંગ લાયસન્સનો નંબર નોંધવાનો નથી!' }
     ];
 
+
+    const Q_DEEP = {
+      1: { codes: 'મુક્ત લખાણ (Full Name) • ક્રમ 1 = મુખિયા', ask: '"તમારા ઘરમાં કાયમી રહેતા બધા સભ્યોના પૂરા નામ મુખિયાથી શરૂ કરી ક્રમમાં જણાવો."', tip: 'પહેલાં બધા સભ્યોના Q1 થી Q6 પૂરા કરો (Two-Pass નિયમ), પછી જ Q7 થી Q40 ભરો.' },
+      2: { codes: '32 સંબંધ કોડ (Self, Spouse, Son, Daughter, Grandchild, Parent, Unrelated...)', ask: '"આ સભ્યનો ઘરના મુખિયા સાથે શું સંબંધ છે?"', tip: 'પુત્રવધૂનો દીકરો = મુખિયાનો "પૌત્ર" (દીકરો નહીં!). હોસ્ટેલમાં વોર્ડન = મુખિયા, બાકી બધા અસંબંધિત.' },
+      3: { codes: '1 = પુરુષ | 2 = સ્ત્રી | 3 = ટ્રાન્સજેન્ડર', ask: '"સભ્યનું લિંગ (પુરુષ / સ્ત્રી / ટ્રાન્સજેન્ડર) કયું નોંધવું?"', tip: 'નામ કે દેખાવ પરથી ક્યારેય અનુમાન ન કરો — ખાસ કરીને બાળકો અને યુનિસેક્સ નામોમાં પૂછીને લખો.' },
+      4: { codes: 'DD/MM/YYYY + પૂર્ણ વર્ષમાં ઉંમર (આધાર: 1 માર્ચ 2027)', ask: '"જન્મતારીખ કઈ છે? જો યાદ ન હોય તો છેલ્લા જન્મદિવસે કેટલા વર્ષ પૂરા થયા?"', tip: '1 વર્ષથી નાનું બાળક = 0 વર્ષ! 40/45 જેવા રાઉન્ડ આંકડા ટાળવા તહેવાર/લગ્ન વર્ષનો આધાર લો.' },
+      5: { codes: '1 = કુંવારા | 2 = હાલ પરિણીત | 3 = વિધવા/વિધુર | 4 = અલગ રહેતા | 5 = છૂટાછેડા', ask: '"આ સભ્યની હાલની વૈવાહિક સ્થિતિ શું છે?"', tip: 'કાયદેસર છૂટાછેડા = Divorced; વગર છૂટાછેડા અલગ = Separated; લિવ-ઇન = પરિણીત. બાળકોને પણ પૂછવું!' },
+      6: { codes: 'પૂર્ણ વર્ષમાં પ્રથમ લગ્નની ઉંમર (કુંવારા માટે સ્કિપ)', ask: '"તમારા પ્રથમ લગ્ન (અને વાસ્તવિક સહજીવન) વખતે ઉંમર કેટલા વર્ષ હતી?"', tip: 'બીજા લગ્ન કર્યા હોય તો પણ પ્રથમ લગ્નની જ ઉંમર લખવી; બાળલગ્નમાં ગૌના/સહજીવનની ઉંમર.' },
+      7: { codes: 'ડ્રોપડાઉન (ઘરના સભ્યો) અથવા મેન્યુઅલ ટાઇપ (+ બટન એકથી વધુ માટે)', ask: '"પતિ / પત્નીનું પૂરું નામ શું છે?"', tip: 'જીવનસાથી આ જ ઘરમાં રહેતા હોય તો ડ્રોપડાઉનમાંથી પસંદ કરો — ફરીથી ટાઇપ ન કરો.' },
+      8: { codes: 'ડિફોલ્ટ: Indian (અથવા અન્ય દેશનું ડ્રોપડાઉન)', ask: '"આ સભ્યની રાષ્ટ્રીયતા ભારતીય છે કે અન્ય દેશની?"', tip: 'દરેક સભ્યનું અલગથી ચકાસો (પતિ ભારતીય અને પત્ની/બાળક વિદેશી નાગરિક હોઈ શકે).' },
+      9: { codes: 'હિન્દુ | મુસ્લિમ | ખ્રિસ્તી | શીખ | બૌદ્ધ | જૈન | અન્ય | કોઈ ધર્મ નથી', ask: '"આ સભ્ય કયો ધર્મ પાળે છે?"', tip: 'એક જ ઘરમાં અલગ-અલગ ધર્મના સભ્યો હોઈ શકે — મુખિયાના ધર્મ પરથી બધાનું અનુમાન ન કરો.' },
+      10: { codes: '10A = SC (હિન્દુ/શીખ/બૌદ્ધ) | 10B = ST (બધા ધર્મ) | 10C = અન્ય / કહેવી નથી', ask: '"શું આ સભ્ય SC કે ST માં આવે છે? ન હોય તો અન્ય જ્ઞાતિનું નામ જણાવો."', tip: 'લિસ્ટમાં SC/ST નામ ન મળે તો 10A=No, 10B=No કરી 10C માં જાતે ટાઇપ કરો. ના પાડે તો "કહેવી નથી".' },
+      11: { codes: 'ઘરમાં હોય તો ટિક કરો | ન હોય તો નામ + જન્મતારીખ + જન્મસ્થળ + ધર્મ', ask: '"પિતાજી આ ઘરમાં રહે છે? ન હોય તો તેમનું નામ, જન્મસ્થળ અને ધર્મ જણાવો."', tip: 'પિતા હયાત ન હોય (મૃત્યુ પામ્યા હોય) તો પણ Q11 ખાલી ન છોડશો — પૂછીને ભરો.' },
+      12: { codes: 'ઘરમાં હોય તો ટિક કરો | ન હોય તો નામ + જન્મતારીખ + જન્મસ્થળ + ધર્મ', ask: '"માતા આ ઘરમાં રહે છે? ન હોય તો તેમનું નામ અને પિયરનું જન્મસ્થળ જણાવો."', tip: 'માતાનું જન્મસ્થળ તેમનું પિયરનું ગામ/જિલ્લો/રાજ્ય લખવાનું છે.' },
+      13: { codes: '9 દિવ્યાંગતા શ્રેણી (મહત્તમ 3 પસંદગી) • કોઈ "Other/Multiple" નહીં', ask: '"શું સભ્યને જોવામાં, સાંભળવામાં, બોલવામાં, ચાલવામાં કે માનસિક કોઈ કાયમી મુશ્કેલી છે?"', tip: 'UDID કાર્ડ ફરજિયાત નથી; SE ની વિગત બધા સામે મોટેથી ન વાંચવી; ચશ્માં કે પ્લાસ્ટર દિવ્યાંગતા નથી.' },
+      14: { codes: '14A = માતૃભાષા (328 લિસ્ટ/મેન્યુઅલ) | 14B-C = વધુમાં વધુ 2 અન્ય ભાષા', ask: '"ઘરમાં બાળપણથી બોલાતી માતૃભાષા કઈ? બીજી કઈ ભાષા બોલી-સમજી શકો છો?"', tip: 'માતૃભાષા પરથી ધર્મનું અનુમાન ન કરો; નવજાત શિશુ માટે માતાની ભાષા લખો.' },
+      15: { codes: '15A = સાક્ષર / નિરક્ષર (ઉંમર 7+) | 15B = ડિજિટલ સાક્ષર (હા / ના)', ask: '"કોઈ પણ ભાષા વાંચી-લખી શકો? અને જાતે ફોન/કોમ્પ્યુટરમાં મેસેજ, UPI કે ઈમેલ વાપરી શકો?"', tip: '0–6 વર્ષ માટે બંધ. માત્ર સહી કરી શકે = નિરક્ષર. માત્ર ફોન ઉપાડે = ડિજિટલ સાક્ષર નહીં!' },
+      16: { codes: 'હાલ ભણે છે (આંગણવાડી/શાળા/કોલેજ/વ્યાવસાયિક) | પહેલાં ભણતા | ક્યારેય નહીં', ask: '"શું આ સભ્ય હાલમાં કોઈ શાળા, કોલેજ કે આંગણવાડીમાં ભણે છે?"', tip: 'ધોરણ 11–12 માટે "શાળા (School)" પસંદ કરો; પરીક્ષા આપી પરિણામની રાહ = "હાલ ભણે છે".' },
+      17: { codes: '17A = પૂર્ણ (પાસ) લાયકાત | 17B = પ્રવાહ (ધો. 11+ પાસ માટે)', ask: '"અત્યાર સુધી કયું ધોરણ કે ડિગ્રી પાસ (પૂર્ણ) કરી છે?"', tip: 'ચાલુ વર્ષ નહીં, પાસ થયેલું ધોરણ જ લખો (દા.ત. SY B.Com માં ભણનાર = ધોરણ 12 પાસ).' },
+      18: { codes: '1 = મુખ્ય (6+ માસ) | 2 = સીમાંત (3-6 માસ) | 3 = અર્ધ-સીમાંત (<3 માસ) | 4 = બિન-કામદાર', ask: '"છેલ્લા 1 વર્ષમાં પગાર, મજૂરી, ખેતી, દુકાન કે પશુપાલનમાં 1 દિવસ પણ કામ કર્યું છે?"', tip: 'ગૃહિણીને પૂછ્યા વગર બિન-કામદાર ન નાખો — ખેતર/દૂધ/સિલાઈમાં મદદ કરે તો કામદાર ગણાય!' },
+      19: { codes: '8 શ્રેણી: 1-ખેડૂત, 2-ખેતમજૂર, 3-ઘરઉદ્યોગ, 4-બાગાયત/પશુ, 5-ઉત્પાદન, 6-બાંધકામ, 7-વેપાર/સેવા, 8-અન્ય', ask: '"તમારું મુખ્ય આર્થિક કામ કઈ શ્રેણીમાં આવે છે?"', tip: 'કરિયાણાની દુકાન કે ડોક્ટર ક્લિનિક = 7 (ઘરઉદ્યોગ 3 નહીં!). ડેરી/પશુપાલન = 4.' },
+      20: { codes: 'NCO વ્યવસાય કોડ (શ્રેણી 3 થી 8 માટે; ખેડૂત/ખેતમજૂર માટે સ્કિપ)', ask: '"તમે કામના સ્થળે ચોક્કસ કયું કામ કે હોદ્દો સંભાળો છો?"', tip: '"નોકરી" કે "ધંધો" જેવા અધૂરા શબ્દો ન લખો — "પ્રાથમિક શિક્ષક", "ડ્રાઇવર", "દરજી" ચોક્કસ લખો.' },
+      21: { codes: 'NIC ઉદ્યોગ/સેવા કોડ (શ્રેણી 3 થી 8 માટે)', ask: '"તમને પગાર આપનાર સંસ્થા કે ધંધો મુખ્યત્વે કઈ સેવા/ઉત્પાદન કરે છે?"', tip: 'બેંકમાં પ્રાઇવેટ એજન્સીનો ગાર્ડ = "Private Security" (બેંકિંગ નહીં!). સરકારી શિક્ષક = Education.' },
+      22: { codes: '1 = નિયોક્તા (Employer) | 2 = કર્મચારી (Employee) | 3 = સ્વ-રોજગાર | 4 = કુટુંબ મદદનીશ', ask: '"તમે પગારે કામ કરો છો, પોતાનું એકલા કામ કરો છો કે બીજાને પગારે રાખ્યા છે?"', tip: 'તમામ સરકારી નોકરો = Employee; 2 બિન-સંબંધી ભાગીદાર = બંને Single Worker!' },
+      23: { codes: '6 પ્રકાર: વિદ્યાર્થી | ઘરકામ | આશ્રિત | પેન્શનર | ભાડાઆવક | અન્ય (માત્ર કોડ 2,3,4 માટે)', ask: '"કામ સિવાયના સમયમાં મુખ્ય પ્રવૃત્તિ શું છે (અભ્યાસ, ઘરકામ, પેન્શનર)?"', tip: 'મુખ્ય કામદાર (Q18 = 1) માટે આ પ્રશ્ન આપમેળે સ્કિપ થશે.' },
+      24: { codes: 'હા (Full-time >4 કલાક / Part-time ≤4 કલાક) | ના (માત્ર કોડ 2,3,4 માટે)', ask: '"શું તમે કામની શોધમાં છો કે કામ મળે તો કરવા તૈયાર છો? પૂર્ણ કે અર્ધ-સમય?"', tip: '4 કલાક કે ઓછા સમય માટે કામ માંગે = Part-time; 4 કલાકથી વધુ = Full-time.' },
+      25: { codes: '1 તરફનું અંતર (કિમી) + સમય + 10 વાહન વિકલ્પો (શ્રેણી 4 થી 8 માટે)', ask: '"ઘરેથી કામના સ્થળનું એક તરફનું અંતર કેટલા કિમી છે અને કયા વાહનમાં જાવ છો?"', tip: 'આવવા-જવાનું ડબલ અંતર ન લખો (25+25=50 નહીં, માત્ર 25 લખો). ઘરે જ કામ = 0 કિમી.' },
+      26: { codes: 'આ જ ગામ/શહેર | અન્ય ગામ/શહેર (રાજ્ય/જિલ્લો/ગામ) | વિદેશ', ask: '"આ સભ્યનો જન્મ આ જ ગામ/શહેરમાં થયો છે કે બીજે ક્યાંય?"', tip: 'માતા પ્રસૂતિ માટે પિયર ગઈ હોય તો જન્મસ્થળ તે પિયરનું ગામ/શહેર જ લખાય!' },
+      27: { codes: 'કોઈ સ્થળાંતર નથી | અન્ય ગામ/શહેર | વિદેશ', ask: '"આ ગામ/શહેરમાં રહેવા આવ્યા તે પહેલાં તમે છેલ્લે કયા ગામ/શહેરમાં રહેતા હતા?"', tip: 'જન્મથી અહીં જ રહ્યા હોય અને ક્યારેય બીજે ન રહ્યા હોય તો Q28–29 સ્કિપ થશે.' },
+      28: { codes: 'કામ/રોજગાર | ધંધો | શિક્ષણ | લગ્ન | જન્મ બાદ | પરિવાર સાથે | અન્ય', ask: '"છેલ્લા રહેઠાણથી આ ગામ/શહેરમાં આવવાનું મુખ્ય કારણ શું હતું?"', tip: 'પરિણીત બહેનો માટે મોટે ભાગે "લગ્ન (Marriage)" મુખ્ય કારણ હોય છે.' },
+      29: { codes: 'પૂર્ણ વર્ષમાં સમયગાળો (1 વર્ષથી ઓછું = 0 વર્ષ)', ask: '"તમે આ ગામ/શહેરમાં કાયમી રહેવા આવ્યા તેને કેટલા વર્ષ પૂરા થયા?"', tip: 'ટૂંકા પ્રવાસ કે વેકેશન માટે બહાર જઈને પાછા આવ્યા હોય તો સ્થળાંતરનો સમયગાળો તૂટતો નથી.' },
+      30: { codes: 'હાલના સરનામા જેવું જ (Checkbox) | અથવા અલગ કાયમી સરનામું', ask: '"તમારું કાયમી રહેઠાણનું સરનામું આ જ છે કે મૂળ વતનનું અલગ?"', tip: 'ભાડૂત કે નોકરી માટે આવેલા પરિવારનું મૂળ વતનનું સરનામું અહીં સ્પષ્ટ નોંધી શકાય.' },
+      31: { codes: 'હાલ જીવિત દીકરા + દીકરીઓની સંખ્યા (પરિણીત/વિધવા/અલગ/છૂટાછેડા મહિલાઓ)', ask: '"હાલમાં તમારા કુલ કેટલા દીકરા અને દીકરીઓ જીવિત છે (સાસરે ગયેલ/બહાર રહેતા સહિત)?"', tip: 'પુરુષો અને કુંવારી બહેનો માટે બંધ. પરિણીત દીકરીઓ અને બહાર રહેતા દીકરાઓને ભૂલ્યા વગર ગણવા!' },
+      32: { codes: 'અત્યાર સુધી જીવતા જન્મેલા કુલ દીકરા + દીકરીઓ (Q32 હંમેશા ≥ Q31)', ask: '"અત્યાર સુધીમાં કુલ કેટલા બાળકો જીવતા જન્મ્યા છે (પછી મૃત્યુ પામ્યા હોય તે સહિત)?"', tip: 'મૃત જન્મેલું (Stillborn) બાળક ન ગણવું! પરંતુ જન્મીને 1 કલાક જીવીને મૃત્યુ પામેલું બાળક ગણવું.' },
+      33: { codes: 'છેલ્લા 1 વર્ષમાં જીવતા જન્મેલા દીકરા + દીકરીઓ (માત્ર હાલ પરિણીત મહિલા)', ask: '"છેલ્લા એક વર્ષમાં કોઈ બાળકનો જીવતો જન્મ થયો છે?"', tip: 'આ પ્રશ્ન માત્ર "વર્તમાનમાં પરિણીત (Currently Married)" મહિલાને જ પૂછાય — વિધવા/છૂટાછેડાને નહીં!' },
+      34: { codes: 'હા (રસી લીધાનું સ્થળ — રાજ્ય/જિલ્લો) | ના', ask: '"શું આ સભ્યએ COVID-19 ની રસી લીધી છે? જો હા, તો કયા શહેર/જિલ્લામાં?"', tip: 'એક પણ ડોઝ લીધો હોય તો "હા" પસંદ કરી સ્થળ નોંધવું.' },
+      35: { codes: 'કુલ બેંક ખાતાની સંખ્યા (0, 1, 2, 3...) — એકાઉન્ટ નંબર નહીં!', ask: '"આ સભ્યના નામે કુલ કેટલા બેંક ખાતા છે (સંયુક્ત ખાતા સહિત)?"', tip: 'Joint ખાતું હોય તો બંને ખાતેદારના નામમાં ગણાય. ક્યારેય બેંક ખાતા નંબર કે PIN પૂછવો નહીં!' },
+      36: { codes: 'હા → 10 અંકનો મોબાઇલ નંબર | ના (વૈકલ્પિક)', ask: '"શું આ સભ્ય પાસે પોતાનો મોબાઇલ નંબર છે? જો આપવા માંગો તો જણાવો."', tip: 'ફરજિયાત નથી; નાના બાળકો કે ન હોય તેવા સભ્ય માટે "ના" પસંદ કરો.' },
+      37: { codes: 'હા → 12 અંકનો આધાર નંબર | ના (વૈકલ્પિક)', ask: '"આધાર નંબર ઉપલબ્ધ હોય અને આપવા માંગો તો જણાવી શકો છો (ફરજિયાત નથી)."', tip: 'આધાર ન આપે તો દબાણ ન કરવું — "ના" પસંદ કરી આગળ વધી શકાય.' },
+      38: { codes: 'હા → EPIC વોટર ID નંબર | ના (વૈકલ્પિક, 18+ માટે)', ask: '"શું તમારી પાસે ચૂંટણી ઓળખકાર્ડ (Voter ID) છે?"', tip: '18 વર્ષથી નાના સભ્યો માટે સીધું "ના" પસંદ કરવું.' },
+      39: { codes: 'હા → ભારતીય પાસપોર્ટ નંબર | ના (વૈકલ્પિક)', ask: '"શું આ સભ્ય પાસે ભારતીય પાસપોર્ટ છે?"', tip: 'માત્ર ભારતીય પાસપોર્ટ ધારક માટે જ નંબર નોંધવાનો છે.' },
+      40: { codes: 'હા / ના (ડ્રાઇવિંગ લાઇસન્સ ઉપલબ્ધતા)', ask: '"શું આ સભ્ય પાસે માન્ય ડ્રાઇવિંગ લાઇસન્સ (DL) છે?"', tip: 'અહીં છેલ્લો પ્રશ્ન પૂર્ણ થતાં "Save & Finish Member" પર ક્લિક કરો અને અંતે ઉત્તરદાતાની સહી લો.' }
+    };
+
     // =========================================================================
     // 3. 15 VERIFIED YOUTUBE TRAINING VIDEOS (ALL STUDIED IN THIS SESSION)
     // =========================================================================
@@ -1485,7 +1652,7 @@
         document.getElementById('sheetWaBtn').addEventListener('click', () => {
           const txt = `${c.icon} *${c.title}*\n\n✅ *ઉકેલ:* ${c.verdict}\n\n` +
             c.steps.map((s, i) => `${i+1}. ${s}`).join('\n') +
-            `\n\n⚠️ *ધ્યાન રાખો:* ${c.dont}\n\n— વસ્તી ગણતરી 2027 ફિલ્ડ ગાઇડ (A.v. chandera)`;
+            `\n\n⚠️ *ધ્યાન રાખો:* ${c.dont}\n\n— વસ્તી ગણતરી 2027 ફિલ્ડ ગાઇડ (એ.વી.ચાંડેરા - 7600960074)`;
           window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
         });
       });
@@ -1661,7 +1828,7 @@
           </div>
 
           <div class="text-center pt-1 pb-2">
-            <div class="text-xs font-extrabold text-[#0f4c81]">A.v. chandera</div>
+            <div class="text-[11px] font-extrabold text-[#0f4c81]">એ.વી.ચાંડેરા (7600960074)</div>
             <div class="text-[10.5px] text-slate-400">ભારતની જનગણના 2027 • ગણતરીદાર ફિલ્ડ સહાયક</div>
           </div>
         </div>
@@ -1806,17 +1973,22 @@
                     </div>
                     <span class="text-slate-400 text-xs font-bold">${open ? '▲' : '▼'}</span>
                   </button>
-                  ${open ? `
-                    <div class="px-3 pb-3 pt-1 border-t border-slate-100 space-y-2 bg-slate-50/50">
-                      <div class="text-[12.5px] text-slate-800 leading-relaxed">${esc(x.desc)}</div>
+                  ${open ? (() => {
+                    const dp = Q_DEEP[x.n] || {};
+                    return `
+                    <div class="px-3 pb-3 pt-2 border-t border-slate-100 space-y-2 bg-slate-50/50">
+                      <div class="text-[12.5px] text-slate-800 leading-relaxed"><b>📖 વિગતવાર નિયમ:</b> ${esc(x.desc)}</div>
+                      ${dp.codes ? `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-[11.5px] text-blue-950"><b>📱 એપ વિકલ્પો / કોડ:</b> ${esc(dp.codes)}</div>` : ''}
+                      ${dp.ask ? `<div class="p-2 rounded-xl bg-purple-50 border border-purple-200 text-[11.5px] text-purple-950"><b>🗣️ ઘરે કેવી રીતે પૂછવું:</b> ${esc(dp.ask)}</div>` : ''}
                       <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950">
-                        <b>✅ ઉદાહરણ:</b> ${esc(x.ex)}
+                        <b>✅ ફિલ્ડ ઉદાહરણ:</b> ${esc(x.ex)}
                       </div>
                       <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-950">
-                        <b>⚠️ ખાસ ધ્યાન રાખો:</b> ${esc(x.warn)}
+                        <b>⚠️ ખાસ ધ્યાન & ટ્રેપ:</b> ${esc(x.warn)}${dp.tip ? ' • ' + esc(dp.tip) : ''}
                       </div>
+                      <button type="button" data-qshare="${x.n}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11.5px] font-extrabold active:scale-95 transition">📤 આ પ્રશ્નની સમજૂતી WhatsApp માં મોકલો</button>
                     </div>
-                  ` : ''}
+                  `; })() : ''}
                 </div>
               `;
             }).join('')}
@@ -1837,6 +2009,14 @@
         const n = Number(b.dataset.qtog);
         state.expandedQ = state.expandedQ === n ? null : n;
         renderQuestions(el);
+      }));
+      document.querySelectorAll('[data-qshare]').forEach(b => b.addEventListener('click', () => {
+        const n = Number(b.dataset.qshare);
+        const x = Q_MASTER.find(q => q.n === n);
+        const dp = Q_DEEP[n] || {};
+        if (!x) return;
+        const txt = `📋 *પ્રશ્ન ${x.n}: ${x.t}*\n(કોને લાગુ: ${x.who})\n\n📖 *નિયમ:* ${x.desc}\n📱 *એપ કોડ:* ${dp.codes || ''}\n✅ *ઉદાહરણ:* ${x.ex}\n⚠️ *ખાસ નોંધ:* ${x.warn}\n\n— વસ્તી ગણતરી 2027 ફિલ્ડ ગાઇડ (એ.વી.ચાંડેરા - 7600960074)`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
       }));
     }
 
@@ -1923,7 +2103,7 @@
             </div>
           </div>
 
-          <div class="text-center pb-2 text-xs font-extrabold text-[#0f4c81]">A.v. chandera</div>
+          <div class="text-center pb-2 text-[11px] font-extrabold text-[#0f4c81]">એ.વી.ચાંડેરા (7600960074)</div>
         </div>
       `;
 
@@ -1977,7 +2157,7 @@
               </a>
             </div>
           `).join('')}
-          <div class="text-center pt-1 pb-2 text-xs font-extrabold text-[#0f4c81]">A.v. chandera</div>
+          <div class="text-center pt-1 pb-2 text-[11px] font-extrabold text-[#0f4c81]">એ.વી.ચાંડેરા (7600960074)</div>
         </div>
       `;
 
@@ -2012,7 +2192,7 @@
           <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900 font-bold">
             ✅ છેલ્લે માહિતી ફરી વાંચીને ઉત્તરદાતાની સાચી સહી લો (રેકોર્ડ સુધારો તો ફરી સહી જરૂરી!).
           </div>
-          <div class="text-center text-[11px] font-extrabold text-[#0f4c81] pt-1">A.v. chandera</div>
+          <div class="text-center text-[11px] font-extrabold text-[#0f4c81] pt-1">એ.વી.ચાંડેરા (7600960074)</div>
         </div>
       `;
       openSheet('🗣️ ઘરે પૂછવાના 7 સીધા સવાલો', html);
