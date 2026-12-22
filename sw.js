@@ -1,26 +1,17 @@
 /* ભારતની જનગણના 2027 — PE એપ : offline cache */
-const CACHE = 'janganana-2027-pe-v3';
-const LOCAL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
-const REMOTE = [
-  'https://cdn.tailwindcss.com/3.4.17',
-  'https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap'
+const CACHE = 'janganana-2027-pe-v4';
+const LOCAL = [
+  './', './index.html', './app.css', './manifest.webmanifest',
+  './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './noto-sans-gujarati-var-gujarati.woff2',
+  './noto-sans-gujarati-var-latin.woff2',
+  './inter-var-latin.woff2'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(LOCAL).catch(() => {});
-    for (const u of REMOTE) {
-      try {
-        const res = await fetch(new Request(u, { mode: 'cors' }));
-        if (res && (res.ok || res.type === 'opaque')) await c.put(u, res);
-      } catch (err) {
-        try {
-          const res2 = await fetch(new Request(u, { mode: 'no-cors' }));
-          if (res2) await c.put(u, res2);
-        } catch (err2) { /* online-only fallback */ }
-      }
-    }
     self.skipWaiting();
   })());
 });
