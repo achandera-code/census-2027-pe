@@ -376,7 +376,7 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=8" />
+  <link rel="stylesheet" href="./app.css?v=9" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -1091,7 +1091,7 @@
     // 2. COMPLETE Q1 TO Q40 MASTER GUIDE
     // =========================================================================
     const Q_MASTER = [
-      { n:1, g:'g1', t:'વ્યક્તિનું પૂરું નામ', who:'દરેક સભ્ય', desc:'પ્રથમ ક્રમ (1) પર ઘરના મુખિયાનું નામ લખો. ત્યારબાદ જીવનસાથી, અપરિણીત બાળકો, પરિણીત બાળકોનું કુટુંબ, અન્ય સગાં અને અસંબંધિત એમ ક્રમશઃ લખો. નવજાત શિશુનું નામ ન હોય તો "બાળક" લખો.', ex:'રમેશભાઈ મનુભાઈ પટેલ', warn:'નામની આગળ શ્રી/શ્રીમતી/ડો. લખવાનું ટાળો. નામ માટે ID પ્રૂફ માંગવાની જરૂર નથી.' },
+      { n:1, g:'g1', t:'વ્યક્તિનું પૂરું નામ (6-સ્તર વંશવેલો ક્રમ)', who:'દરેક સભ્ય', desc:'સભ્યોનો ક્રમ આ જ રીતે રાખો: (1) મુખિયા → (2) જીવનસાથી → (3) અપરિણીત બાળકો (મોટાથી નાના) → (4) મોટો પરિણીત દીકરો + તેની પત્ની + તેમના બાળકો (પછી બીજો પરિણીત દીકરો + કુટુંબ) → (5) અન્ય સગાં (માતા-પિતા, ભાઈ-બહેન) → (6) બિન-સંબંધી (નોકર/PG). નવજાતનું નામ ન હોય તો "બાળક" લખો.', ex:'1.મુખિયા → 2.પત્ની → 3.મોટો અપરિણીત દીકરો (28 વર્ષ) → 4.નાનો પરિણીત દીકરો (25 વર્ષ) → 5.પુત્રવધૂ → 6.પૌત્ર → 7.પિતા-માતા', warn:'બધા સભ્યોની પત્ની અને બાળકોને તેમની સાથે જ નીચે લખવા (બધા પુરુષો પહેલા અને બધી સ્ત્રીઓ પછી એવું ક્યારેય ન કરવું!). નામ આગળ શ્રી/શ્રીમતી/ડો. ન લખો.' },
       { n:2, g:'g1', t:'મુખિયા સાથેનો સંબંધ', who:'દરેક સભ્ય', desc:'ક્રમ 1 માટે "પોતે (Self)". બાકીના બધા સભ્યોનો સંબંધ હંમેશા ઘરના મુખિયા સાથે જ લખવો (એપમાં 32 સંબંધ કોડ છે). હોસ્ટેલ જેવા સંસ્થાગત પરિવારમાં બાકીના બધા "અસંબંધિત".', ex:'પુત્રવધૂની દીકરી → મુખિયાની "પૌત્રી" (દીકરી નહીં!)', warn:'મુખિયા કોઈ પણ જાતિ કે ઉંમરની વ્યક્તિ હોઈ શકે જેને પરિવાર માને.' },
       { n:3, g:'g1', t:'જાતિ (લિંગ)', who:'દરેક સભ્ય', desc:'પુરુષ (1), સ્ત્રી (2) અથવા ટ્રાન્સજેન્ડર (3). ઉત્તરદાતા જે જણાવે તે જ પસંદ કરવું.', ex:'પુરુષ / સ્ત્રી / ટ્રાન્સજેન્ડર', warn:'મોનુ, આઝાદ જેવા નામ પરથી ક્યારેય જાતિનું અનુમાન ન લગાવો — પૂછીને લખો.' },
       { n:4, g:'g1', t:'જન્મ તારીખ અને પૂર્ણ વર્ષમાં ઉંમર', who:'દરેક સભ્ય', desc:'1 માર્ચ 2027 સુધીમાં પૂર્ણ થયેલા વર્ષો જ લખવાના છે. જન્મ તારીખ નાખતા ઉંમર આપમેળે આવશે. ન ખબર હોય તો અંદાજિત પૂર્ણ વર્ષ લખો.', ex:'11 માસનું બાળક = 0 | "70મું ચાલે છે" = 69 વર્ષ', warn:'41 ને રાઉન્ડ કરી 40 કે 45 ન કરવું! નકલી તારીખ 01/01/1900 ન નાખવી.' },
@@ -1800,11 +1800,6 @@
               <div class="text-[12.5px] font-extrabold text-slate-900">મકાન & ઘર સ્થિતિ</div>
               <div class="text-[10.5px] text-slate-500">ખાલી, બંધ, શાળા, 901</div>
             </button>
-            <button type="button" class="m3-tile" data-jump="cases:trap">
-              <div class="w-10 h-10 rounded-2xl bg-rose-100 flex items-center justify-center text-xl mb-1">🔥</div>
-              <div class="text-[12.5px] font-extrabold text-slate-900">10 મોટા Q1-40 ટ્રેપ</div>
-              <div class="text-[10.5px] text-slate-500">પ્રસૂતિ, ગાર્ડ, Joint બેંક</div>
-            </button>
             <button type="button" class="m3-tile" data-jump="questions:all">
               <div class="w-10 h-10 rounded-2xl bg-blue-100 flex items-center justify-center text-xl mb-1">📋</div>
               <div class="text-[12.5px] font-extrabold text-slate-900">પ્રશ્ન 1 થી 40 ગાઇડ</div>
@@ -1819,11 +1814,6 @@
               <div class="w-10 h-10 rounded-2xl bg-violet-100 flex items-center justify-center text-xl mb-1">🗺️</div>
               <div class="text-[12.5px] font-extrabold text-slate-900">નજરી નકશો & ચેકલિસ્ટ</div>
               <div class="text-[10.5px] text-slate-500">ચિન્હો, CN 10/1, 2 નકલ</div>
-            </button>
-            <button type="button" class="m3-tile" data-jump="videos:all">
-              <div class="w-10 h-10 rounded-2xl bg-red-100 flex items-center justify-center text-xl mb-1">🎬</div>
-              <div class="text-[12.5px] font-extrabold text-slate-900">20 YouTube વિડિયો</div>
-              <div class="text-[10.5px] text-slate-500">ગુજરાતી & લાઇવ ડેમો</div>
             </button>
           </div>
 
@@ -1978,6 +1968,21 @@
                     return `
                     <div class="px-3 pb-3 pt-2 border-t border-slate-100 space-y-2 bg-slate-50/50">
                       <div class="text-[12.5px] text-slate-800 leading-relaxed"><b>📖 વિગતવાર નિયમ:</b> ${esc(x.desc)}</div>
+                      ${x.n === 1 ? `
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200 space-y-1.5 text-[11.5px]">
+                          <div class="font-extrabold text-[#0b3a69]">👨‍👩‍👧‍👦 સભ્યો લખવાનો પાકો 6-સ્તર ક્રમ:</div>
+                          <div class="text-slate-800"><b>1.</b> પરિવારના મુખિયા (Head)</div>
+                          <div class="text-slate-800"><b>2.</b> મુખિયાના જીવનસાથી (પતિ/પત્ની)</div>
+                          <div class="text-slate-800"><b>3.</b> બધા <b>અપરિણીત</b> બાળકો (મોટાથી નાના ક્રમમાં — દત્તક/સાવકા સહિત)</div>
+                          <div class="text-slate-800"><b>4.</b> <b>પરિણીત</b> બાળકો + તરત તેમની પત્ની/પતિ + તેમના બાળકો (જોડીમાં!)</div>
+                          <div class="text-slate-800"><b>5.</b> અન્ય સગાં (માતા-પિતા, ભાઈ-બહેન, સાસુ-સસરા)</div>
+                          <div class="text-slate-800"><b>6.</b> બિન-સંબંધી (કાયમી નોકર, PG, મિત્ર; હોસ્ટેલમાં ક્રમ-1 વોર્ડન)</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11.5px] text-rose-900 leading-relaxed">
+                          <b>💡 ખાસ કેસ (નાનો દીકરો પરિણીત અને મોટો બાકી હોય તો?):</b><br/>
+                          હંમેશા <b>અપરિણીત (સ્તર-3)</b> પહેલાં અને <b>પરિણીત (સ્તર-4)</b> પછી જ આવે! એટલે ભલે મોટો દીકરો (28 વર્ષ) ઉંમરમાં મોટો હોય પણ કુંવારો હોવાથી <b>ક્રમ-3</b> પર આવશે, અને નાનો પરિણીત દીકરો (25 વર્ષ) + તેની પત્ની + તેમના બાળકો <b>ક્રમ-4, 5, 6</b> પર આવશે.
+                        </div>
+                      ` : ''}
                       ${dp.codes ? `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-[11.5px] text-blue-950"><b>📱 એપ વિકલ્પો / કોડ:</b> ${esc(dp.codes)}</div>` : ''}
                       ${dp.ask ? `<div class="p-2 rounded-xl bg-purple-50 border border-purple-200 text-[11.5px] text-purple-950"><b>🗣️ ઘરે કેવી રીતે પૂછવું:</b> ${esc(dp.ask)}</div>` : ''}
                       <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950">
@@ -2174,6 +2179,76 @@
     document.getElementById('sheetBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'sheetBackdrop') closeSheet();
     });
+    function openMemberOrderGuide() {
+      const bodyHtml = `
+        <div class="space-y-3 text-[12.5px] text-slate-800 leading-relaxed">
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-950 text-xs font-bold">
+            🎯 પ્રશ્ન-1 માં નામ લખવાનો સત્તાવાર 6-સ્તર વંશવેલો ક્રમ (આ ક્રમ જાળવશો તો ક્યારેય ભૂલ નહીં પડે!):
+          </div>
+
+          <div class="space-y-2">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0f4c81] text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <div><div class="font-extrabold text-slate-900">પરિવારના મુખિયા (Head)</div><div class="text-[11.5px] text-slate-600">ઘરનો મુખ્ય વહીવટ સંભાળનાર (પુરુષ કે સ્ત્રી કોઈ પણ).</div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0f4c81] text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+              <div><div class="font-extrabold text-slate-900">મુખિયાના જીવનસાથી (Spouse)</div><div class="text-[11.5px] text-slate-600">મુખિયાના પતિ અથવા પત્ની (જો હયાત હોય અને સાથે રહેતા હોય).</div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0f4c81] text-white text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+              <div><div class="font-extrabold text-slate-900">અપરિણીત બાળકો (મોટાથી નાના ક્રમમાં)</div><div class="text-[11.5px] text-slate-600">દત્તક કે સાવકા અપરિણીત બાળકો પણ અહીં જ ઉંમર મુજબ આવશે.</div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+              <div><div class="font-extrabold text-emerald-950">પરિણીત બાળકો + તેમનું આખું કુટુંબ (જોડીમાં!)</div><div class="text-[11.5px] text-emerald-900">પહેલા <b>મોટો પરિણીત દીકરો</b> → તરત તેની <b>પત્ની (પુત્રવધૂ)</b> → તેમના <b>બાળકો</b> (મોટાથી નાના). ત્યારબાદ બીજો પરિણીત દીકરો → તેની પત્ની → તેના બાળકો. (પરિણીત દીકરી સાથે રહેતી હોય તો તે + જમાઈ + તેમના બાળકો).</div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0f4c81] text-white text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+              <div><div class="font-extrabold text-slate-900">અન્ય સગાં-સંબંધીઓ</div><div class="text-[11.5px] text-slate-600">મુખિયાના માતા-પિતા, ભાઈ-બહેન (અને તેમનો પરિવાર), કાકા-કાકી, સાસુ-સસરા વગેરે.</div></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#0f4c81] text-white text-xs font-extrabold flex items-center justify-center shrink-0">6</span>
+              <div><div class="font-extrabold text-slate-900">બિન-સંબંધીઓ (Unrelated)</div><div class="text-[11.5px] text-slate-600">ઘરમાં કાયમી રહેતા નોકર, PG, મિત્ર કે લાંબા સમયના મહેમાન. (હોસ્ટેલમાં ક્રમ 1 = વોર્ડન, બાકી બધા અસંબંધિત).</div></div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-xs font-extrabold text-amber-950 mb-1.5">📋 જીવંત ઉદાહરણ (9 સભ્યોનો સંયુક્ત પરિવાર):</div>
+            <div class="grid grid-cols-1 gap-1 text-[11.5px] text-amber-950">
+              <div><b>1.</b> રમેશભાઈ — <b>મુખિયા (પોતે)</b></div>
+              <div><b>2.</b> ગીતાબેન — <b>પત્ની</b></div>
+              <div><b>3.</b> પ્રિયા — <b>અપરિણીત દીકરી (20 વર્ષ)</b></div>
+              <div><b>4.</b> મહેશ — <b>મોટો પરિણીત દીકરો (28 વર્ષ)</b></div>
+              <div><b>5.</b> કાજલ — <b>પુત્રવધૂ (મહેશની પત્ની)</b></div>
+              <div><b>6.</b> આરવ — <b>પૌત્ર (મહેશનો દીકરો, 3 વર્ષ)</b></div>
+              <div><b>7.</b> મનુભાઈ — <b>પિતા (અન્ય સગાં)</b></div>
+              <div><b>8.</b> શાંતાબેન — <b>માતા (અન્ય સગાં)</b></div>
+              <div><b>9.</b> રાજુ — <b>ઘરનો કાયમી નોકર (અસંબંધિત)</b></div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11.5px] text-rose-900">
+            <b>⚠️ 3 મોટી ભૂલો ન કરવી:</b><br/>
+            • બધા પુરુષો પહેલા અને બધી મહિલાઓ છેલ્લે — એવું <b>ક્યારેય</b> ન લખવું!<br/>
+            • નામની આગળ <b>શ્રી / શ્રીમતી / ડો.</b> ન લગાવવું.<br/>
+            • નવજાત શિશુનું નામ ન પાડ્યું હોય તો ખાલી ન છોડો — <b>"બાળક"</b> લખો.
+          </div>
+
+          <button type="button" id="btnShareMemberOrder" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold active:scale-95 transition">📤 આ ક્રમની સમજૂતી WhatsApp માં મોકલો</button>
+          <div class="text-center text-[11px] font-extrabold text-[#0f4c81]">એ.વી.ચાંડેરા (7600960074)</div>
+        </div>
+      `;
+      openSheet('👨‍👩‍👧‍👦 Q1: સભ્યો લખવાનો સાચો ક્રમ', bodyHtml, () => {
+        const btn = document.getElementById('btnShareMemberOrder');
+        if (btn) btn.addEventListener('click', () => {
+          const txt = '👨‍👩‍👧‍👦 *વસ્તી ગણતરી 2027 — Q1 સભ્યો લખવાનો સાચો ક્રમ:*\n\n' +
+            '1. પરિવારના મુખિયા (Head)\n2. મુખિયાના જીવનસાથી\n3. અપરિણીત બાળકો (મોટાથી નાના)\n4. પરિણીત દીકરો → તેની પત્ની → તેમના બાળકો (દરેક પરિણીત બાળકનું કુટુંબ સાથે)\n5. અન્ય સગાં (માતા-પિતા, ભાઈ-બહેન)\n6. બિન-સંબંધી (નોકર/PG)\n\n⚠️ બધા પુરુષો પહેલા અને સ્ત્રીઓ છેલ્લે ન લખવું! નામ આગળ શ્રી/શ્રીમતી/ડો. નહીં.\n\n— એ.વી.ચાંડેરા (7600960074)';
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+        });
+      });
+    }
+
     function openInterviewScript() {
       const html = `
         <div class="space-y-2.5 text-[12.5px] text-slate-800 leading-relaxed">
