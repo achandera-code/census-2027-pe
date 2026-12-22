@@ -630,7 +630,7 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=16" />
+  <link rel="stylesheet" href="./app.css?v=17" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -3096,7 +3096,59 @@
       return null;
     }
 
-    function handleChatQuery(rawQuery) {
+    // === SECURE AI BRIDGE CONFIG (Google Apps Script Web App URL) ===
+    // અહીં તમારી Google Apps Script Web App URL પેસ્ટ કરો (API Key ફક્ત Apps Script માં જ સુરક્ષિત રહેશે)
+    const AI_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycbxr8pRTiXqgyhBCDHEYSY2PdPPelLJV1O-cD_xUVqpoj7D4daEVHs2KG0KHvftwy1bQ/exec';
+
+    function formatAiText(raw) {
+      let s = escapeHtml(String(raw || '').trim());
+      s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+      s = s.replace(/\n/g, '<br>');
+      return s;
+    }
+
+    function buildLocalContextForAI(activeQNum, candidates) {
+      const parts = [];
+      if (activeQNum) {
+        const qm = Q_MASTER.find(x => x.n === activeQNum);
+        const dp = Q_DEEP[activeQNum] || {};
+        if (qm) {
+          parts.push(`પસંદ કરેલ પ્રશ્ન ${qm.n} (${qm.t}): કોને લાગુ=${qm.who} | નિયમ=${qm.desc} | કોડ=${dp.codes || ''} | ઉદાહરણ=${qm.ex || ''} | સાવચેતી=${qm.warn || ''}`);
+        }
+      }
+      candidates.slice(0, 3).forEach((c, i) => {
+        if (c.type === 'extra') parts.push(`સંદર્ભ-${i+1}: ${c.item.title} -> ${c.item.ans} (${c.item.ex})`);
+        else if (c.type === 'q40') parts.push(`સંદર્ભ-${i+1} (Q${c.item.n}): ${c.item.t} -> ${c.item.desc}`);
+        else if (c.type === 'case') parts.push(`સંદર્ભ-${i+1} (ફિલ્ડ કેસ): ${c.item.title} -> ${c.item.verdict}`);
+        else if (c.type === 'quiz') parts.push(`સંદર્ભ-${i+1} (${c.item.tag}): ${c.item.q} -> ${c.item.exp}`);
+      });
+      return parts.join('\n');
+    }
+
+    async function askAiBridge(query, selectedQ, contextText) {
+      if (!AI_BRIDGE_URL || !AI_BRIDGE_URL.startsWith('https://')) return null;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 14000);
+      try {
+        const res = await fetch(AI_BRIDGE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ query, selectedQ, context: contextText }),
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.ok && data.answer) return data.answer;
+        return null;
+      } catch (err) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    async function handleChatQuery(rawQuery) {
       const query = String(rawQuery || '').trim();
       if (!query) return;
       appendUserMessage(query);
@@ -3166,6 +3218,30 @@
       });
 
       candidates.sort((a, b) => b.score - a.score);
+
+      // Try Live Gemini AI Bridge first when configured & online (auto-fallback to offline engine on limit/offline)
+      if (AI_BRIDGE_URL && AI_BRIDGE_URL.startsWith('https://') && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+        const box = document.getElementById('chatMessages');
+        const typingEl = document.createElement('div');
+        typingEl.className = 'chat-msg-bot';
+        typingEl.innerHTML = '<div class="text-[12px] font-bold text-[#125699]">✨ AI સત્તાવાર નિયમો ચકાસીને જવાબ તૈયાર કરી રહ્યું છે...</div>';
+        if (box) { box.appendChild(typingEl); box.scrollTop = box.scrollHeight; }
+
+        const ctxText = buildLocalContextForAI(activeQNum, candidates);
+        const aiAns = await askAiBridge(query, chatSelectedQ, ctxText);
+        if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+
+        if (aiAns) {
+          const qTag = activeQNum ? `પ્રશ્ન ${activeQNum}` : (chatSelectedQ === 'field' ? 'ફિલ્ડ નિયમ' : 'Q1–Q40 AI સહાયક');
+          appendBotMessage(`
+            <div class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10.5px] font-extrabold mb-1.5">✨ સ્માર્ટ AI સહાયક • ${escapeHtml(qTag)}</div>
+            <div class="text-[12.5px] leading-relaxed">${formatAiText(aiAns)}</div>
+            <div class="mt-2 pt-2 border-t border-slate-100 text-[10.5px] font-bold text-slate-500">📘 સંદર્ભ: વસ્તી ગણતરી 2027 સત્તાવાર નિયમ આધારિત • ખાસ સ્થિતિમાં સુપરવાઈઝરની સલાહ લો.</div>
+            ${activeQNum ? `<div class="mt-2"><button type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-[#0f4c81] text-[11px] font-extrabold" data-jump-q="${activeQNum}">📖 પ્રશ્ન ${activeQNum} ની પૂરી ગાઇડ ખોલો →</button></div>` : ''}
+          `);
+          return;
+        }
+      }
 
       // Strict grounding threshold — if no strong rule match, direct to Supervisor!
       const best = candidates[0];
