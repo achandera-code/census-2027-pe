@@ -1,5 +1,5 @@
 /* ભારતની જનગણના 2027 — PE એપ : offline cache */
-const CACHE = 'janganana-2027-pe-v1';
+const CACHE = 'janganana-2027-pe-v2';
 const LOCAL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const REMOTE = [
   'https://cdn.tailwindcss.com/3.4.17',
@@ -11,7 +11,10 @@ self.addEventListener('install', (e) => {
     const c = await caches.open(CACHE);
     await c.addAll(LOCAL).catch(() => {});
     for (const u of REMOTE) {
-      try { await c.add(new Request(u, { mode: 'cors' })); } catch (err) { /* online-only fallback */ }
+      try { await c.add(new Request(u, { mode: 'cors' })); }
+      catch (err) {
+        try { await c.add(new Request(u, { mode: 'no-cors' })); } catch (err2) { /* online-only fallback */ }
+      }
     }
     self.skipWaiting();
   })());
