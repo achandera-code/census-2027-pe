@@ -1,0 +1,18 @@
+{
+  "name": "ભારતની જનગણના 2027",
+  "short_name": "જનગણના 2027",
+  "description": "વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ",
+  "lang": "gu",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#124e8c",
+  "background_color": "#f2f6fb",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
