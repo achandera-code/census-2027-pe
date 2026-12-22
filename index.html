@@ -630,7 +630,7 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=17" />
+  <link rel="stylesheet" href="./app.css?v=18" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2873,6 +2873,7 @@
     };
 
     let chatSelectedQ = 'all';
+    let chatHistory = [];
 
     function initChatSelector() {
       const sel = document.getElementById('chatQSelect');
@@ -3131,10 +3132,11 @@
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 30000);
       try {
+        const histStr = chatHistory.slice(-4).map(m => `${m.r}:${m.t}`).join(' | ').slice(0, 500);
         const res = await fetch(AI_BRIDGE_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ query, selectedQ, context: contextText }),
+          body: JSON.stringify({ query, selectedQ, context: contextText, history: histStr }),
           signal: ctrl.signal
         });
         clearTimeout(timer);
@@ -3232,6 +3234,9 @@
         if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
 
         if (aiAns) {
+          chatHistory.push({ r: 'U', t: query.slice(0, 90) });
+          chatHistory.push({ r: 'A', t: aiAns.replace(/\s+/g, ' ').slice(0, 120) });
+          if (chatHistory.length > 4) chatHistory = chatHistory.slice(-4);
           const qTag = activeQNum ? `પ્રશ્ન ${activeQNum}` : (chatSelectedQ === 'field' ? 'ફિલ્ડ નિયમ' : 'Q1–Q40 AI સહાયક');
           appendBotMessage(`
             <div class="inline-block px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10.5px] font-extrabold mb-1.5">✨ સ્માર્ટ AI સહાયક • ${escapeHtml(qTag)}</div>
@@ -3350,6 +3355,7 @@
     document.getElementById('btnResetChat').addEventListener('click', () => {
       const box = document.getElementById('chatMessages');
       if (box) box.innerHTML = '';
+      chatHistory = [];
       setChatQuestion('all', false);
       openChatModal();
       showToast('નવી ચેટ શરૂ થઈ');
