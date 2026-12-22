@@ -8,8 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <style>
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       height: 100%;
@@ -239,12 +238,29 @@
       outline: none;
     }
     .field-input:focus { border-color: #125699; box-shadow: 0 0 0 3px rgba(18, 86, 153, 0.12); }
+    /* DARK MODE (EASY ON EYES) */
+    .dark-mode .app-shell { background: #0f172a; color: #e2e8f0; }
+    .dark-mode .app-scroll { background: #0f172a; }
+    .dark-mode .m3-card, .dark-mode .m3-tile { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    .dark-mode .m3-tile .text-slate-900, .dark-mode .m3-card .text-slate-900 { color: #f8fafc !important; }
+    .dark-mode .m3-tile .text-slate-500, .dark-mode .m3-card .text-slate-500, .dark-mode .m3-card .text-slate-600 { color: #cbd5e1 !important; }
+    .dark-mode .bottom-nav { background: #1e293b; border-top-color: #334155; }
+    .dark-mode .sheet-card { background: #1e293b; color: #f1f5f9; }
+    .dark-mode .drawer-panel { background: #1e293b; color: #f1f5f9; }
+    .dark-mode .drawer-item { color: #f1f5f9 !important; }
+    .dark-mode .drawer-item:hover { background: #334155 !important; }
+    .dark-mode input, .dark-mode select { background: #0f172a; color: #f8fafc; border-color: #475569; }
   </style>
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="વસ્તી ગણતરી 2027" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f4c81'/><text x='50' y='66' font-size='54' text-anchor='middle' fill='white'>📘</text></svg>" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=5" />
+  <link rel="stylesheet" href="./app.css?v=6" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -259,6 +275,7 @@
         <div id="topTitle" class="text-[15.5px] font-extrabold leading-tight truncate">વસ્તી ગણતરી 2027</div>
         <div id="topSub" class="text-[11px] text-blue-100 font-semibold truncate">ગણતરીદાર ફિલ્ડ સમજૂતી એપ (PE)</div>
       </div>
+      <button type="button" id="btnToggleDark" aria-label="ડાર્ક મોડ" title="ડાર્ક/લાઇટ મોડ" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-sm flex items-center justify-center shrink-0">🌙</button>
       <button type="button" id="btnOpenSkipChecker" class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold flex items-center gap-1 shrink-0">
         <span>⚡</span><span>નિયમ ચેકર</span>
       </button>
@@ -302,14 +319,15 @@
 
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="home"><span>🏠</span><span>ફિલ્ડ હોમ અને ત્વરિત ઉકેલ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>32 ફિલ્ડ કેસ અને ઉકેલ</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>40 ફિલ્ડ કેસ અને ઉકેલ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="saved"><span>⭐</span><span>મારા બુકમાર્ક કરેલા નિયમો</span><span id="drawerBmCount" class="ml-auto px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">0</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="questions"><span>📋</span><span>પ્રશ્ન 1 થી 40 માસ્ટર ગાઇડ</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="script"><span>🗣️</span><span>ઘરે પૂછવાના 7 સીધા સવાલો</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="skip"><span>⚡</span><span>ઉંમર-સ્થિતિ સ્કિપ નિયમ ચેકર</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="agecalc"><span>🎂</span><span>અજ્ઞાત ઉંમર અંદાજ કેલ્ક્યુલેટર</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="game"><span>🎯</span><span>1-મિનિટ ફિલ્ડ ટ્રેપ ટેસ્ટ (ગેમ)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="map"><span>🗺️</span><span>નજરી નકશો, ચિન્હો & ચેકલિસ્ટ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="videos"><span>🎬</span><span>15 YouTube તાલીમ વિડિયો</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="videos"><span>🎬</span><span>19 YouTube તાલીમ વિડિયો</span></button>
 
         <div class="my-2 border-t border-slate-200"></div>
         <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed">
@@ -757,6 +775,111 @@
           'ફિલ્ડ નોટબુકમાં ભવન નંબર, મકાન નંબર અને થયેલી ભૂલ લખી સુપરવાઇઝર/ચાર્જ ઓફિસરને જાણ કરો.'
         ],
         dont: 'ખોટી એન્ટ્રી છુપાવવા નકલી મકાન નંબર ઊભો ન કરશો.'
+      },
+      {
+        id: 'c33', cat: 'trap', icon: '🏷️',
+        title: 'Q10 જાતિ: SC/ST લિસ્ટમાં નામ ન મળે કે કહેવાની ના પાડે તો?',
+        verdict: '10A=No, 10B=No કરી → 10C માં જાતે લખો / "કહેવી નથી"',
+        badgeColor: 'bg-rose-100 text-rose-900',
+        keywords: 'જાતિ caste 10A 10B 10C SC ST list missing declare ના પાડે',
+        steps: [
+          'પહેલા 10A (SC) પૂછો — લિસ્ટમાં જાતિ મળે તો જ પસંદ કરો.',
+          'જો વ્યક્તિ SC કે ST છે પણ ડ્રોપડાઉન લિસ્ટમાં નામ નથી મળતું, તો પાછા આવીને 10A = No અને 10B = No કરો.',
+          'પછી 10C ખુલશે — ત્યાં જાતિનું નામ જાતે ટાઇપ કરો, અથવા જો વ્યક્તિ ના પાડે તો "Does not want to declare (કહેવી નથી)" પસંદ કરો.',
+          'General / OBC માટે 10A = No, 10B = No રાખી 10C માં નામ અથવા "કોઈ જાતિ નથી" પસંદ કરો.'
+        ],
+        dont: 'ડ્રોપડાઉનમાં ન મળે તો કોઈ નજીકની ખોટી SC/ST જાતિ પસંદ ન કરશો.'
+      },
+      {
+        id: 'c34', cat: 'trap', icon: '🕉️',
+        title: 'SC અને ST કયા ધર્મોને લાગુ પડે? (મોટો ટ્રેપ!)',
+        verdict: 'SC = માત્ર હિન્દુ, શીખ, બૌદ્ધ | ST = બધા ધર્મો',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        keywords: 'SC ST religion ધર્મ હિન્દુ શીખ બૌદ્ધ ખ્રિસ્તી મુસ્લિમ',
+        steps: [
+          'અનુસૂચિત જાતિ (SC) નો દરજ્જો માત્ર હિન્દુ, શીખ અને બૌદ્ધ ધર્મમાં જ માન્ય છે.',
+          'અનુસૂચિત જનજાતિ (ST) તમામ ધર્મો (હિન્દુ, ખ્રિસ્તી, મુસ્લિમ, બૌદ્ધ વગેરે) ને લાગુ પડે છે.'
+        ],
+        dont: 'મુસ્લિમ કે ખ્રિસ્તી ધર્મવાળી વ્યક્તિ માટે SC (10A=Yes) ન નોંધવું.'
+      },
+      {
+        id: 'c35', cat: 'people', icon: '👪',
+        title: 'Q11-12 માતા-પિતા મૃત્યુ પામ્યા હોય કે અલગ રહેતા હોય તો?',
+        verdict: 'તો પણ નામ, જન્મતારીખ, જન્મસ્થળ અને ધર્મ લખવા જ પડશે!',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        keywords: 'માતા પિતા father mother dead deceased અલગ Q11 Q12',
+        steps: [
+          'જો માતા કે પિતા આ જ પરિવારના સભ્ય હોય તો ચેકબોક્સ ટિક કરો — યાદીમાંથી સીધું નામ પસંદ થઈ જશે.',
+          'જો તેઓ અલગ ઘરમાં રહેતા હોય અથવા દુનિયામાં ન હોય, તો પણ તેમનું નામ, જન્મતારીખ, જન્મસ્થળ અને ધર્મ ભરવાનો રહેશે.'
+        ],
+        dont: 'પિતા હયાત નથી એટલે Q11 ખાલી ન છોડશો — તેમનું નામ અને જન્મસ્થળ સભ્યને પૂછીને લખો.'
+      },
+      {
+        id: 'c36', cat: 'trap', icon: '💍',
+        title: 'અલગ રહેતા (Separated) vs છૂટાછેડા (Divorced) & લિવ-ઇન',
+        verdict: 'કાયદાકીય અંત = છૂટાછેડા | બાકી અલગ રહેતા | લિવ-ઇન = પરિણીત',
+        badgeColor: 'bg-purple-100 text-purple-900',
+        keywords: 'લગ્ન છૂટાછેડા અલગ separated divorced live-in marital status Q5 Q6',
+        steps: [
+          'પતિ-પત્ની અલગ રહે છે પણ કાયદેસર છૂટાછેડા થયા નથી = "અલગ રહેતા (Separated)".',
+          'કોર્ટ/કાયદેસર રીતે લગ્ન પૂરા થઈ ગયા છે = "છૂટાછેડા લીધેલ (Divorced)".',
+          'લિવ-ઇન રિલેશનશિપમાં રહેતા લોકો = "વર્તમાનમાં પરિણીત".',
+          'જો એકથી વધુ લગ્ન કર્યા હોય તો લગ્ન સમયની ઉંમર હંમેશા "પ્રથમ લગ્ન સમયની ઉંમર" જ લખો.'
+        ],
+        dont: 'નાના બાળકોની વૈવાહિક સ્થિતિ પૂછ્યા વગર જાતે "અપરિણીત" ન ધારી લો.'
+      },
+      {
+        id: 'c37', cat: 'people', icon: '🗣️',
+        title: 'ધર્મ, રાષ્ટ્રીયતા અને માતૃભાષા — ભાષા પરથી અનુમાન ન કરો!',
+        verdict: 'દરેક સભ્યનું અલગ પૂછો — પરિવારના બધાનો ધર્મ એક જેવો ન પણ હોય',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        keywords: 'ધર્મ રાષ્ટ્રીયતા માતૃભાષા religion nationality language mother tongue',
+        steps: [
+          'રાષ્ટ્રીયતા ડિફોલ્ટ "ભારતીય" દેખાય તો પણ પત્ની/બાળકો માટે અલગથી ચકાસો.',
+          'એક જ ઘરમાં પતિ-પત્નીનો ધર્મ અલગ હોઈ શકે, એટલે દરેક સભ્યને અલગ પૂછો.',
+          'માતૃભાષા માત્ર બોલાતી ભાષા છે (જેમ કે ઉર્દૂ કે પંજાબી બોલતા લોકોનો ધર્મ અલગ હોઈ શકે).'
+        ],
+        dont: 'નામ, દેખાવ કે ભાષા પરથી ક્યારેય જાતિ, ધર્મ કે લિંગનું અનુમાન ન લગાવશો!'
+      },
+      {
+        id: 'c38', cat: 'work', icon: '🏢',
+        title: 'Q22 કામદારનો પ્રકાર: સરકારી નોકર, ભાગીદાર, પરિવારનો કામદાર',
+        verdict: 'બધા સરકારી નોકર = Employee | 2 અસંબંધી ભાગીદાર = Single Worker',
+        badgeColor: 'bg-teal-100 text-teal-900',
+        keywords: 'Q22 employer employee single worker family worker સરકારી ભાગીદાર',
+        steps: [
+          'જે બીજાને પગારે રાખે તે "Employer (નિયોક્તા)". જે પગાર/મજૂરી માટે કામ કરે તે "Employee (કર્મચારી)".',
+          'તમામ સરકારી કર્મચારીઓ (રાષ્ટ્રપતિ, MP, શિક્ષક, પોલીસ) હંમેશા "Employee" ગણાય.',
+          'એકલા કામ કરનાર અથવા 2 બિન-સંબંધી ભાગીદાર = બંને "Single Worker".',
+          'પરિવારના ધંધામાં પગાર વગર મદદ કરનાર = "Family Worker".'
+        ],
+        dont: 'ગૃહિણીને પૂછ્યા વગર "Housewife" ન નાખશો — કદાચ તે દૂધ વેચતી હોય કે સિલાઈ કરતી હોય!'
+      },
+      {
+        id: 'c39', cat: 'work', icon: '🛵',
+        title: 'Q24-25 કામની શોધ (Part-time) & કામના સ્થળનું અંતર',
+        verdict: '4 કલાક કે ઓછા = Part-time | માત્ર 1 તરફનું અંતર લખો!',
+        badgeColor: 'bg-sky-100 text-sky-900',
+        keywords: 'Q24 Q25 travel distance part time full time અંતર કિલોમીટર',
+        steps: [
+          'Q24: કામ શોધનાર વ્યક્તિ 4 કલાક કે તેનાથી ઓછા સમય માટે કામ માંગે તો "Part-time", વધુ માટે "Full-time".',
+          'Q25: ઘરેથી કામના સ્થળનું માત્ર 1 તરફનું (One-way) અંતર કિમીમાં લખો (દા.ત. જવાનું 25 + આવવાનું 25 = 50 નહીં, માત્ર 25 લખો!).',
+          'એકથી વધુ વાહન વાપરે તો સૌથી લાંબા અંતરવાળું વાહન પસંદ કરો.'
+        ],
+        dont: 'આવવા-જવાનું બંને અંતર ભેગું કરીને ન લખશો.'
+      },
+      {
+        id: 'c40', cat: 'app', icon: '✅',
+        title: 'સુપરવાઇઝર 20% ચેકિંગ & એડિટ બાદ ફરી સહી (Re-signature) નિયમ!',
+        verdict: 'Sync કરેલી એન્ટ્રી સુધારો તો ઉત્તરદાતાની સહી ફરી લેવી પડશે!',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
+        keywords: 'સુપરવાઇઝર supervisor 20% signature સહી edit sync remark',
+        steps: [
+          'સુપરવાઇઝર એપ માત્ર ઓનલાઇન ચાલે છે અને દરેક ગણતરીદારના 20% ઘરો ઓટોમેટિક ચેક માટે આવે છે.',
+          'જો સુપરવાઇઝર કોઈ ભૂલ બતાવે તો તમે Sync કર્યા પછી પણ તે રેકોર્ડ સુધારી શકો છો.',
+          'મહત્વનું: PE ફેઝ-2 માં રેકોર્ડ સુધાર્યા પછી ઉત્તરદાતા પાસે જઈને ફરીથી સહી (Signature) લેવી ફરજિયાત છે.'
+        ],
+        dont: 'એડિટ કર્યા પછી જાતે સહી ન કરશો — ઉત્તરદાતાની સાચી સહી ફરીથી લો.'
       }
     ];
 
@@ -824,7 +947,11 @@
       { id:'v12', cat:'cases', lang:'હિન્દી/પંજાબી', dur:'34:43', title:'PE App All Special Cases (દુકાન, પશુશાળા, મૃત્યુ, નવું ભવન, સંસ્થાગત 999)', channel:'Back to Books', url:'https://www.youtube.com/watch?v=GJv4LZbuQxA', points:['મુખિયાના મૃત્યુ બાદ નવા મુખિયાની એન્ટ્રી','નવું ભવન 8/1 અને નવું મકાન 9001','સંસ્થાગત પરિવાર (કોડ 999) હોસ્ટેલ/જેલ'] },
       { id:'v13', cat:'app', lang:'હિન્દી', dur:'49:22', title:'Census 2027 PE App ની 10 મોટી સમસ્યાઓ અને લાઇવ સોલ્યુશન (Part 1)', channel:'Census 2027 Learning Hub', url:'https://www.youtube.com/watch?v=hseSMsWBlk8', points:['ફેમિલી સાઇઝ સુધારો, સભ્ય ઉમેરો/ડિલીટ','મુખિયા ડિલીટ ન થાય — Edit કરવાની રીત','Sync બાદ Processing સ્ટેટસ અને Pending = 0'] },
       { id:'v14', cat:'app', lang:'હિન્દી', dur:'26:48', title:'Population Enumeration 1–40 Questions કેવી રીતે ભરવા? (Full Tutorial)', channel:'TECH HELP DESK 2.0', url:'https://www.youtube.com/watch?v=DMFpFOiT7NA', points:['પ્રશ્ન 1 થી 40 ની સ્ટેપ-બાય-સ્ટેપ સમજ','Houseless અને Revisional Round પ્રક્રિયા','સામાન્ય ભૂલો અને સાવચેતીઓ'] },
-      { id:'v15', cat:'app', lang:'માસ્ટર ગાઇડ', dur:'31:13', title:'PE App 27-Chapter Complete Field Traps (Q10, Q13, Q18-28, Sync, Supervisor)', channel:'KBC Guide (27 Chapters)', url:'https://www.youtube.com/watch?v=dHo-ewGvo5U', points:['Language Lock, Two-Pass Rule & AHL Pending Trap','Q20-21 સરકારી સ્ટાફ & સિક્યુરિટી ગાર્ડ ટ્રેપ, Q27 પ્રસૂતિ ટ્રેપ','28 ફેબ્રુ. બેઘર (000/1001), 1-5 માર્ચ પુનરાવર્તન & 20% સુપરવાઇઝર ચેક'] }
+      { id:'v15', cat:'app', lang:'માસ્ટર ગાઇડ', dur:'31:13', title:'PE App 27-Chapter Complete Field Traps (Q10, Q13, Q18-28, Sync, Supervisor)', channel:'KBC Guide (27 Chapters)', url:'https://www.youtube.com/watch?v=dHo-ewGvo5U', points:['Language Lock, Two-Pass Rule & AHL Pending Trap','Q20-21 સરકારી સ્ટાફ & સિક્યુરિટી ગાર્ડ ટ્રેપ, Q27 પ્રસૂતિ ટ્રેપ','28 ફેબ્રુ. બેઘર (000/1001), 1-5 માર્ચ પુનરાવર્તન & 20% સુપરવાઇઝર ચેક'] },
+      { id:'v16', cat:'gujarati', lang:'ગુજરાતી', dur:'06:43', title:'વસ્તી ગણતરી 2027 ફેઝ-2 તાલીમ — નામ, ઉંમર, લગ્ન, ધર્મ & જાતિના પાકા નિયમો', channel:'Vipulbhojanieducation', url:'https://www.youtube.com/watch?v=FCiISDRTpsE', points:['નામ આગળ શ્રી/ડો. નહીં & 32 સંબંધ કોડ','SC માત્ર હિન્દુ/શીખ/બૌદ્ધ | ST બધા ધર્મો','અલગ રહેતા vs છૂટાછેડા & લિવ-ઇન નિયમ'] },
+      { id:'v17', cat:'app', lang:'હિન્દી', dur:'16:49', title:'PE App Q7 થી Q12 લાઇવ ડેમો (જાતિ 10A/10B/10C અને માતા-પિતા વિગત)', channel:'Bhairav tech bhadesar', url:'https://www.youtube.com/watch?v=lPhen3ZkrHU', points:['10A/10B માં લિસ્ટ ન મળે તો 10C મેન્યુઅલ એન્ટ્રી','માતા-પિતા મૃત્યુ પામ્યા હોય તો પણ Q11-12 ભરવા','દરેક સભ્યની રાષ્ટ્રીયતા અને ધર્મ અલગ પસંદ કરવો'] },
+      { id:'v18', cat:'cases', lang:'હિન્દી', dur:'08:31', title:'PE App Q22 થી Q25 (કામદારના પ્રકાર, પાર્ટ-ટાઇમ અને કામનું અંતર)', channel:'Bhairav tech bhadesar', url:'https://www.youtube.com/watch?v=ig8NYA6oTuY', points:['સરકારી નોકર = Employee | ભાગીદાર = Single Worker','4 કલાક કે ઓછા = Part-time કામની શોધ','માત્ર 1 તરફનું (One-way) અંતર કિમીમાં'] },
+      { id:'v19', cat:'app', lang:'હિન્દી', dur:'07:40', title:'PE App સુપરવાઇઝર મોડ્યુલ — 20% ચેકિંગ, રિમાર્ક, સહી અને સિંક', channel:'Census 2027 Learning Hub', url:'https://www.youtube.com/watch?v=-6l-4cOp_g4', points:['સુપરવાઇઝર એપ ઓનલાઇન ચાલે છે (20% રેકોર્ડ)','બધા રેકોર્ડ માટે એક જ રિમાર્ક અને ડિજિટલ સહી','સુધારો કર્યા પછી ઉત્તરદાતાની સહી ફરી લેવી'] }
     ];
 
     // =========================================================================
@@ -1252,15 +1379,26 @@
             <div class="font-extrabold mb-0.5">⚠️ ભૂલથી આ ન કરવું:</div>
             ${esc(c.dont)}
           </div>
-          <button type="button" id="sheetBmBtn" class="w-full py-2.5 rounded-xl font-bold text-xs ${isBm ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-[#125699] text-white'}">
-            ${isBm ? '⭐ બુકમાર્ક કરેલ છે (દૂર કરો)' : '☆ આ નિયમ બુકમાર્કમાં સેવ કરો'}
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="sheetBmBtn" class="py-2.5 rounded-xl font-bold text-xs ${isBm ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-[#125699] text-white'}">
+              ${isBm ? '⭐ સેવ કરેલ છે' : '☆ બુકમાર્ક કરો'}
+            </button>
+            <button type="button" id="sheetWaBtn" class="py-2.5 rounded-xl font-bold text-xs bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 transition">
+              📤 WhatsApp મોકલો
+            </button>
+          </div>
         </div>
       `;
       openSheet(`${c.icon} ${c.title}`, html, () => {
         document.getElementById('sheetBmBtn').addEventListener('click', () => {
           toggleBookmark(c.id);
           openCaseSheet(c);
+        });
+        document.getElementById('sheetWaBtn').addEventListener('click', () => {
+          const txt = `${c.icon} *${c.title}*\n\n✅ *ઉકેલ:* ${c.verdict}\n\n` +
+            c.steps.map((s, i) => `${i+1}. ${s}`).join('\n') +
+            `\n\n⚠️ *ધ્યાન રાખો:* ${c.dont}\n\n— વસ્તી ગણતરી 2027 ફિલ્ડ ગાઇડ (A.v. chandera)`;
+          window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
         });
       });
     }
@@ -1305,7 +1443,7 @@
           <div class="rounded-2xl p-3.5 text-white shadow-md" style="background:linear-gradient(135deg,#13589c 0%,#0a3561 100%);">
             <div class="flex items-center justify-between gap-2 mb-2">
               <div>
-                <div class="text-[11px] text-blue-200 font-bold">32 ફિલ્ડ કેસ • Q1-40 • 15 વિડિયોનો નિચોડ</div>
+                <div class="text-[11px] text-blue-200 font-bold">40 ફિલ્ડ કેસ • Q1-40 • 19 વિડિયોનો નિચોડ</div>
                 <div class="text-[15px] font-extrabold">કોઈ પણ મૂંઝવણ? 5 સેકન્ડમાં ઉકેલ!</div>
               </div>
               <div class="px-2.5 py-1 rounded-xl bg-white/15 text-center shrink-0">
@@ -1313,9 +1451,10 @@
                 <div class="text-[9.5px] text-blue-100">ચેકલિસ્ટ</div>
               </div>
             </div>
-            <div class="relative">
-              <input type="search" id="homeSearchInput" value="${esc(state.globalSearch)}" placeholder="શોધો: તાળું, શાળા, ગાર્ડ, પ્રસૂતિ, SC, joint, સિંક..." class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold placeholder:text-slate-400 outline-none shadow-sm" />
+            <div class="relative flex items-center">
+              <input type="search" id="homeSearchInput" value="${esc(state.globalSearch)}" placeholder="શોધો: તાળું, જાતિ, લગ્ન, ગાર્ડ, પ્રસૂતિ, સહી..." class="w-full pl-9 pr-11 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold placeholder:text-slate-400 outline-none shadow-sm" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm">🔍</span>
+              <button type="button" id="btnVoiceSearch" aria-label="બોલીને શોધો" title="ગુજરાતીમાં બોલીને શોધો" class="absolute right-1.5 w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0f4c81] flex items-center justify-center text-sm active:scale-95 transition">🎤</button>
             </div>
           </div>
 
@@ -1361,6 +1500,18 @@
             </button>
           </div>
 
+          <!-- 1-TAP INTERVIEW SCRIPT -->
+          <button type="button" id="btnHomeScript" class="w-full m3-card p-2.5 px-3 flex items-center justify-between gap-2 text-left active:scale-[0.99] transition border-blue-200 bg-blue-50/50">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-[#0f4c81] text-white flex items-center justify-center text-lg shrink-0">🗣️</span>
+              <div>
+                <div class="text-[12.5px] font-extrabold text-[#0b3a69]">ઘરે જઈને શું પૂછવું? (7 સીધા સવાલો)</div>
+                <div class="text-[10.5px] text-slate-600">સરળ ગુજરાતીમાં વાતચીત સ્ક્રિપ્ટ — 1 મિનિટમાં વાંચો</div>
+              </div>
+            </div>
+            <span class="text-[#0f4c81] font-extrabold text-sm">→</span>
+          </button>
+
           <!-- 6 CORE MODULES GRID -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" class="m3-tile" data-jump="cases:house">
@@ -1390,7 +1541,7 @@
             </button>
             <button type="button" class="m3-tile" data-jump="videos:all">
               <div class="w-10 h-10 rounded-2xl bg-red-100 flex items-center justify-center text-xl mb-1">🎬</div>
-              <div class="text-[12.5px] font-extrabold text-slate-900">15 YouTube વિડિયો</div>
+              <div class="text-[12.5px] font-extrabold text-slate-900">19 YouTube વિડિયો</div>
               <div class="text-[10.5px] text-slate-500">ગુજરાતી & લાઇવ ડેમો</div>
             </button>
           </div>
@@ -1414,6 +1565,10 @@
 
       document.querySelectorAll('.wiz-trigger').forEach(b => b.addEventListener('click', () => openDecisionWizard(b.dataset.wiz)));
       document.getElementById('btnHomeAgeCalc').addEventListener('click', openAgeCalculator);
+      const bs = document.getElementById('btnHomeScript');
+      if (bs) bs.addEventListener('click', openInterviewScript);
+      const bv = document.getElementById('btnVoiceSearch');
+      if (bv) bv.addEventListener('click', startVoiceSearch);
       document.getElementById('btnHomeTrapGame').addEventListener('click', openTrapGame);
 
       document.querySelectorAll('[data-jump]').forEach(b => {
@@ -1725,6 +1880,69 @@
     document.getElementById('sheetBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'sheetBackdrop') closeSheet();
     });
+    function openInterviewScript() {
+      const html = `
+        <div class="space-y-2.5 text-[12.5px] text-slate-800 leading-relaxed">
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-[#0b3a69] text-xs font-bold">
+            ઘરના દરવાજે નમ્રતાથી ID બતાવીને આ ક્રમમાં સરળતાથી પૂછો:
+          </div>
+          <ol class="space-y-2 list-decimal pl-5">
+            <li><b>પરિચય & SE ID:</b> "નમસ્તે, હું વસ્તી ગણતરી 2027 માટે આવ્યો છું. શું તમે ઓનલાઇન સ્વ-ગણતરી (SE ID) કરી છે? બધી માહિતી 100% ગુપ્ત રહેશે."</li>
+            <li><b>કુલ સભ્યો:</b> "અત્યારે આ ઘરમાં કુલ કેટલા સભ્યો કાયમી રહે છે? (નવજાત બાળક, વૃદ્ધ અને અસ્થાયી બહાર ગયેલા સહિત)"</li>
+            <li><b>ક્રમ & સંબંધ:</b> "મુખિયા કોણ છે? બાકીના સભ્યોના નામ અને મુખિયા સાથેનો સંબંધ જણાવો (શ્રી/ડો. વગર)."</li>
+            <li><b>ઉંમર, લગ્ન & ભાષા:</b> "દરેકની સાચી જન્મતારીખ, વૈવાહિક સ્થિતિ (બાળકો સહિત), ધર્મ અને માતૃભાષા અલગથી જણાવો."</li>
+            <li><b>જાતિ & શિક્ષણ:</b> "અનુસૂચિત જાતિ (SC), જનજાતિ (ST) કે અન્ય જાતિ? અને પૂર્ણ કરેલો અભ્યાસ (પાસ) કયો છે?"</li>
+            <li><b>કામ & આવન-જાવન:</b> "છેલ્લા 1 વર્ષમાં કોઈ કામ, ખેતી, દુકાન કે પશુપાલનમાં મદદ કરી? કામના સ્થળનું 1 તરફનું અંતર કેટલું?"</li>
+            <li><b>મહિલાઓ માટે (પ્રસૂતિ):</b> "માત્ર વિવાહિત/વિધવા/અલગ/છૂટાછેડા લીધેલ બહેનોને જીવિત બાળકો & છેલ્લા 1 વર્ષના જન્મ વિશે પૂછી લો."</li>
+          </ol>
+          <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-900 font-bold">
+            ✅ છેલ્લે માહિતી ફરી વાંચીને ઉત્તરદાતાની સાચી સહી લો (રેકોર્ડ સુધારો તો ફરી સહી જરૂરી!).
+          </div>
+          <div class="text-center text-[11px] font-extrabold text-[#0f4c81] pt-1">A.v. chandera</div>
+        </div>
+      `;
+      openSheet('🗣️ ઘરે પૂછવાના 7 સીધા સવાલો', html);
+    }
+
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('આ બ્રાઉઝરમાં વોઇસ સર્ચ સપોર્ટ નથી — કીબોર્ડથી લખો');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'gu-IN';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast('🎤 બોલો... (દા.ત. તાળું, જાતિ, લગ્ન)');
+      rec.onresult = (e) => {
+        const spoken = (e.results[0][0].transcript || '').trim();
+        if (spoken) {
+          state.globalSearch = spoken;
+          render();
+          showToast('શોધ્યું: ' + spoken);
+        }
+      };
+      rec.onerror = () => showToast('અવાજ સંભળાયો નહીં, ફરી પ્રયત્ન કરો');
+      try { rec.start(); } catch (e) {}
+    }
+
+    // Dark mode toggle (persisted)
+    const darkBtn = document.getElementById('btnToggleDark');
+    function applyDark(isDark) {
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      if (darkBtn) darkBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+    try { applyDark(localStorage.getItem('census2027_dark') === '1'); } catch (e) {}
+    if (darkBtn) {
+      darkBtn.addEventListener('click', () => {
+        const next = !document.documentElement.classList.contains('dark-mode');
+        applyDark(next);
+        try { localStorage.setItem('census2027_dark', next ? '1' : '0'); } catch (e) {}
+        showToast(next ? 'ડાર્ક મોડ ચાલુ' : 'લાઇટ મોડ ચાલુ');
+      });
+    }
+
     document.getElementById('btnOpenSkipChecker').addEventListener('click', openSkipChecker);
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1735,6 +1953,7 @@
       btn.addEventListener('click', () => {
         const g = btn.dataset.go;
         closeDrawer();
+        if (g === 'script') { openInterviewScript(); return; }
         if (g === 'skip') { openSkipChecker(); return; }
         if (g === 'agecalc') { openAgeCalculator(); return; }
         if (g === 'game') { openTrapGame(); return; }
