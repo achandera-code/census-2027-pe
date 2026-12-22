@@ -630,7 +630,7 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=15" />
+  <link rel="stylesheet" href="./app.css?v=16" />
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -2674,6 +2674,43 @@
 
     const CHAT_EXTRA_KB = [
       {
+        id: 'q1_moto_parnit',
+        q: 1, tag: 'Q1 • મોટો દીકરો પરિણીત હોય તો',
+        ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 1 (6-સ્તર વંશવેલો)',
+        kw: 'મોટો પરિણીત મોટો પરણેલો મોટા દીકરાના લગ્ન moto parnit parnelo older married',
+        title: 'મોટો દીકરો પરિણીત હોય તો સભ્યોનો ક્રમ શું રાખવો?',
+        ans: 'અહીં 2 પરિસ્થિતિ બને છે:\n(1) જો મોટો દીકરો પરિણીત હોય અને નાનો દીકરો/દીકરી અપરિણીત હોય: નિયમ મુજબ અપરિણીત બાળકો (સ્તર-3) હંમેશા પરિણીત દીકરાના પરિવાર (સ્તર-4) પહેલાં આવે છે! તેથી પહેલાં નાના અપરિણીત દીકરા/દીકરીનું નામ આવશે, અને પછી મોટા પરિણીત દીકરા + તેની પત્ની (પુત્રવધૂ) + તેમના બાળકોનું નામ સાથે આવશે.\n(2) જો ઘરમાં કોઈ અપરિણીત બાળક ન હોય (અથવા બંને દીકરા પરિણીત હોય): તો મુખિયા અને પત્ની પછી સીધો મોટો પરિણીત દીકરો + તેની પત્ની + તેના બાળકો, અને તે પછી નાનો પરિણીત દીકરો + તેનું કુટુંબ આવે.',
+        ex: 'કેસ-1 (નાનો અપરિણીત): 1.મુખિયા → 2.પત્ની → 3.નાનો અપરિણીત દીકરો → 4.મોટો પરિણીત દીકરો → 5.પુત્રવધૂ → 6.પૌત્ર | કેસ-2 (બંને પરિણીત): 1.મુખિયા → 2.પત્ની → 3.મોટો પરિણીત દીકરો + પત્ની + બાળકો → 4.નાનો પરિણીત દીકરો + પત્ની + બાળકો.'
+      },
+      {
+        id: 'q1_banne_parnit',
+        q: 1, tag: 'Q1 • બંને દીકરા પરિણીત હોય તો',
+        ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 1 (સ્તર-4)',
+        kw: 'બંને પરિણીત બંને પરણેલા બધા દીકરા પરિણીત બે દીકરા banne parnit both married',
+        title: 'બંને (કે બધા) દીકરા પરિણીત હોય તો ક્રમ કેવી રીતે લખવો?',
+        ans: 'જો બધા દીકરા પરિણીત હોય, તો પહેલાં મોટા પરિણીત દીકરાનું આખું કુટુંબ (મોટો દીકરો → તેની પત્ની → તેમના બાળકો) લખો. તે પૂરું થયા પછી જ બીજા/નાના પરિણીત દીકરાનું કુટુંબ (નાનો દીકરો → તેની પત્ની → તેમના બાળકો) લખવું. ક્યારેય બધા ભાઈઓ પહેલાં અને બધી વહુઓ પછી ન લખવી.',
+        ex: '1.મુખિયા → 2.પત્ની → 3.મોટો દીકરો → 4.મોટી પુત્રવધૂ → 5.મોટાના બાળકો → 6.નાનો દીકરો → 7.નાની પુત્રવધૂ → 8.નાનાના બાળકો.'
+      },
+      {
+        id: 'q1_mata_pita',
+        q: 1, tag: 'Q1 • માતા-પિતા / દાદા-દાદી / ભાઈ-બહેન',
+        ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 1 (સ્તર-5)',
+        kw: 'માતા પિતા દાદા દાદી સાસુ સસરા ભાઈ બહેન mata pita parents dada dadi સગાં',
+        title: 'મુખિયાના માતા-પિતા, ભાઈ-બહેન કે અન્ય સગાંનું નામ કયા ક્રમે લખવું?',
+        ans: 'જો દીકરો ઘરનો મુખિયા હોય, તો તેના માતા-પિતા, અપરિણીત/પરિણીત ભાઈ-બહેન અને અન્ય સગાં "સ્તર-5 (અન્ય સગાં)" માં આવે છે — એટલે કે મુખિયાના પોતાના અપરિણીત અને પરિણીત બાળકોના કુટુંબ પૂરા થયા પછી તેમનું નામ લખાય. (અને જો પિતા પોતે મુખિયા હોય, તો પિતા ક્રમ-1 અને માતા ક્રમ-2 પર આવે).',
+        ex: 'દીકરો મુખિયા હોય તો: 1.મુખિયા → 2.પત્ની → 3.બાળકો → 4.પિતા → 5.માતા → 6.ભાઈ/બહેન.'
+      },
+      {
+        id: 'q1_vahu',
+        q: 1, tag: 'Q1 • પુત્રવધૂ / વહુ અને પૌત્રનો ક્રમ',
+        ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 1 & 2',
+        kw: 'વહુ પુત્રવધૂ પૌત્ર vahu putravadhu daughter in law પત્ની સાથે',
+        title: 'પુત્રવધૂ (વહુ) અને પૌત્ર-પૌત્રીનું નામ ક્યાં લખવું?',
+        ans: 'પુત્રવધૂનું નામ હંમેશા તેના પતિ (પરિણીત દીકરા) ની તરત જ નીચે લખવું, અને તેમના બાળકો (પૌત્ર/પૌત્રી) તેના તરત પછી લખવા. પ્રશ્ન-2 (સંબંધ) માં પુત્રવધૂનો સંબંધ "પુત્રવધૂ" અને તેના બાળકનો સંબંધ મુખિયા સાથે "પૌત્ર/પૌત્રી" (દીકરો નહીં!) લખવો.',
+        ex: 'દીકરો → તેની પત્ની (પુત્રવધૂ) → તેમના બાળકો (પૌત્ર/પૌત્રી) — આખું નાનું કુટુંબ સાથે જ રહે.'
+      },
+      {
+        id: 'q1_nano_parnit',
         q: 1, tag: 'Q1 • સભ્યોનો ક્રમ (ખાસ કેસ)',
         ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 1 (6-સ્તર વંશવેલો)',
         kw: 'નાનો દીકરો પરિણીત મોટો અપરિણીત nano dikro parnit parnelo moto aparnit kram ક્રમ કોનું નામ પહેલા',
@@ -2773,6 +2810,7 @@
 
     const CHAT_Q_SUGGESTIONS = {
       all: [
+        'મોટો દીકરો પરિણીત હોય તો ક્રમ?',
         'નાનો દીકરો પરિણીત અને મોટો અપરિણીત ક્રમ',
         'ઘરને તાળું હોય તો ખાલી કે બંધ?',
         'ગૃહિણીને કામમાં ગણાય કે નહીં?',
@@ -2983,13 +3021,23 @@
         .replace(/\s+/g, ' ').trim();
     }
 
+    function tokenMatchesWord(text, tok) {
+      if (!text || !tok) return false;
+      // Prevent 'પરિણીત' from matching inside 'અપરિણીત'
+      if (tok === 'પરિણીત' || tok === 'parnit') {
+        const cleaned = text.replace(/અપરિણીત/g, ' ').replace(/aparnit/g, ' ');
+        return cleaned.includes(tok);
+      }
+      return text.includes(tok);
+    }
+
     function expandQueryTokens(query) {
       const norm = normalizeChatText(query);
       const rawTokens = norm.split(' ').filter(t => t.length >= 2);
       const expanded = new Set(rawTokens);
       rawTokens.forEach(tok => {
         Object.entries(CHAT_SYNONYMS).forEach(([k, arr]) => {
-          if (tok.includes(k) || k.includes(tok) || arr.some(a => tok.includes(a) || a.includes(tok))) {
+          if (tok === k || arr.includes(tok) || (tok.length >= 4 && k !== 'પરિણીત' && (tok.includes(k) || k.includes(tok)))) {
             expanded.add(k);
             arr.forEach(a => expanded.add(a));
           }
@@ -3005,9 +3053,47 @@
       if (rawNorm.length >= 5 && h.includes(rawNorm)) sc += 18;
       tokens.forEach(t => {
         if (t.length < 2) return;
-        if (h.includes(t)) sc += (t.length >= 4 ? 4 : 2);
+        if (tokenMatchesWord(h, t)) sc += (t.length >= 4 ? 4 : 2);
       });
       return sc;
+    }
+
+    function matchExactIntent(query, activeQNum) {
+      const q = normalizeChatText(query);
+      const hasNano = /(નાનો|નાના|nano|nana|younger)/.test(q);
+      const hasMoto = /(મોટો|મોટા|moto|mota|older|elder)/.test(q);
+      const hasBanne = /(બંને|બધા|બે|banne|both|badha)/.test(q);
+      const hasAparnit = /(અપરિણીત|કુંવારો|કુંવારી|અવિવાહિત|બાકી|aparnit|unmarried)/.test(q);
+      const cleanedForParnit = q.replace(/અપરિણીત/g, ' ').replace(/aparnit/g, ' ').replace(/unmarried/g, ' ');
+      const hasParnit = /(પરિણીત|પરણેલો|પરણેલા|પરણેલી|લગ્ન|parnit|parnelo|married)/.test(cleanedForParnit);
+
+      if (hasBanne && hasParnit) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_banne_parnit');
+      }
+      const motoParnitPhrase = /(મોટો|મોટા|moto|older)[^.]{0,16}(?:(?<!અ)પરિણીત|પરણેલો|પરણેલા|લગ્ન|parnelo|married)/.test(cleanedForParnit)
+        || /(નાનો|નાના|nano|younger)[^.]{0,16}(અપરિણીત|કુંવારો|અવિવાહિત|બાકી|aparnit|unmarried)/.test(q);
+      const nanoParnitPhrase = /(નાનો|નાના|nano|younger)[^.]{0,16}(?:(?<!અ)પરિણીત|પરણેલો|પરણેલા|લગ્ન|parnelo|married)/.test(cleanedForParnit)
+        || /(મોટો|મોટા|moto|older)[^.]{0,16}(અપરિણીત|કુંવારો|અવિવાહિત|બાકી|aparnit|unmarried)/.test(q);
+
+      if (motoParnitPhrase && !nanoParnitPhrase) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_moto_parnit');
+      }
+      if (nanoParnitPhrase && !motoParnitPhrase) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_nano_parnit');
+      }
+      if (hasMoto && hasParnit && !hasNano) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_moto_parnit');
+      }
+      if (hasNano && hasParnit) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_nano_parnit');
+      }
+      if (/(માતા|પિતા|દાદા|દાદી|સાસુ|સસરા|mata|pita|parents)/.test(q) && (activeQNum === 1 || /(ક્રમ|નામ|ક્યાં|લખ|kram|order)/.test(q))) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_mata_pita');
+      }
+      if (/(વહુ|પુત્રવધૂ|પૌત્ર|vahu|putravadhu)/.test(q) && (activeQNum === 1 || /(ક્રમ|નામ|ક્યાં|લખ|સંબંધ|kram)/.test(q))) {
+        return CHAT_EXTRA_KB.find(x => x.id === 'q1_vahu');
+      }
+      return null;
     }
 
     function handleChatQuery(rawQuery) {
@@ -3029,6 +3115,12 @@
       const genericQIntent = /(નિયમ|સમજાવો|ઉદાહરણ|સ્કિપ|કોને પૂછ|ભૂલ|સાવચેતી|કોડ|વિગત|rule|example|skip|code|mistake)/i.test(query);
 
       const candidates = [];
+
+      // 0. Exact Smart Intent check (handles nuances like મોટો પરિણીત vs નાનો પરિણીત vs બંને પરિણીત)
+      const exactHit = matchExactIntent(query, activeQNum);
+      if (exactHit) {
+        candidates.push({ type: 'extra', score: 99, item: exactHit });
+      }
 
       // 1. Score CHAT_EXTRA_KB (highest-precision curated field doubts)
       CHAT_EXTRA_KB.forEach(item => {
@@ -3100,7 +3192,7 @@
         replyHtml = `
           <div class="inline-block px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 text-[10.5px] font-extrabold mb-1.5">${escapeHtml(it.tag)}</div>
           <div class="font-extrabold text-[13px] text-[#0b3a69] leading-snug">${escapeHtml(it.title)}</div>
-          <div class="mt-1.5 text-[12.5px] leading-relaxed">${escapeHtml(it.ans)}</div>
+          <div class="mt-1.5 text-[12.5px] leading-relaxed whitespace-pre-line">${escapeHtml(it.ans)}</div>
           <div class="mt-2 p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950">
             <b>💡 ઉદાહરણ / ટિપ:</b> ${escapeHtml(it.ex)}
           </div>
