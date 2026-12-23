@@ -785,6 +785,42 @@
     .dark-mode .chat-bubble-family { background: #1e293b !important; color: #f1f5f9 !important; border-color: #334155 !important; }
     .dark-mode .flash-card-box { background: linear-gradient(160deg, #162238 0%, #111a2c 100%) !important; border-color: #334155 !important; color: #f8fafc !important; }
 
+  
+    /* === V3.1 HIGH-CONTRAST READABILITY FIX (LIGHT + DARK) === */
+    .v3-sheet-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .v3-sheet-title { color: #0f172a !important; }
+    .v3-sheet-close { background: #f1f5f9 !important; color: #0f172a !important; }
+    .v3-opt-btn {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #0f172a;
+    }
+    .v3-opt-btn:hover { border-color: #125699; background: #f8fafc; }
+    .v3-opt-ok { background: #ecfdf5 !important; border-color: #10b981 !important; color: #064e3b !important; }
+    .v3-opt-bad { background: #fff1f2 !important; border-color: #f43f5e !important; color: #881337 !important; }
+    .v3-opt-dim { background: #f8fafc !important; border-color: #e2e8f0 !important; color: #64748b !important; }
+    .v3-fb-ok { background: #d1fae5 !important; border: 1.5px solid #34d399 !important; color: #064e3b !important; }
+    .v3-fb-bad { background: #ffe4e6 !important; border: 1.5px solid #fb7185 !important; color: #881337 !important; }
+    .v3-q-text { color: #0f172a !important; }
+    .v3-sub-text { color: #475569 !important; }
+    .dark-mode .v3-sheet-header { background: #111a2c !important; border-bottom-color: #283650 !important; }
+    .dark-mode .v3-sheet-title { color: #f8fafc !important; }
+    .dark-mode .v3-sheet-close { background: #1e293b !important; color: #f8fafc !important; }
+    .dark-mode .v3-opt-btn { background: #18253d !important; border-color: #334155 !important; color: #f8fafc !important; }
+    .dark-mode .v3-opt-btn:hover { border-color: #38bdf8 !important; background: #1e2e4a !important; }
+    .dark-mode .v3-opt-ok { background: #064e3b !important; border-color: #34d399 !important; color: #ecfdf5 !important; }
+    .dark-mode .v3-opt-bad { background: #881337 !important; border-color: #fb7185 !important; color: #fff1f2 !important; }
+    .dark-mode .v3-opt-dim { background: #111a2c !important; border-color: #1e293b !important; color: #94a3b8 !important; }
+    .dark-mode .v3-fb-ok { background: #064e3b !important; border-color: #34d399 !important; color: #ecfdf5 !important; }
+    .dark-mode .v3-fb-bad { background: #881337 !important; border-color: #fb7185 !important; color: #fff1f2 !important; }
+    .dark-mode .v3-q-text { color: #f8fafc !important; }
+    .dark-mode .v3-sub-text { color: #cbd5e1 !important; }
+    .dark-mode .bento-tile .text-slate-900 { color: #f8fafc !important; }
+    .dark-mode .bento-tile .text-slate-500 { color: #cbd5e1 !important; }
+
   </style>
   <meta name="theme-color" content="#0f4c81" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -2858,9 +2894,9 @@
         <div class="v3-backdrop" id="v3SheetBackdrop">
           <div class="v3-sheet" role="dialog" aria-modal="true">
             <div class="v3-sheet-handle"></div>
-            <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-200/80">
-              <div class="text-[14px] font-extrabold text-slate-900 dark:text-white">${title}</div>
-              <button type="button" id="v3SheetClose" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center">✕</button>
+            <div class="v3-sheet-header flex items-center justify-between px-4 py-2.5">
+              <div class="v3-sheet-title text-[14px] font-extrabold">${title}</div>
+              <button type="button" id="v3SheetClose" class="v3-sheet-close w-8 h-8 rounded-full font-extrabold text-sm flex items-center justify-center">✕</button>
             </div>
             <div class="p-4 overflow-y-auto flex-1 space-y-3" id="v3SheetBody">${bodyHtml}</div>
           </div>
@@ -2949,65 +2985,265 @@
       drawStory();
     }
 
-    // --- 2. LIVE HOUSEHOLD ROLEPLAY GAME ---
-    function openRoleplayGame(startHouseIdx) {
-      let hIdx = typeof startHouseIdx === 'number' ? startHouseIdx : -1;
+    // --- 2. UNLIMITED (∞) LIVE HOUSEHOLD ROLEPLAY GENERATOR ---
+    function _pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function _randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+    function generateUnlimitedHouse() {
+      const men = ['રાજેશભાઈ', 'મહેશભાઈ', 'રમેશભાઈ', 'કિશોરભાઈ', 'ભરતભાઈ', 'હરીશભાઈ', 'પ્રવીણભાઈ', 'દિનેશભાઈ', 'નરેશભાઈ', 'જયેશભાઈ', 'મુકેશભાઈ', 'અશોકભાઈ'];
+      const women = ['મીનાબેન', 'હંસાબેન', 'ગીતાબેન', 'સવિતાબેન', 'કવિતાબેન', 'રેખાબેન', 'ભાવનાબેન', 'જ્યોતિબેન', 'નીતાબેન', 'શારદાબેન'];
+      const surnames = ['પટેલ', 'ચૌધરી', 'પરમાર', 'રાઠોડ', 'સોલંકી', 'મકવાણા', 'જાડેજા', 'જોશી', 'શાહ', 'દેસાઈ', 'બારોટ', 'ગોહિલ'];
+      const cities = ['રાજકોટ', 'જૂનાગઢ', 'અમદાવાદ', 'સુરત', 'વેરાવળ', 'જામનગર', 'ભાવનગર', 'વડોદરા', 'મહેસાણા', 'આણંદ', 'ગાંધીનગર'];
+      const kids = ['કૃણાલ', 'ધ્રુવ', 'પ્રિયા', 'હેત', 'દિવ્યા', 'રોહિત', 'નિધિ', 'અંકિત'];
+      const head = `${_pick(men)} ${_pick(surnames)}`;
+      const wife = _pick(women);
+      const kid = _pick(kids);
+      const city = _pick(cities);
+      const houseNo = _randInt(11, 295);
+
+      const generators = [
+        // 1. Hostel student
+        () => {
+          const isHostelWhole = Math.random() > 0.35;
+          return isHostelWhole ? {
+            speaker: `${head} (ઘરના મોભી)`,
+            line: `"સાહેબ, મારો દીકરો ${kid} ${city} ની સરકારી હોસ્ટેલમાં ભણે છે અને જાન્યુઆરી-ફેબ્રુઆરીમાં રજા નથી એટલે ત્યાં જ રહેશે. એનું નામ અહીં લખી દો ને!"`,
+            q: `PE App માં ${kid} નું નામ ક્યાં નોંધશો?`,
+            opts: [
+              { t: 'અહીં ઘરે નહીં નોંધું — આખા PE ગાળામાં હોસ્ટેલમાં છે એટલે ત્યાં જ ગણાશે', ok: true, fb: '✅ બિલકુલ સાચું! આખા PE સમયગાળા (25 જા.–28 ફેબ્રુ.) માં હોસ્ટેલમાં રહેતા વિદ્યાર્થીની ગણતરી હોસ્ટેલમાં જ થાય.' },
+              { t: 'અહીં ઘરે જ નોંધી દઈશ કારણ કે તે પરિવારનો સભ્ય છે', ok: false, fb: '❌ ખોટું! ઘરે લખશો તો ડબલ ગણતરી થશે — તેની ગણતરી હોસ્ટેલમાં જ સંસ્થાગત કુટુંબ તરીકે થશે.' }
+            ]
+          } : {
+            speaker: `${kid} (હોસ્ટેલ વિદ્યાર્થી)`,
+            line: `"સાહેબ, હું ${city} ની હોસ્ટેલમાં રહું છું જ્યાં બધાનું જમવાનું સામાન્ય મેસમાં બને છે. મારો સંબંધ (Q2) અને કાયમી સરનામું (Q30) શું લખશો?"`,
+            q: 'હોસ્ટેલમાં ગણતરી વખતે Q2 અને Q30 માં સાચું શું આવશે?',
+            opts: [
+              { t: 'સંસ્થાગત કુટુંબ: Q2 = અસંબંધિત અને Q30 = માતા-પિતાનું કાયમી સરનામું', ok: true, fb: '✅ પરફેક્ટ! સામાન્ય મેસવાળી હોસ્ટેલ સંસ્થાગત કુટુંબ ગણાય, Q2 = અસંબંધિત અને Q30 = માતા-પિતાનું મૂળ સરનામું!' },
+              { t: 'સામાન્ય કુટુંબ: Q2 = મિત્ર અને Q30 = હોસ્ટેલનું સરનામું', ok: false, fb: '❌ ખોટું! સામાન્ય મેસ + હોસ્ટેલ = સંસ્થાગત કુટુંબ (Q2 = અસંબંધિત) અને Q30 માં હોસ્ટેલનું સરનામું ક્યારેય ન આવે.' }
+            ]
+          };
+        },
+        // 2. Housewife + Dairy / Farm
+        () => {
+          const act = _pick([
+            { txt: 'ઘરના પોતાના ઉપયોગ માટે 2 ભેંસનું દૂધ દોહું છું', code: 'કોડ 4 (પશુપાલન/ડેરી)', why: 'ઘરના પોતાના ઉપયોગ માટે પણ દૂધ/પશુપાલન કરવું એ આર્થિક પ્રવૃત્તિ છે — કામદાર ગણાય!' },
+            { txt: 'અમારા પોતાના ખેતરમાં વાવણી-લણણીમાં પગાર વગર મદદ કરું છું', code: 'કોડ 1 (કૃષક)', why: 'પરિવારના ખેતરમાં પગાર વગર પણ 1 દિવસ મદદ કરનાર ગૃહિણી કામદાર (Q19 કોડ 1) ગણાય!' }
+          ]);
+          return {
+            speaker: `${wife} (ગૃહિણી)`,
+            line: `"હું તો બસ ઘરકામ જ કરું છું સાહેબ... હા, સાથે ${act.txt}."`,
+            q: `${wife} માટે Q18 અને Q19 માં શું નોંધશો?`,
+            opts: [
+              { t: `કામદાર (Worker) ગણીને Q19 = ${act.code}`, ok: true, fb: `✅ શાબાશ! ${act.why}` },
+              { t: 'Q18 = કોડ 4 (કામ ન કરનાર) — કારણ કે તેમને પગાર નથી મળતો', ok: false, fb: `❌ ટ્રેપમાં ફસાયા! ${act.why}` }
+            ]
+          };
+        },
+        // 3. Locked vs Vacant
+        () => {
+          const days = _randInt(2, 6);
+          const isLocked = Math.random() > 0.4;
+          return isLocked ? {
+            speaker: 'પાડોશી કાકી',
+            line: `"બેટા, આ મકાન નં. ${houseNo} વાળા પરિવાર લગ્ન પ્રસંગે ${days} દિવસ માટે ${city} ગયા છે, પાછા આવી જશે."`,
+            q: 'PE App માં આ મકાનની સ્થિતિ શું નોંધશો?',
+            opts: [
+              { t: 'બંધ (Locked) નોંધીશ અને ફરી મુલાકાત (Pending Summary) માંથી પૂરું કરીશ', ok: true, fb: '✅ એક્દમ સાચું! પરિવાર પાછો આવવાનો હોય તો "બંધ (Locked)" નોંધાય.' },
+              { t: 'ખાલી (Vacant) નોંધીને મકાન પૂરું કરી દઈશ', ok: false, fb: '❌ ખોટું! ખાલી લખશો તો પરિવાર ગણતરીમાંથી કાયમ માટે રહી જશે!' }
+            ]
+          } : {
+            speaker: 'પાડોશી ભાઈ',
+            line: `"સાહેબ, આ મકાન નં. ${houseNo} માં રહેતા લોકો 6 મહિના પહેલાં કાયમી ${city} રહેવા જતા રહ્યા છે, અત્યારે અહીં કોઈ રહેતું નથી."`,
+            q: 'આ મકાન માટે PE App માં શું નોંધશો?',
+            opts: [
+              { t: 'ખાલી (Vacant) + ટિપ્પણી લખી પૂરું કરીશ (Q1–40 નહીં ખુલે)', ok: true, fb: '✅ બિલકુલ સાચું! કાયમી ખાલી મકાન "ખાલી (Vacant)" તરીકે નોંધાય અને તેમાં Q1–40 ખુલતા નથી.' },
+              { t: 'બંધ (Locked) નોંધીશ અને રોજ ધક્કા ખાઈશ', ok: false, fb: '❌ ખોટું! જ્યાં કોઈ રહેતું જ નથી તે "ખાલી (Vacant)" ગણાય, "બંધ (Locked)" નહીં.' }
+            ]
+          };
+        },
+        // 4. Q21 Public Admin Trap
+        () => {
+          const role = _pick([
+            { job: 'સરકારી પ્રાથમિક શાળામાં શિક્ષક', q21: 'પ્રાથમિક શિક્ષણ સેવા' },
+            { job: 'સરકારી CHC હોસ્પિટલમાં નર્સ / ડૉક્ટર', q21: 'આરોગ્ય સેવા' },
+            { job: 'સરકારી આંગણવાડી કેન્દ્રમાં કાર્યકર', q21: 'સામાજિક / બાળ વિકાસ સેવા' }
+          ]);
+          return {
+            speaker: `${head}`,
+            line: `"હું ${role.job} છું. સરકારી નોકરી છે એટલે મારા ઉદ્યોગ (Q21) માં 'લોક પ્રશાસન (Public Administration)' લખી દો ને!"`,
+            q: 'Q19 અને Q21 માં સાચી એન્ટ્રી કઈ છે?',
+            opts: [
+              { t: `Q19 = કોડ 7 (સેવાઓ), Q21 = ${role.q21} (લોક પ્રશાસન નહીં!)`, ok: true, fb: `✅ સુપર! સરકારી શાળા/હોસ્પિટલ માટે ક્યારેય "લોક પ્રશાસન" ન લખાય — "${role.q21}" જ લખાય!` },
+              { t: 'Q19 = કોડ 7, Q21 = લોક પ્રશાસન (Public Administration)', ok: false, fb: `❌ મોટો ટ્રેપ! લોક પ્રશાસન માત્ર મામલતદાર/કલેક્ટર કચેરી જેવા વહીવટી વિભાગ માટે છે, અહીં "${role.q21}" આવે.` }
+            ]
+          };
+        },
+        // 5. Dynamic Q4 Age / Vikram Samvat / Infant 00
+        () => {
+          const mode = _randInt(0, 2);
+          if (mode === 0) {
+            const ad = _randInt(1952, 1998);
+            const vs = ad + 57;
+            const age = 2027 - ad;
+            return {
+              speaker: `${head}`,
+              line: `"મારી અંગ્રેજી જન્મ તારીખ યાદ નથી સાહેબ, પણ મારો જન્મ વિક્રમ સંવત ${vs} માં થયો હતો!"`,
+              q: '1 માર્ચ 2027 મુજબ Q4 માં અંદાજિત પૂર્ણ ઉંમર કેટલી નોંધશો?',
+              opts: [
+                { t: `${age} વર્ષ (વિક્રમ સંવત ${vs} - 57 = ઈ.સ. ${ad})`, ok: true, fb: `✅ પરફેક્ટ ગણતરી! VS ${vs} - 57 = ઈ.સ. ${ad} → 2027 - ${ad} = ${age} વર્ષ!` },
+                { t: `${age + 5} વર્ષ (અંદાજે રાઉન્ડ ફિગર)`, ok: false, fb: `❌ ખોટું! 0/5 રાઉન્ડ ફિગર ટાળો. સાચું સૂત્ર: VS (${vs}) - 57 = ઈ.સ. ${ad} → ઉંમર ${age} વર્ષ.` }
+              ]
+            };
+          } else if (mode === 1) {
+            const months = _randInt(2, 11);
+            return {
+              speaker: `${wife}`,
+              line: `"આ મારું નાનું બાળક હમણાં ${months} મહિનાનું જ થયું છે, તો ઉંમર 1 વર્ષ લખી દો ને!"`,
+              q: `${months} મહિનાના બાળક માટે Q4 માં શું નોંધશો?`,
+              opts: [
+                { t: '00 (1 વર્ષથી નાના બાળક માટે હંમેશા 00)', ok: true, fb: '✅ 100% સાચું! 1 વર્ષ પૂર્ણ ન થયું હોય તો Q4 માં હંમેશા "00" જ નોંધાય.' },
+                { t: '01 (કારણ કે બાળકનું પહેલું વર્ષ ચાલે છે)', ok: false, fb: '❌ ખોટું! Q4 માં હંમેશા "પૂર્ણ થયેલા વર્ષ" લખાય — 1 વર્ષથી નાના માટે "00" આવે.' }
+              ]
+            };
+          } else {
+            const ageAt2001 = _randInt(6, 22);
+            const birthYr = 2001 - ageAt2001;
+            const age2027 = 2027 - birthYr;
+            return {
+              speaker: `${head}`,
+              line: `"જન્મ વર્ષ પાક્કું યાદ નથી, પણ 2001 ના ગુજરાત ભૂકંપ વખતે હું ${ageAt2001} વર્ષનો હતો!"`,
+              q: '2027 માં Q4 ની ચોક્કસ ઉંમર કેટલી થાય?',
+              opts: [
+                { t: `${age2027} વર્ષ (2001 - ${ageAt2001} = ઈ.સ. ${birthYr})`, ok: true, fb: `✅ વાહ! ઐતિહાસિક ઘટના મુજબ જન્મ ઈ.સ. ${birthYr} → 2027 માં ${age2027} વર્ષ!` },
+                { t: `${Math.round(age2027 / 5) * 5} વર્ષ (અંદાજે)`, ok: false, fb: `❌ 0/5 ના આંકડાની ભૂલ ન કરવી! સાચી ગણતરી: ${ageAt2001} + 26 = ${age2027} વર્ષ.` }
+              ]
+            };
+          }
+        },
+        // 6. Dynamic Q19 Code & Skip Rules
+        () => {
+          const occ = _pick([
+            { txt: 'ઘરે પરિવાર સાથે મળીને પાપડ અને અગરબત્તી બનાવીએ છીએ', code: 'કોડ 3 (ઘરઉદ્યોગ - HHI)', skip: 'Q20–22 પૂછાશે, પણ Q25 (મુસાફરી) નહીં પૂછાય' },
+            { txt: 'અમારા નાળિયેર અને આંબાના બગીચાની બાગાયત કરીએ છીએ', code: 'કોડ 4 (બાગાયત/પશુપાલન)', skip: 'Q20, Q21, Q22 અને Q25 બધા પૂછાશે' },
+            { txt: 'બીજાના ખેતરમાં રોકડ મજૂરીએ જાઉં છું', code: 'કોડ 2 (ખેતમજૂર)', skip: 'Q20, Q21, Q22 અને Q25 પૂછાશે નહીં!' },
+            { txt: 'બાંધકામ સાઇટ પર કડિયાકામ કરું છું', code: 'કોડ 6 (બાંધકામ)', skip: 'Q20, Q21, Q22 અને Q25 બધા પૂછાશે' },
+            { txt: 'સુરતની હીરા/કાપડની ફેક્ટરીમાં કારીગર છું', code: 'કોડ 5 (વિનિર્માણ - Manufacturing)', skip: 'Q20, Q21, Q22 અને Q25 બધા પૂછાશે' },
+            { txt: 'લારી લઈને શેરીમાં શાકભાજી વેચું છું (ફેરીવાળો)', code: 'કોડ 7 (સેવાઓ) & Q25 = સૌથી નજીકનો પોઇન્ટ', skip: 'એકલા કામ કરતા હોવાથી Q22 = એકલ કામદાર' }
+          ]);
+          return {
+            speaker: `${head}`,
+            line: `"સાહેબ, મારા કામની વાત કરું તો હું ${occ.txt}."`,
+            q: 'Q19 અને સ્કિપ નિયમ મુજબ સાચો વિકલ્પ પસંદ કરો:',
+            opts: [
+              { t: `${occ.code} — ${occ.skip}`, ok: true, fb: `✅ બિલકુલ સાચું! ${occ.code} (${occ.skip}).` },
+              { t: 'કોડ 1 (કૃષક) — અને બધા પ્રશ્નો Q20 થી Q25 સ્કિપ થશે', ok: false, fb: `❌ ખોટું! અહીં સાચો કોડ: ${occ.code} — ${occ.skip}.` }
+            ]
+          };
+        },
+        // 7. Zero Document Policy
+        () => ({
+          speaker: `${head}`,
+          line: `"સાહેબ, અત્યારે મારું આધાર કાર્ડ અને જાતિનો દાખલો બેંકમાં આપેલો છે, કાલે ફોટોકોપી લાવીને આપું?"`,
+          q: 'વસ્તી ગણતરી કાયદા મુજબ તમે શું કહેશો?',
+          opts: [
+            { t: 'કોઈ દસ્તાવેજની જરૂર નથી — તમે જે વિગત કહેશો તે જ વિશ્વાસથી નોંધી લઈશ!', ok: true, fb: '✅ શાબાશ! ઝીરો-ડોક્યુમેન્ટ પોલિસી — આધાર, રેશન કાર્ડ કે જાતિનો દાખલો ક્યારેય માંગવો નહીં.' },
+            { t: 'હા, આધાર કાર્ડ અને જાતિનો દાખલો જોયા વગર એન્ટ્રી નહીં થાય', ok: false, fb: '❌ સખત મનાઈ છે! કોઈપણ દસ્તાવેજ માંગવા કે ફોટો પાડવાની મનાઈ છે.' }
+          ]
+        }),
+        // 8. Abroad / Guest
+        () => {
+          const country = _pick(['કેનેડા', 'અમેરિકા', 'ઓસ્ટ્રેલિયા', 'લંડન', 'દુબઈ']);
+          return {
+            speaker: `${wife}`,
+            line: `"મારો દીકરો ${kid} 1 વર્ષથી ${country} માં છે અને એપ્રિલ પહેલાં ભારત આવવાનો નથી. એનું નામ અહીં લખી દો ને!"`,
+            q: `${kid} ની ગણતરી અહીં થશે?`,
+            opts: [
+              { t: 'ના — આખા PE ગાળા (25 જા.–28 ફેબ્રુ.) માં વિદેશમાં હોય તો ગણતરી ન થાય', ok: true, fb: '✅ સાચું! જે વ્યક્તિ આખા PE ગાળામાં ભારતમાં હાજર ન હોય તેની ગણતરી અહીં થતી નથી.' },
+              { t: 'હા — તેનો પાસપોર્ટ અને રેશન કાર્ડ અહીંનું છે એટલે નામ લખવું પડે', ok: false, fb: '❌ ખોટું! પાસપોર્ટ/રેશન કાર્ડ નહીં — PE સમયગાળામાં ભારતમાં હાજરી જરૂરી છે.' }
+            ]
+          };
+        },
+        // 9. Q29 2-digit padding
+        () => {
+          const yrs = _randInt(0, 4);
+          const ans = yrs === 0 ? '00' : '0' + yrs;
+          const desc = yrs === 0 ? '7 મહિનાથી (1 વર્ષથી ઓછું)' : `${yrs} વર્ષથી`;
+          return {
+            speaker: `${head}`,
+            line: `"અમે ${city} થી અહીં ${desc} રહેવા આવ્યા છીએ. Q29 માં કેવી રીતે લખશો?"`,
+            q: 'Q29 (વર્તમાન સ્થળે રહેઠાણનો સમય) માં સાચું ફોર્મેટ શું આવશે?',
+            opts: [
+              { t: `"${ans}" (હંમેશા 2-અંકમાં નોંધ કરવી)`, ok: true, fb: `✅ પરફેક્ટ! Q29 માં હંમેશા 2-અંક (${ans}) માં જ નોંધાય છે.` },
+              { t: yrs === 0 ? '"01" (કારણ કે પહેલું વર્ષ ચાલે છે)' : `"${yrs}" (માત્ર 1 અંકમાં)`, ok: false, fb: `❌ ખોટું! Q29 માં 1 વર્ષથી ઓછા માટે "00" અને 1–9 વર્ષ માટે આગળ 0 મૂકીને "${ans}" લખાય.` }
+            ]
+          };
+        },
+        // 10. Tenant Separate Kitchen + Houseless + Sync
+        () => _pick([
+          {
+            speaker: `${head} (મકાનમાલિક)`,
+            line: `"ઉપરના માળે ભાડૂઆત રહે છે અને એમનું રસોડું સાવ અલગ છે. એમને પણ મારા જ કુટુંબમાં ગણી લો ને!"`,
+            q: 'ભાડૂઆતની ગણતરી કેવી રીતે કરશો?',
+            opts: [
+              { t: 'અલગ રસોડું = અલગ કુટુંબ! તેમના માટે નવી Household Entry કરીશ', ok: true, fb: '✅ 100% સાચું! એક જ મકાનમાં જેટલા અલગ રસોડા, તેટલા અલગ કુટુંબ (Households) ગણાય.' },
+              { t: 'મકાનમાલિકના કુટુંબમાં જ ભાડૂઆતનું નામ ઉમેરી દઈશ', ok: false, fb: '❌ ખોટું! અલગ રસોડું હોવાથી ભાડૂઆતની અલગ કુટુંબ તરીકે જ ગણતરી થાય.' }
+            ]
+          },
+          {
+            speaker: 'તમારા સાથી પ્રગણક',
+            line: `"આજે 20 ઘર ઓફલાઇન ભરી દીધા છે — ચાલ અત્યારે એપ Logout કરી દઈએ, કાલે સવારે Sync કરીશું!"`,
+            q: 'તમે સાથી પ્રગણકને શું કહેશો?',
+            opts: [
+              { t: 'ના ભાઈ! પહેલાં Sync કરી લે — Sync વગર Logout કરવાથી બધો ડેટા ઊડી જશે!', ok: true, fb: '✅ જીવ બચાવી લીધો! ઓફલાઇન ડેટા Sync કર્યા વગર ક્યારેય Logout કે Uninstall ન કરાય.' },
+              { t: 'હા, Logout કરવાથી ડેટા ફોનમાં જ સેવ રહે છે', ok: false, fb: '❌ મોટી ભૂલ! Sync વગર Logout કરવાથી અનસિંક ડેટા હંમેશા માટે ડિલીટ થઈ જાય છે.' }
+            ]
+          }
+        ])
+      ];
+
+      // Pick 2 distinct random scenarios for this house
+      const shuffled = [...generators].sort(() => Math.random() - 0.5);
+      const steps = [shuffled[0](), shuffled[1]()];
+      return {
+        houseNo,
+        title: `મકાન નં. ${houseNo} — ${head} (${city})`,
+        steps
+      };
+    }
+
+    function openRoleplayGame() {
+      let curHouse = generateUnlimitedHouse();
       let sIdx = 0;
       let answered = null;
-      let houseCorrect = 0;
-
-      function renderHouseList() {
-        const prog = getV3Progress();
-        const html = `
-          <div class="p-3 rounded-2xl bg-gradient-to-r from-[#125699] to-indigo-700 text-white">
-            <div class="text-[13.5px] font-extrabold">🏡 અસલી ગુજરાતી પરિવારોની લાઇવ ગણતરી પ્રેક્ટિસ</div>
-            <div class="text-[11px] text-blue-100 mt-0.5">પરિવાર સંવાદ બોલશે — તમે PE App નો સાચો નિર્ણય પસંદ કરો (+25 XP પ્રતિ ઘર)</div>
-          </div>
-          <div class="space-y-2">
-            ${V3_ROLEPLAY_HOUSES.map((h, i) => {
-              const done = prog.solvedHouses.includes(h.id);
-              return `
-                <button type="button" data-rph="${i}" class="w-full text-left p-3 rounded-2xl border ${done ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:border-blue-400'} flex items-center gap-3 active:scale-[0.98] transition">
-                  <div class="w-11 h-11 rounded-2xl ${done ? 'bg-emerald-100' : 'bg-blue-100'} flex items-center justify-center text-2xl shrink-0">${h.icon}</div>
-                  <div class="flex-1 min-w-0">
-                    <div class="text-[13px] font-extrabold text-slate-900 truncate">${esc(h.title)}</div>
-                    <div class="text-[11px] font-bold text-slate-500 mt-0.5">${esc(h.tag)} • ${h.steps.length} પ્રસંગ</div>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold ${done ? 'bg-emerald-600 text-white' : 'bg-[#125699] text-white'}">${done ? '✓ પૂર્ણ' : 'રમો ▶'}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        `;
-        openV3Sheet('🏡 અસલી ઘર ગણતરી રોલપ્લે', html, (body) => {
-          body.querySelectorAll('[data-rph]').forEach(b => b.addEventListener('click', () => {
-            hIdx = Number(b.dataset.rph);
-            sIdx = 0; answered = null; houseCorrect = 0;
-            renderHouseStep();
-          }));
-        });
-      }
+      let sessionDone = 0;
 
       function renderHouseStep() {
-        const h = V3_ROLEPLAY_HOUSES[hIdx];
-        const st = h.steps[sIdx];
+        const prog = getV3Progress();
+        const totalSolved = prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0);
+        const st = curHouse.steps[sIdx];
         const html = `
-          <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-500">
-            <button type="button" id="btnRpBack" class="text-[#125699]">← બધા ઘર</button>
-            <span>પ્રસંગ ${sIdx + 1} / ${h.steps.length}</span>
+          <div class="p-3 rounded-2xl shadow-sm" style="background:linear-gradient(135deg,#0f4c81 0%,#1e3a8a 100%);color:#ffffff;">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[13px] font-extrabold" style="color:#ffffff;">🏡 ${esc(curHouse.title)}</div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0" style="background:rgba(255,255,255,0.2);color:#ffffff;">∞ કુલ: ${totalSolved}</span>
+            </div>
+            <div class="text-[11px] font-semibold mt-1" style="color:#dbeafe;">પ્રસંગ ${sIdx + 1} / ${curHouse.steps.length} • અનલિમિટેડ પ્રેક્ટિસ (+25 XP)</div>
           </div>
+
           <div class="space-y-1.5">
-            <div class="text-[11px] font-extrabold text-[#125699]">🗣️ ${esc(st.speaker)}</div>
+            <div class="v3-sub-text text-[11.5px] font-extrabold">🗣️ ${esc(st.speaker)}</div>
             <div class="chat-bubble-family">${esc(st.line)}</div>
           </div>
-          <div class="text-[13px] font-extrabold text-slate-900 pt-1">❓ ${esc(st.q)}</div>
+
+          <div class="v3-q-text text-[13.5px] font-extrabold pt-1">❓ ${esc(st.q)}</div>
+
           <div class="space-y-2">
             ${st.opts.map((o, oi) => {
-              let cls = 'bg-white border-slate-300 text-slate-900 hover:border-blue-500';
+              let cls = 'v3-opt-btn';
               if (answered !== null) {
-                if (o.ok) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950';
-                else if (answered === oi) cls = 'bg-rose-50 border-rose-500 text-rose-950';
-                else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                if (o.ok) cls = 'v3-opt-ok';
+                else if (answered === oi) cls = 'v3-opt-bad';
+                else cls = 'v3-opt-dim';
               }
               return `
                 <button type="button" data-rpopt="${oi}" ${answered !== null ? 'disabled' : ''} class="w-full text-left p-3 rounded-2xl border-2 text-[12.5px] font-bold leading-snug transition ${cls}">
@@ -3016,106 +3252,143 @@
               `;
             }).join('')}
           </div>
+
           ${answered !== null ? `
-            <div class="p-3 rounded-2xl ${st.opts[answered].ok ? 'bg-emerald-100 text-emerald-950 border border-emerald-300' : 'bg-rose-100 text-rose-950 border border-rose-300'} text-[12.5px] font-bold leading-relaxed">
+            <div class="p-3 rounded-2xl text-[12.5px] font-bold leading-relaxed ${st.opts[answered].ok ? 'v3-fb-ok' : 'v3-fb-bad'}">
               ${esc(st.opts[answered].fb)}
             </div>
-            <button type="button" id="btnRpNext" class="w-full py-3 rounded-2xl bg-[#125699] text-white text-xs font-extrabold active:scale-95 transition">
-              ${sIdx < h.steps.length - 1 ? 'આગળનો પ્રસંગ ▶' : '🎉 આ ઘર પૂર્ણ કરો (+25 XP)'}
+            <button type="button" id="btnRpNext" class="w-full py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#059669 0%,#0f766e 100%);color:#ffffff;">
+              ${sIdx < curHouse.steps.length - 1 ? 'આગળનો પ્રસંગ ▶' : '🏡 નવું ઘર ગણો (+25 XP • ∞ અનલિમિટેડ) ▶'}
             </button>
           ` : ''}
         `;
-        openV3Sheet(`${h.icon} ${h.title}`, html, (body) => {
-          body.querySelector('#btnRpBack').addEventListener('click', renderHouseList);
+
+        openV3Sheet('🏡 અસલી ઘર ગણતરી (∞ અનલિમિટેડ)', html, (body) => {
           body.querySelectorAll('[data-rpopt]').forEach(b => b.addEventListener('click', () => {
             answered = Number(b.dataset.rpopt);
-            if (st.opts[answered].ok) houseCorrect++;
             renderHouseStep();
           }));
           const nxt = body.querySelector('#btnRpNext');
           if (nxt) nxt.addEventListener('click', () => {
-            if (sIdx < h.steps.length - 1) {
+            if (sIdx < curHouse.steps.length - 1) {
               sIdx++; answered = null; renderHouseStep();
             } else {
-              const prog = getV3Progress();
-              if (!prog.solvedHouses.includes(h.id)) {
-                prog.solvedHouses.push(h.id);
-                prog.xp = (prog.xp || 0) + 25;
-                saveV3Progress(prog);
-              }
+              const p = getV3Progress();
+              p.totalHousesSolved = (p.totalHousesSolved || (p.solvedHouses ? p.solvedHouses.length : 0)) + 1;
+              p.xp = (p.xp || 0) + 25;
+              saveV3Progress(p);
+              sessionDone++;
               if (state.tab === 'home') render();
-              renderHouseList();
+              curHouse = generateUnlimitedHouse();
+              sIdx = 0; answered = null;
+              renderHouseStep();
             }
           });
         });
       }
 
-      if (hIdx >= 0) renderHouseStep();
-      else renderHouseList();
+      renderHouseStep();
     }
 
-    // --- 3. DUOLINGO-STYLE SWIPE FLASHCARDS ("સાચું કે ટ્રેપ?") ---
+    // --- 3. UNLIMITED (∞) DUOLINGO-STYLE SWIPE FLASHCARDS ---
+    function getDynamicFlashcard() {
+      const r = _randInt(0, 3);
+      if (r === 0) {
+        const ad = _randInt(1950, 2005);
+        const vs = ad + 57;
+        const trueCard = Math.random() > 0.5;
+        const shownAge = trueCard ? (2027 - ad) : (2027 - ad + _pick([-3, 4, 5]));
+        return {
+          stmt: `જે વ્યક્તિનો જન્મ વિક્રમ સંવત ${vs} માં થયો હોય તેની 2027 માં અંદાજિત ઉંમર ${shownAge} વર્ષ થાય.`,
+          ans: trueCard,
+          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} વિક્રમ સંવત ${vs} - 57 = ઈ.સ. ${ad} → 2027 - ${ad} = ${2027 - ad} વર્ષ થાય.`
+        };
+      } else if (r === 1) {
+        const months = _randInt(1, 11);
+        const trueCard = Math.random() > 0.5;
+        return {
+          stmt: `${months} મહિનાના નાના બાળકની ઉંમર Q4 માં "${trueCard ? '00' : '01'}" લખવામાં આવે છે.`,
+          ans: trueCard,
+          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} 1 વર્ષથી ઓછી ઉંમરના કોઈપણ બાળક માટે Q4 માં હંમેશા "00" જ નોંધાય.`
+        };
+      } else if (r === 2) {
+        const y = _randInt(1, 9);
+        const trueCard = Math.random() > 0.5;
+        return {
+          stmt: `કોઈ વ્યક્તિ વર્તમાન ગામમાં ${y} વર્ષથી રહેતી હોય તો Q29 માં "${trueCard ? '0' + y : y}" લખવું પડે.`,
+          ans: trueCard,
+          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} Q29 માં હંમેશા 2-અંકનું ફોર્મેટ ("0${y}") જ વપરાય છે.`
+        };
+      }
+      return _pick(V3_FLASHCARDS);
+    }
+
     function openFlashcards() {
-      const deck = [...V3_FLASHCARDS].sort(() => Math.random() - 0.5);
-      let idx = 0;
+      let pool = [...V3_FLASHCARDS].sort(() => Math.random() - 0.5);
+      let poolIdx = 0;
+      let count = 1;
       let streak = 0;
       let score = 0;
       let feedback = null;
 
-      function drawCard() {
-        if (idx >= deck.length) {
-          const prog = getV3Progress();
-          if (streak > (prog.flashBest || 0)) { prog.flashBest = streak; saveV3Progress(prog); }
-          openV3Sheet('⚡ 60-સેકન્ડ ફ્લેશકાર્ડ પૂર્ણ!', `
-            <div class="text-center py-4 space-y-3">
-              <div class="text-5xl">🏆</div>
-              <div class="text-lg font-extrabold text-slate-900">તમારો સ્કોર: ${score} / ${deck.length}</div>
-              <div class="text-xs font-bold text-emerald-700">🔥 બેસ્ટ સ્ટ્રીક: ${streak} • +${score * 5} XP ઉમેરાયા!</div>
-              <div class="flex gap-2 pt-2">
-                <button type="button" id="btnFcReplay" class="flex-1 py-3 rounded-2xl bg-[#125699] text-white text-xs font-extrabold">🔄 ફરી રમો</button>
-                <button type="button" id="btnFcCert" class="flex-1 py-3 rounded-2xl bg-amber-500 text-slate-950 text-xs font-extrabold">🏆 સર્ટિફિકેટ</button>
-              </div>
-            </div>
-          `, (b) => {
-            b.querySelector('#btnFcReplay').addEventListener('click', openFlashcards);
-            b.querySelector('#btnFcCert').addEventListener('click', () => openCertificateSheet(Math.round((score / deck.length) * 100)));
-          });
-          if (state.tab === 'home') render();
-          return;
+      function nextCardObj() {
+        if (poolIdx < pool.length && count % 3 !== 0) {
+          return pool[poolIdx++];
         }
+        if (poolIdx >= pool.length) {
+          pool = [...V3_FLASHCARDS].sort(() => Math.random() - 0.5);
+          poolIdx = 0;
+        }
+        return getDynamicFlashcard();
+      }
 
-        const c = deck[idx];
+      let curCard = nextCardObj();
+
+      function drawCard() {
+        const prog = getV3Progress();
+        const best = Math.max(streak, prog.flashBest || 0);
+        const c = curCard;
         const html = `
-          <div class="flex items-center justify-between text-xs font-extrabold">
-            <span class="px-2.5 py-1 rounded-full bg-blue-100 text-[#125699]">કાર્ડ ${idx + 1} / ${deck.length}</span>
-            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">🔥 સ્ટ્રીક: ${streak}</span>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">✅ ${score}</span>
+          <div class="flex items-center justify-between gap-1.5 text-[11px] font-extrabold">
+            <span class="px-2.5 py-1 rounded-full" style="background:#dbeafe;color:#1e3a8a;">∞ કાર્ડ #${count}</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:#fef3c7;color:#92400e;">🔥 સ્ટ્રીક: ${streak} (બેસ્ટ: ${best})</span>
+            <span class="px-2.5 py-1 rounded-full" style="background:#d1fae5;color:#065f46;">✅ ${score}</span>
           </div>
+
           <div id="fcBox" class="flash-card-box space-y-3">
-            <div class="text-[11px] font-extrabold text-indigo-600 uppercase tracking-wide">વિધાન વાંચો — સાચું છે કે ટ્રેપ?</div>
-            <div class="text-[15.5px] font-extrabold leading-relaxed">${esc(c.stmt)}</div>
-            <div class="text-[10.5px] text-slate-400 font-bold">👈 ડાબે સ્વાઇપ = ખોટું (ટ્રેપ) • જમણે સ્વાઇપ = સાચું 👉</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wide" style="color:#4f46e5;">વિધાન વાંચો — સાચું છે કે ટ્રેપ?</div>
+            <div class="v3-q-text text-[15.5px] font-extrabold leading-relaxed">${esc(c.stmt)}</div>
+            <div class="v3-sub-text text-[10.5px] font-bold">👈 ડાબે સ્વાઇપ = ખોટું (ટ્રેપ) • જમણે સ્વાઇપ = સાચું 👉</div>
           </div>
+
           ${feedback === null ? `
             <div class="grid grid-cols-2 gap-3 pt-1">
-              <button type="button" id="btnFcFalse" class="py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold active:scale-95 transition shadow-sm">❌ ખોટું (ટ્રેપ!)</button>
-              <button type="button" id="btnFcTrue" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold active:scale-95 transition shadow-sm">✅ સાચું નિયમ</button>
+              <button type="button" id="btnFcFalse" class="py-3.5 rounded-2xl text-sm font-extrabold active:scale-95 transition shadow-sm" style="background:#e11d48;color:#ffffff;">❌ ખોટું (ટ્રેપ!)</button>
+              <button type="button" id="btnFcTrue" class="py-3.5 rounded-2xl text-sm font-extrabold active:scale-95 transition shadow-sm" style="background:#059669;color:#ffffff;">✅ સાચું નિયમ</button>
             </div>
           ` : `
-            <div class="p-3.5 rounded-2xl border-2 ${feedback.ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-rose-50 border-rose-400 text-rose-950'} text-[12.5px] font-bold leading-relaxed">
+            <div class="p-3.5 rounded-2xl text-[12.5px] font-bold leading-relaxed ${feedback.ok ? 'v3-fb-ok' : 'v3-fb-bad'}">
               <div class="text-sm font-extrabold mb-1">${feedback.ok ? '🎉 બિલકુલ સાચું! (+5 XP)' : '⚠️ ટ્રેપમાં ફસાયા!'}</div>
               ${esc(c.exp)}
             </div>
-            <button type="button" id="btnFcNext" class="w-full py-3 rounded-2xl bg-[#125699] text-white text-xs font-extrabold active:scale-95 transition">આગળનું કાર્ડ ▶</button>
+            <div class="flex gap-2">
+              <button type="button" id="btnFcNext" class="flex-1 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#125699;color:#ffffff;">આગળનું કાર્ડ (∞) ▶</button>
+              <button type="button" id="btnFcCert" class="px-3.5 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#f59e0b;color:#0f172a;">🏆 સર્ટિ.</button>
+            </div>
           `}
         `;
 
-        openV3Sheet('⚡ સાચું કે ટ્રેપ? (ફ્લેશકાર્ડ્સ)', html, (body) => {
+        openV3Sheet('⚡ સાચું કે ટ્રેપ? (∞ અનલિમિટેડ)', html, (body) => {
           const choose = (val) => {
             if (feedback !== null) return;
             const ok = (val === c.ans);
-            if (ok) { score++; streak++; addV3Xp(5); }
-            else { streak = 0; }
+            if (ok) {
+              score++; streak++;
+              const p = addV3Xp(5);
+              if (streak > (p.flashBest || 0)) { p.flashBest = streak; saveV3Progress(p); }
+            } else {
+              streak = 0;
+            }
             feedback = { ok };
             drawCard();
           };
@@ -3124,9 +3397,10 @@
           if (bf) bf.addEventListener('click', () => choose(false));
           if (bt) bt.addEventListener('click', () => choose(true));
           const bn = body.querySelector('#btnFcNext');
-          if (bn) bn.addEventListener('click', () => { idx++; feedback = null; drawCard(); });
+          if (bn) bn.addEventListener('click', () => { count++; feedback = null; curCard = nextCardObj(); drawCard(); });
+          const bc = body.querySelector('#btnFcCert');
+          if (bc) bc.addEventListener('click', () => openCertificateSheet(Math.round((score / Math.max(1, count)) * 100)));
 
-          // Touch swipe support
           const box = body.querySelector('#fcBox');
           if (box && feedback === null) {
             let sx = 0;
@@ -3203,7 +3477,7 @@
         <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
           <canvas id="certCanvas" width="1200" height="820" class="w-full h-auto block"></canvas>
         </div>
-        <button type="button" id="btnCertSave" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-extrabold active:scale-95 transition shadow-sm">
+        <button type="button" id="btnCertSave" style="background:linear-gradient(135deg,#059669 0%,#0d9488 100%);color:#ffffff;" class="w-full py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition shadow-sm">
           📥 સર્ટિફિકેટ ડાઉનલોડ / WhatsApp શેર કરો
         </button>
       `;
@@ -3390,7 +3664,7 @@
             <button type="button" id="btnHomeRoleplay" class="p-3.5 rounded-2xl text-left text-white shadow-md active:scale-[0.97] transition relative overflow-hidden" style="background:linear-gradient(135deg,#059669 0%,#0f766e 100%);">
               <div class="flex items-center justify-between mb-1.5">
                 <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">🏡</span>
-                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">${prog.solvedHouses.length}/6 પૂર્ણ</span>
+                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">∞ ${prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0)} પૂર્ણ</span>
               </div>
               <div class="text-[13.5px] font-extrabold leading-tight">અસલી ઘર ગણતરી</div>
               <div class="text-[10.5px] text-emerald-100 mt-0.5 font-semibold">લાઇવ પરિવાર રોલપ્લે ગેમ</div>
@@ -3398,7 +3672,7 @@
             <button type="button" id="btnHomeFlashcards" class="p-3.5 rounded-2xl text-left text-white shadow-md active:scale-[0.97] transition relative overflow-hidden" style="background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);">
               <div class="flex items-center justify-between mb-1.5">
                 <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">⚡</span>
-                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">🔥 16 કાર્ડ</span>
+                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">🔥 ∞ અનલિમિટેડ</span>
               </div>
               <div class="text-[13.5px] font-extrabold leading-tight">સાચું કે ટ્રેપ?</div>
               <div class="text-[10.5px] text-violet-100 mt-0.5 font-semibold">60-સેકન્ડ સ્વાઇપ રિવિઝન</div>
@@ -3446,7 +3720,7 @@
           </div>
 
           <!-- 4. CERTIFICATE BANNER -->
-          <button type="button" id="btnHomeCert" class="w-full p-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-400 to-orange-400 text-slate-950 font-extrabold shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3">
+          <button type="button" id="btnHomeCert" style="background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0f172a;" class="w-full p-3 rounded-2xl font-extrabold shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-left">
               <span class="w-10 h-10 rounded-xl bg-white/40 flex items-center justify-center text-xl shrink-0">🏆</span>
               <div>
