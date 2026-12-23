@@ -670,7 +670,7 @@
         <span class="nav-pill">📋</span><span>પ્રશ્નો 1-40</span>
       </button>
       <button type="button" class="nav-btn" data-tab="cases">
-        <span class="nav-pill">🧭</span><span>52 કેસ</span>
+        <span class="nav-pill">🧭</span><span>55 કેસ</span>
       </button>
       <button type="button" class="nav-btn" data-tab="ai">
         <span class="nav-pill">🤖</span><span>AI પૂછો</span>
@@ -693,7 +693,7 @@
 
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="home"><span>🏠</span><span>ફિલ્ડ હોમ અને ત્વરિત ઉકેલ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>52 ફિલ્ડ કેસ અને ઉકેલ</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>55 ફિલ્ડ કેસ અને ઉકેલ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="saved"><span>⭐</span><span>મારા બુકમાર્ક કરેલા નિયમો</span><span id="drawerBmCount" class="ml-auto px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">0</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="questions"><span>📋</span><span>પ્રશ્ન 1 થી 40 માસ્ટર ગાઇડ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="chatbot"><span>💬</span><span>પ્રશ્ન સહાયક ચેટબોટ (Q1-40)</span></button>
@@ -1452,6 +1452,50 @@
           'Q7 એકથી વધુ જીવનસાથી: જો કોઈ વ્યક્તિને એકથી વધુ જીવનસાથી હોય તો PE App માં એકથી વધુ નામ પસંદ/ટાઇપ કરવાની સુવિધા છે.'
         ],
         dont: 'ચેહરો જોઈને જાતે ઉંમરનો અંદાજ ન લગાવવો, અને ચાલુ વર્ષને પૂર્ણ વર્ષ તરીકે ન લખવું!'
+      },
+      {
+        id: 'c53', cat: 'special', icon: '🏫',
+        title: 'હોસ્ટેલમાં રહેતા વિદ્યાર્થીની સંપૂર્ણ ગણતરી (Q1 થી Q40 + રજિસ્ટર્ડ/બિન-રજિસ્ટર્ડ PG)!',
+        verdict: 'સામાન્ય મેસ + હોસ્ટેલ/રજિસ્ટર્ડ PG = સંસ્થાકીય કુટુંબ | Q2 = અસંબંધિત | Q28 = શિક્ષણ',
+        badgeColor: 'bg-blue-100 text-blue-900',
+        keywords: 'hostel student institutional household pg registered unregistered mess warden q1 q2 unrelated q16 q17 q23 q26 q27 q28 education q30 permanent address હોસ્ટેલ વિદ્યાર્થી છાત્રાલય સંસ્થાકીય',
+        steps: [
+          '1) કુટુંબનો પ્રકાર: સરકારી/ખાનગી હોસ્ટેલ, KGBV, આશ્રમશાળા કે રજિસ્ટર્ડ PG જ્યાં બધા એક જ સામાન્ય રસોડા (મેસ) માં જમતા હોય = સંસ્થાકીય કુટુંબ (Institutional). બિન-રજિસ્ટર્ડ PG (સામાન્ય મેસ) = સામાન્ય કુટુંબ. જો મેસ ન હોય (દરેકનું ટિફિન અલગ) = દરેક વિદ્યાર્થી અલગ સામાન્ય કુટુંબ. હોસ્ટેલના ભવનમાં અલગ પ્રવેશદ્વાર-રસોડા સાથે રહેતા વોર્ડન/પટાવાળાનો પરિવાર = અલગ સામાન્ય કુટુંબ.',
+          '2) ગણતરી ક્યાં કરવી: આખા ગણતરી સમયગાળા (25 જાન્યુ – 28 ફેબ્રુ 2027) માં હોસ્ટેલમાં હોય તો હોસ્ટેલમાં જ ગણતરી થશે (માતા-પિતાના ઘરે નહીં). આખા ગાળામાં રજા/બીમારીથી ઘરે હોય અથવા રોજ અપ-ડાઉન કરતા હોય તો માતા-પિતાના ઘરે ગણતરી થશે.',
+          '3) PE App (Q1, Q2 & Q11–12): મકાનના વર્તમાન ઉપયોગમાં "સંસ્થાગત (Institutional)" પસંદ કરી હાજર કુલ વિદ્યાર્થીઓની સંખ્યા લખો. નિવાસી વોર્ડન હોય તો ક્રમ-1, નહીંતર પ્રથમ વિદ્યાર્થી ક્રમ-1. બાકી બધા વિદ્યાર્થીઓ માટે Q2 સંબંધ = "અસંબંધિત (Unrelated)" (વોર્ડનના પોતાના બાળક પણ સંસ્થાકીય કુટુંબમાં અસંબંધિત જ!). Q11–12 (પિતા-માતા) માં ચેકબોક્સ ટિક નહીં કરવું — વિગત અલગ ભરવી.',
+          '4) શિક્ષણ & કામગીરી (Q16–Q24): Q16 = "સંસ્થામાં જાય છે" (શાળા/કોલેજ/વ્યાવસાયિક/વ્યવસાયલક્ષી). Q17(a) = પાસ કરેલું ઉચ્ચતમ ધોરણ (ચાલુ નહીં — ધો.8 માં ભણતા = 07, FYBA = 12). Q18 = "કામ ન કરનાર" (રજામાં ખેતી/દુકાનમાં મદદ કરી હોય તો ગૌણ/અર્ધ-ગૌણ) અને Q23 = "વિદ્યાર્થી".',
+          '5) સ્થળાંતર & કાયમી સરનામું (Q26–Q30): બીજા ગામ/શહેરથી ભણવા આવ્યા હોય તો Q26 = જન્મસ્થળ, Q27 = છેલ્લું નિવાસસ્થાન (માતા-પિતાનું ગામ/શહેર), Q28 (કારણ) = "શિક્ષણ (Education)", Q29 = હોસ્ટેલના શહેરમાં રહેવાના પૂર્ણ વર્ષ (<1 વર્ષ = 00), અને Q30 (કાયમી સરનામું) = માતા-પિતાના ઘરનું સરનામું (હોસ્ટેલનું નહીં!).',
+          '6) દસ્તાવેજ & સહી (Q34–Q40): આધાર કે કોઈ ID બતાવવા કહેવું નહીં — ઘોષિત અનુસાર નોંધવું. જે વિદ્યાર્થી કે વોર્ડન/અધીક્ષક માહિતી આપે તે ઉત્તરદાતા તરીકે સહી કરશે.'
+        ],
+        dont: 'હોસ્ટેલના વિદ્યાર્થીનું કાયમી સરનામું (Q30) હોસ્ટેલનું ન લખવું (માતા-પિતાનું ઘર લખવું) અને Q17(a) માં ચાલુ ધોરણને બદલે પાસ કરેલું ધોરણ જ લખવું!'
+      },
+      {
+        id: 'c54', cat: 'app', icon: '⚠️',
+        title: 'લંબિત સારાંશ (Pending Summary) ના 5 કેસ — "Mark as Complete" કેમ નથી થતું?',
+        verdict: 'Pending = 0 વગર EB પૂર્ણ નહીં થાય | 100% Sync વગર Logout ક્યારેય ન કરવું!',
+        badgeColor: 'bg-amber-100 text-amber-900',
+        keywords: 'pending summary lambit saransh mark as complete 0 zero hlo double entry new hh logout reinstall glitch surendra',
+        steps: [
+          'નિયમ: જ્યાં સુધી PE App ના "Pending Summary" માં બાકી એન્ટ્રી શૂન્ય (0) ન થાય, ત્યાં સુધી EB ને "Mark as Complete" કરી શકાતું નથી.',
+          'કેસ 1 & 2 (છૂટેલું મકાન / એક ભવનમાં 2 મકાન): કોઈ મકાન ભૂલથી રહી ગયું હોય અથવા એક જ ભવનમાં 2 જનગણના મકાનમાંથી 1 બાકી હોય — Pending લિસ્ટમાં જઈ તેની એન્ટ્રી પૂરી કરો.',
+          'કેસ 3 (HLO માં ડબલ એન્ટ્રી): જો HLO વખતે એક જ મકાનની ભૂલથી 2 વાર એન્ટ્રી થઈ ગઈ હોય, તો વધારાની લાઇનને ખાલી/બંધ/બિન-રહેણાક (યોગ્ય ટિપ્પણી સાથે) બતાવી ક્લિયર કરો.',
+          'કેસ 4 & 5 (Sync પછી પણ Pending / New HH ગ્લિચ): જો ડેટા Sync થઈ ગયો હોય છતાં ટેકનિકલ ખામીથી Pending બતાવે અથવા HLO માં પંક્તિ ક્રમાંક વગર New HH થી એન્ટ્રી કરી હોય, તો પહેલાં બધો ડેટા 100% Sync કરો અને પછી જ સુપરવાઈઝરની મંજૂરીથી Logout/Re-login કરો.'
+        ],
+        dont: 'Pending હટાવવા માટે Sync કર્યા વગર ક્યારેય એપ Logout કે Uninstall કરશો નહીં — અનસિંક ડેટા કાયમ માટે ઊડી જશે!'
+      },
+      {
+        id: 'c55', cat: 'house', icon: '🗺️',
+        title: 'AHL (સંક્ષિપ્ત મકાન સૂચિ) ના 6 ભાગ, નવા મકાન નંબર (CN 10/1, 9001) & RTE કલમ 27!',
+        verdict: 'નવું ભવન = CN 10/1 | નવું મકાન = 9001 થી શરૂ | AHL ભાગ-6 = પૂર્ણ કવરેજ પ્રમાણપત્ર',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
+        keywords: 'ahl abridged houselist 6 parts cn 10/1 9001 9002 new building numbering eb layout map sub eb rte 2009 section 27 coverage certificate',
+        steps: [
+          'નવા મકાનની નંબરિંગ સિસ્ટમ: HLO પછી બનેલું કે છૂટી ગયેલું ભવન (દા.ત. CN 10 અને CN 11 વચ્ચે) મળે તો ભવન નંબર "CN 10/1" આપવો અને નવા જનગણના મકાનનો નંબર "9001", "9002", "9003"... થી શરૂ કરવો.',
+          'AHL (સંક્ષિપ્ત મકાન સૂચિ) ના 6 ભાગ: (1) લોકેશન વિગત, (2) HLO મુજબ મકાન/કુટુંબ સૂચિ (PE માં વર્તમાન ઉપયોગ મુજબ અપડેટ કરવી), (3) નવા ઉમેરાયેલા મકાનો, (4) બેઘર પરિવારોની અગાઉથી ઓળખ નોંધવાની યાદી, (5) EB સારાંશ (PE App ના View Summary માંથી ભરવાનો), અને (6) પૂર્ણ કવરેજ પ્રમાણપત્ર (ગણતરીદાર + સુપરવાઈઝરની સહી).',
+          'HLB માંથી EB & Sub-EB: જો HLB માં વસ્તી 800–900 થી વધુ હોય તો તેને 2 કે વધુ Sub-EB માં વહેંચવામાં આવે છે. EB લેઆઉટ નકશાની 2 નકલ (કાચો અને ફાઇનલ) તૈયાર રાખવી.',
+          'RTE 2009 કલમ 27: દશકીય વસ્તી ગણતરી (Decennial Census) કાયદેસર રાષ્ટ્રીય ફરજ છે, જેમાં શિક્ષકોની નિમણૂક કાયદેસર રીતે કરી શકાય છે.'
+        ],
+        dont: 'નવા મળેલા જનગણના મકાનને જૂની સિરીઝમાં વચ્ચે નંબર ન આપવો — હંમેશા 9001, 9002... થી જ નવો નંબર આપવો.'
       }
     ];
 
@@ -1574,7 +1618,12 @@
       { id:'v23', cat:'cases', lang:'હિન્દી', dur:'35:40', title:'પ્રશ્ન 18 થી 25 આર્થિક ગતિવિધિઓ — 8 કોડ, NCO/NIC ભેદ, ભાગીદારી & ફેરીવાળા અંતર', channel:'Chittor walla (@ushajatiya)', url:'https://www.youtube.com/watch?v=iRQL_jw21YU', points:['Q19 ના 8 કોડ: Q20-22 કોડ 3-8 અને Q25 માત્ર કોડ 4-8 માટે','સરકારી શાળા/હોસ્પિટલ માટે લોક પ્રશાસન (Public Admin) ન લખવું','Q24 અંશકાલીન (≤4 કલાક) vs પૂર્ણકાલીન (>4 કલાક) & ફેરીવાળા અંતર'] },
       { id:'v24', cat:'cases', lang:'હિન્દી', dur:'53:18', title:'3 દિવસની સંપૂર્ણ ફેઝ-2 તાલીમ એક જ વિડિઓમાં — 30-સેકન્ડ SOP, ઉંમર ટ્રિક & Q1-40', channel:'Paise Wala Teacher', url:'https://www.youtube.com/watch?v=eiU1OfourGw', points:['ઘરે જતાં પહેલાં 30-સેકન્ડ અભિવાદન SOP અને આઈડી બતાવવી','Q4 ઉંમરમાં 0/5 રાઉન્ડ-ઓફ ટ્રેપ અને ઐતિહાસિક ઘટનાથી તપાસ','Q7 એકથી વધુ જીવનસાથી એન્ટ્રી અને Q10 કાસ્કેડિંગ નિયમ'] },
       { id:'v25', cat:'cases', lang:'હિન્દી', dur:'15:58', title:'Day-1 માસ્ટર ટ્રેનિંગ — નો-ડોક્યુમેન્ટ નિયમ, CMMS પોર્ટલ & 1948 કાયદાની કલમો', channel:'Edu Tech Surendra', url:'https://www.youtube.com/watch?v=dCnAQObqwnM', points:['કોઈ પણ દસ્તાવેજ (આધાર/પાસબુક/ID) બતાવવા કહેવું નહીં','વસ્તી ગણતરી અધિનિયમ 1948 કલમ 8, 11 અને 15 (ગુપ્તતા)','EB (800-900 વસ્તી), સબ-EB અને CMMS મોનિટરિંગ સમજ'] },
-      { id:'v26', cat:'app', lang:'હિન્દી', dur:'38:10', title:'PE App લાઇવ ડેમો — લોગિન, OTP/PIN, New BN/CH/HH, 4A/4B અજાણી DOB & Sync', channel:'Classes Simplified (માસ્ટર ટ્રેનર)', url:'https://www.youtube.com/watch?v=FU1ZFqt4X4w', points:['લોગિન, ડિવાઇસ ચેન્જ ચેતવણી અને New BN/CH/HH બટન લોજિક','અજાણી જન્મ તારીખમાં 00 અમાન્ય આવે તો 4B માં ઉંમર ભરવી','Failed Uploads ટ્રેકિંગ, સાક્ષી સહી (As Witness) અને Sync'] }
+      { id:'v26', cat:'app', lang:'હિન્દી', dur:'38:10', title:'PE App લાઇવ ડેમો — લોગિન, OTP/PIN, New BN/CH/HH, 4A/4B અજાણી DOB & Sync', channel:'Classes Simplified (માસ્ટર ટ્રેનર)', url:'https://www.youtube.com/watch?v=FU1ZFqt4X4w', points:['લોગિન, ડિવાઇસ ચેન્જ ચેતવણી અને New BN/CH/HH બટન લોજિક','અજાણી જન્મ તારીખમાં 00 અમાન્ય આવે તો 4B માં ઉંમર ભરવી','Failed Uploads ટ્રેકિંગ, સાક્ષી સહી (As Witness) અને Sync'] },
+      { id:'v27', cat:'app', lang:'હિન્દી', dur:'12:40', title:'લંબિત સારાંશ (Pending Summary) ના 5 કેસ — Pending 0 કરી Mark as Complete કેવી રીતે કરવું?', channel:'Edu Tech Surendra (@surendra80990)', url:'https://www.youtube.com/watch?v=EBKNwp8AvcU', points:['Pending 0 થયા વગર EB પૂર્ણ (Mark as Complete) થતું નથી','HLO ડબલ એન્ટ્રી, છૂટેલા મકાન અને New HH ના 5 કેસનો ઉકેલ','100% Sync કર્યા પછી જ સુપરવાઈઝરની મંજૂરીથી Logout કરવું'] },
+      { id:'v28', cat:'cases', lang:'હિન્દી', dur:'22:15', title:'દ્વિતીય ચરણ Day-2 ટ્રેનિંગ (Q22 થી Q40) — કામદાર વર્ગ, Q29 પૂર્ણ વર્ષ 00 & નો-ડોક્યુમેન્ટ', channel:'Edu Tech Surendra (@surendra80990)', url:'https://www.youtube.com/watch?v=c4eDQ77hM08', points:['Q22 કામદારનો વર્ગ માત્ર Q19 કોડ 3 થી 8 માટે જ ખુલે છે','Q29 માં 11 માસ 29 દિવસ હોય તો પણ 00 વર્ષ લખવું','Q34-40 માં નાગરિક પાસે કોઈ દસ્તાવેજ કે પાસબુક માંગવી નહીં'] },
+      { id:'v29', cat:'cases', lang:'હિન્દી', dur:'26:30', title:'Day-1 સેશન-2: હોસ્ટેલ/PG સંસ્થાકીય કુટુંબ, અવધારણા અને વિદ્યાર્થીની ગણતરી ક્યાં કરવી?', channel:'Bhairav Tech Bhadesar (@bhairavclassesbhadesar2)', url:'https://www.youtube.com/watch?v=r6ukv1jfytI', points:['હોસ્ટેલ, KGBV અને રજિસ્ટર્ડ PG (સામાન્ય મેસ) = સંસ્થાકીય કુટુંબ','બિન-રજિસ્ટર્ડ PG અને હોસ્ટેલ સ્ટાફ પરિવાર = અલગ સામાન્ય કુટુંબ','વિદ્યાર્થી હોસ્ટેલમાં હોય તો ત્યાં જ — ઘરે ડબલ ગણતરી નહીં'] },
+      { id:'v30', cat:'app', lang:'હિન્દી', dur:'18:45', title:'AHL (સંક્ષિપ્ત મકાન સૂચિ) શું છે? AHL ના 6 ભાગ અને પૂર્ણ કવરેજ પ્રમાણપત્ર', channel:'Bhairav Tech Bhadesar (@bhairavclassesbhadesar2)', url:'https://www.youtube.com/watch?v=YUv82c22fis', points:['AHL ના 6 ભાગ: લોકેશન, HLO યાદી, બેઘર યાદી, EB સારાંશ','ભાગ-5 View Summary માંથી ભરીને ભાગ-6 પ્રમાણપત્ર પર સહી','HLB માંથી EB (800-900 વસ્તી) અને Sub-EB વિભાજન'] },
+      { id:'v31', cat:'map', lang:'હિન્દી', dur:'16:20', title:'ગણના બ્લોક (EB) લેઆઉટ નકશો અને નવા મકાનની નંબરિંગ (CN 10/1 અને 9001)', channel:'Bhairav Tech Bhadesar (@bhairavclassesbhadesar2)', url:'https://www.youtube.com/watch?v=zMXiOLquTTs', points:['નવા ભવનનો નંબર CN 10/1 અને જનગણના મકાન 9001 થી શરૂ','EB લેઆઉટ નકશાની 2 નકલ (કાચો અને ફાઇનલ નકશો)','No Omission, No Duplication માટે ક્ષેત્ર સીમા ચકાસણી'] }
     ];
 
     // =========================================================================
@@ -2114,7 +2163,7 @@
           <!-- 1. BIG CLEAN SEARCH + MIC -->
           <div class="rounded-2xl p-4 text-white shadow-md" style="background:linear-gradient(135deg,#13589c 0%,#0a3561 100%);">
             <div class="text-[15.5px] font-extrabold mb-0.5">કોઈ પણ મૂંઝવણ? તરત શોધો</div>
-            <div class="text-[11px] text-blue-200 font-semibold mb-2.5">પ્રશ્નો 1-40 • 52 ફિલ્ડ કેસ • સત્તાવાર મેન્યુઅલ</div>
+            <div class="text-[11px] text-blue-200 font-semibold mb-2.5">પ્રશ્નો 1-40 • 55 ફિલ્ડ કેસ • સત્તાવાર મેન્યુઅલ</div>
             <div class="relative flex items-center">
               <input type="search" id="homeSearchInput" value="${esc(state.globalSearch)}" placeholder="શોધો: તાળું, જાતિ, લગ્ન, પ્રસૂતિ, સહી..." class="w-full pl-9 pr-11 py-3 rounded-xl bg-white text-slate-900 text-[13px] font-bold placeholder:text-slate-400 outline-none shadow-sm" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm">🔍</span>
@@ -2133,7 +2182,7 @@
             </button>
             <button type="button" class="m3-tile py-4" data-jump="cases:all">
               <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-1.5">🧭</div>
-              <div class="text-[13.5px] font-extrabold text-slate-900">52 ફિલ્ડ કેસ</div>
+              <div class="text-[13.5px] font-extrabold text-slate-900">55 ફિલ્ડ કેસ</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">તાળું, કામ, PE એપ</div>
             </button>
             <button type="button" id="btnHomeTrapGame" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-center shadow-sm active:scale-95 transition flex flex-col items-center justify-center">
@@ -2863,6 +2912,30 @@
         title: 'અજાણી જન્મ તારીખ (00 એરર), ઉંમર ટ્રેપ અને Q13 તીવ્રતાનો ક્રમ શું છે?',
         ans: '(1) Q4 ઉંમરમાં 0/5 રાઉન્ડ-ઓફ (40, 45, 50) અને ચાલુ વર્ષ (70મું = 69 પૂર્ણ) થી બચવું; 1947/1962/1971/1983 વર્લ્ડ કપ કે વિક્રમ સંવતથી ખાતરી કરવી. એપમાં દિવસની જગ્યાએ "00" અમાન્ય બતાવે તો દિવસ ખાલી રાખી મહિનો-વર્ષ નાખવા અથવા 4B માં સીધી ઉંમર લખવી.\n(2) Q13 માં મહત્તમ 3 દિવ્યાંગતા સૌથી વધુ તીવ્રતાના ઉતરતા ક્રમમાં પસંદ કરવી.\n(3) Q29 વસવાટ સમયગાળો 2 અંકમાં ("00", "02") લખવો.',
         ex: 'Q7 માં એકથી વધુ જીવનસાથી હોય તો એપમાં એકથી વધુ નામ ઉમેરી શકાય છે.'
+      },
+      {
+        q: 'field', tag: 'હોસ્ટેલ / PG • વિદ્યાર્થીની સંપૂર્ણ ગણતરી (Q1–Q40)',
+        ref: 'સત્તાવાર માર્ગદર્શિકા & Day-1 સેશન-2 (હોસ્ટેલ નિયમ)',
+        kw: 'hostel student pg institutional mess warden unrelated education permanent address q2 q16 q17 q23 q28 q30 હોસ્ટેલ વિદ્યાર્થી છાત્રાલય સંસ્થાકીય',
+        title: 'હોસ્ટેલમાં રહેતા વિદ્યાર્થીની ગણતરી PE App માં કેવી રીતે કરવી?',
+        ans: '(1) પ્રકાર: સામાન્ય મેસ વાળી હોસ્ટેલ, KGBV, આશ્રમશાળા કે રજિસ્ટર્ડ PG = સંસ્થાકીય કુટુંબ (Institutional); બિન-રજિસ્ટર્ડ PG = સામાન્ય કુટુંબ; અલગ રસોડું/ટિફિન = અલગ સામાન્ય કુટુંબ.\n(2) ક્યાં ગણતરી: આખા ગણતરી ગાળામાં હોસ્ટેલમાં હોય તો હોસ્ટેલમાં જ (માતા-પિતાના ઘરે નહીં).\n(3) Q1–Q2: નિવાસી વોર્ડન (અથવા પ્રથમ વિદ્યાર્થી) ક્રમ-1; બાકી બધા વિદ્યાર્થી Q2 = અસંબંધિત (Unrelated). Q11–12 માં માતા-પિતાની વિગત અલગ ભરવી.\n(4) Q16–23: Q16 = સંસ્થામાં જાય છે; Q17(a) = પાસ કરેલું ધોરણ (ચાલુ નહીં); Q18 = કામ ન કરનાર, Q23 = વિદ્યાર્થી.\n(5) Q26–30: Q27 = માતા-પિતાનું ગામ/શહેર, Q28 (કારણ) = શિક્ષણ (Education), Q29 = પૂર્ણ વર્ષ (<1 વર્ષ = 00), Q30 (કાયમી સરનામું) = માતા-પિતાનું ઘર (હોસ્ટેલ નહીં!).',
+        ex: 'વોર્ડનના પોતાના બાળક પણ સંસ્થાકીય કુટુંબમાં રહેતા હોય તો Q2 = અસંબંધિત જ નોંધાય.'
+      },
+      {
+        q: 'field', tag: 'PE App • Pending Summary (લંબિત સારાંશ) ના 5 કેસ',
+        ref: 'PE App તાલીમ (Edu Tech Surendra)',
+        kw: 'pending summary lambit saransh mark as complete zero 0 hlo double entry new hh logout',
+        title: 'PE App માં Pending Summary શૂન્ય (0) કેવી રીતે કરવું?',
+        ans: 'Pending 0 થયા વગર Mark as Complete થતું નથી. 5 મુખ્ય કારણો: (1) છૂટી ગયેલું મકાન, (2) એક ભવનમાં 2 મકાનમાંથી 1 બાકી, (3) HLO ડબલ એન્ટ્રી (વધારાની લાઇન ખાલી/બિન-રહેણાક બતાવી ક્લિયર કરો), (4) Sync પછી પણ ગ્લિચથી Pending, (5) New HH ગ્લિચ. કેસ 4–5 માં બધો ડેટા 100% Sync કર્યા પછી જ સુપરવાઈઝરની મંજૂરીથી Logout/Re-login કરવું.',
+        ex: 'Sync કર્યા વગર Logout કરશો તો અનસિંક ડેટા ઊડી જશે!'
+      },
+      {
+        q: 'field', tag: 'મકાન નંબરિંગ & AHL • CN 10/1, 9001 & 6 ભાગ',
+        ref: 'AHL તાલીમ (Bhairav Tech Bhadesar & Surendra)',
+        kw: 'ahl 6 parts abridged houselist cn 10/1 9001 9002 new building numbering coverage certificate rte 27',
+        title: 'PE માં નવા મકાનનો નંબર શું આપવો અને AHL ના 6 ભાગ કયા છે?',
+        ans: 'HLO પછી નવું ભવન (દા.ત. CN 10 અને 11 વચ્ચે) મળે તો ભવન નંબર "CN 10/1" અને નવા જનગણના મકાનનો નંબર "9001", "9002"... થી શરૂ કરવો. AHL ના 6 ભાગ છે: (1) લોકેશન વિગત, (2) HLO મકાન/કુટુંબ સૂચિ, (3) નવા મકાનો, (4) બેઘર યાદી, (5) EB સારાંશ (View Summary માંથી), (6) પૂર્ણ કવરેજ પ્રમાણપત્ર (ગણતરીદાર + સુપરવાઈઝર સહી).',
+        ex: 'RTE 2009 કલમ 27 મુજબ દશકીય વસ્તી ગણતરીમાં શિક્ષકોની ફરજ કાયદેસર છે.'
       }
     ];
 
@@ -3223,7 +3296,7 @@
         }
       });
 
-      // 3. Score FIELD_CASES (all 52 real-world cases)
+      // 3. Score FIELD_CASES (all 55 real-world cases)
       FIELD_CASES.forEach(fc => {
         const blob = `${fc.title} ${fc.verdict} ${fc.keywords || ''} ${(fc.steps || []).join(' ')} ${fc.warn || ''}`;
         let sc = scoreText(blob, tokens, rawNorm);
