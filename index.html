@@ -670,7 +670,7 @@
         <span class="nav-pill">📋</span><span>પ્રશ્નો 1-40</span>
       </button>
       <button type="button" class="nav-btn" data-tab="cases">
-        <span class="nav-pill">🧭</span><span>55 કેસ</span>
+        <span class="nav-pill">🧭</span><span>ફિલ્ડ & એપ</span>
       </button>
       <button type="button" class="nav-btn" data-tab="ai">
         <span class="nav-pill">🤖</span><span>AI પૂછો</span>
@@ -693,7 +693,7 @@
 
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="home"><span>🏠</span><span>ફિલ્ડ હોમ અને ત્વરિત ઉકેલ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>55 ફિલ્ડ કેસ અને ઉકેલ</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>ફિલ્ડ & PE એપ કેસ (31)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="saved"><span>⭐</span><span>મારા બુકમાર્ક કરેલા નિયમો</span><span id="drawerBmCount" class="ml-auto px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">0</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="questions"><span>📋</span><span>પ્રશ્ન 1 થી 40 માસ્ટર ગાઇડ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="chatbot"><span>💬</span><span>પ્રશ્ન સહાયક ચેટબોટ (Q1-40)</span></button>
@@ -1499,6 +1499,62 @@
       }
     ];
 
+    // Smart mapping: Question-specific Field Cases embedded directly inside Q1-Q40 cards
+    const Q_ONLY_CASE_IDS = new Set([
+      'c20','c21','c22','c23','c24','c25','c26','c27','c28','c29',
+      'c33','c34','c35','c36','c37','c38','c39','c41','c42','c43','c44',
+      'c50','c51','c52'
+    ]);
+    const Q_CASE_MAP = {
+      1: ['c16','c17','c53'],
+      2: ['c53'],
+      4: ['c20','c52'],
+      5: ['c21','c36'],
+      6: ['c21','c16'],
+      7: ['c52','c16'],
+      8: ['c37'],
+      9: ['c37'],
+      10: ['c22','c33','c34'],
+      11: ['c23','c35'],
+      12: ['c23','c35'],
+      13: ['c24','c41','c52'],
+      14: ['c37'],
+      15: ['c25','c42'],
+      16: ['c25','c53'],
+      17: ['c25','c53'],
+      18: ['c26'],
+      19: ['c26','c50'],
+      20: ['c27','c50'],
+      21: ['c27','c50'],
+      22: ['c38','c50'],
+      23: ['c53'],
+      24: ['c39','c50'],
+      25: ['c39','c50','c51'],
+      26: ['c28','c53'],
+      27: ['c28','c53'],
+      28: ['c28','c53'],
+      29: ['c52'],
+      30: ['c53'],
+      31: ['c43'],
+      32: ['c43'],
+      33: ['c43'],
+      34: ['c44'],
+      35: ['c29','c44'],
+      36: ['c29','c44'],
+      37: ['c29','c44'],
+      38: ['c29','c44'],
+      39: ['c29','c44'],
+      40: ['c29','c44']
+    };
+    function getCasesForQ(qNum) {
+      const ids = Q_CASE_MAP[qNum] || [];
+      return ids.map(id => FIELD_CASES.find(c => c.id === id)).filter(Boolean);
+    }
+    function getGeneralFieldCases() {
+      return FIELD_CASES.filter(c => !Q_ONLY_CASE_IDS.has(c.id));
+    }
+
+
     // =========================================================================
     // 2. COMPLETE Q1 TO Q40 MASTER GUIDE
     // =========================================================================
@@ -2163,7 +2219,7 @@
           <!-- 1. BIG CLEAN SEARCH + MIC -->
           <div class="rounded-2xl p-4 text-white shadow-md" style="background:linear-gradient(135deg,#13589c 0%,#0a3561 100%);">
             <div class="text-[15.5px] font-extrabold mb-0.5">કોઈ પણ મૂંઝવણ? તરત શોધો</div>
-            <div class="text-[11px] text-blue-200 font-semibold mb-2.5">પ્રશ્નો 1-40 • 55 ફિલ્ડ કેસ • સત્તાવાર મેન્યુઅલ</div>
+            <div class="text-[11px] text-blue-200 font-semibold mb-2.5">પ્રશ્નો 1-40 (કેસ સહિત) • 31 ફિલ્ડ & એપ નિયમ • સત્તાવાર મેન્યુઅલ</div>
             <div class="relative flex items-center">
               <input type="search" id="homeSearchInput" value="${esc(state.globalSearch)}" placeholder="શોધો: તાળું, જાતિ, લગ્ન, પ્રસૂતિ, સહી..." class="w-full pl-9 pr-11 py-3 rounded-xl bg-white text-slate-900 text-[13px] font-bold placeholder:text-slate-400 outline-none shadow-sm" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm">🔍</span>
@@ -2182,7 +2238,7 @@
             </button>
             <button type="button" class="m3-tile py-4" data-jump="cases:all">
               <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl mb-1.5">🧭</div>
-              <div class="text-[13.5px] font-extrabold text-slate-900">55 ફિલ્ડ કેસ</div>
+              <div class="text-[13.5px] font-extrabold text-slate-900">ફિલ્ડ & એપ કેસ</div>
               <div class="text-[10.5px] text-slate-500 mt-0.5">તાળું, કામ, PE એપ</div>
             </button>
             <button type="button" id="btnHomeTrapGame" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-center shadow-sm active:scale-95 transition flex flex-col items-center justify-center">
@@ -2266,24 +2322,28 @@
     }
 
     function renderCases(el) {
+      const generalCases = getGeneralFieldCases();
       const chips = [
-        { k: 'all', l: `બધા (${FIELD_CASES.length})` },
+        { k: 'all', l: `બધા (${generalCases.length})` },
         { k: 'house', l: '🏠 મકાન' },
-        { k: 'person', l: '👥 વ્યક્તિ' },
-        { k: 'trap', l: '🔥 Q1-40 ટ્રેપ' },
-        { k: 'app', l: '📱 PE એપ' },
-        { k: 'special', l: '⛺ ખાસ કિસ્સા' },
+        { k: 'people_all', l: '👥 વ્યક્તિ & હોસ્ટેલ' },
+        { k: 'app', l: '📱 PE એપ & Sync' },
         { k: 'saved', l: `⭐ સેવ (${state.bookmarks.length})` }
       ];
 
-      const list = FIELD_CASES.filter(c => {
+      const list = (state.caseFilter === 'saved' ? FIELD_CASES : generalCases).filter(c => {
         if (state.caseFilter === 'saved') return state.bookmarks.includes(c.id);
+        if (state.caseFilter === 'people_all') return (c.cat === 'person' || c.cat === 'special');
         if (state.caseFilter !== 'all' && c.cat !== state.caseFilter) return false;
         return true;
       });
 
       el.innerHTML = `
         <div class="view-anim space-y-2">
+          <div class="p-2.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2">
+            <div class="text-[11.5px] font-bold text-blue-950 leading-snug">💡 Q1–Q40 ના 24 ખાસ કેસ હવે સીધા <b>પ્રશ્નો 1–40</b> માં જે-તે પ્રશ્નની અંદર જ છે!</div>
+            <button type="button" onclick="navigate('questions')" class="px-2.5 py-1.5 rounded-xl bg-[#125699] text-white text-[11px] font-extrabold shrink-0">Q1–40 →</button>
+          </div>
           <div class="chip-row">
             ${chips.map(ch => `<button type="button" data-cf="${ch.k}" class="chip ${state.caseFilter === ch.k ? 'active' : ''}">${esc(ch.l)}</button>`).join('')}
           </div>
@@ -2348,7 +2408,10 @@
       const sq = state.qSearch.trim().toLowerCase();
       const filtered = Q_MASTER.filter(x => {
         if (state.qFilter !== 'all' && x.g !== state.qFilter) return false;
-        if (sq && !(`q${x.n} ${x.n} ${x.t} ${x.who} ${x.desc} ${x.ex} ${x.warn}`).toLowerCase().includes(sq)) return false;
+        if (sq) {
+          const linkedTxt = getCasesForQ(x.n).map(c => `${c.title} ${c.verdict} ${c.keywords}`).join(' ');
+          if (!(`q${x.n} ${x.n} ${x.t} ${x.who} ${x.desc} ${x.ex} ${x.warn} ${linkedTxt}`).toLowerCase().includes(sq)) return false;
+        }
         return true;
       });
 
@@ -2364,13 +2427,17 @@
           <div class="space-y-2">
             ${filtered.map(x => {
               const open = state.expandedQ === x.n;
+              const qCases = getCasesForQ(x.n);
               return `
                 <div class="m3-card overflow-hidden">
                   <button type="button" data-qtog="${x.n}" class="w-full text-left p-3 flex items-center gap-2.5 hover:bg-slate-50">
                     <span class="w-8 h-8 rounded-xl ${open ? 'bg-[#125699] text-white' : 'bg-blue-50 text-[#125699]'} text-xs font-extrabold flex items-center justify-center shrink-0">Q${x.n}</span>
                     <div class="flex-1 min-w-0">
                       <div class="text-[13px] font-extrabold text-slate-900 leading-snug">${esc(x.t)}</div>
-                      <div class="text-[11px] font-semibold text-slate-500 truncate">કોને લાગુ: ${esc(x.who)}</div>
+                      <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                        <span class="text-[11px] font-semibold text-slate-500 truncate">કોને લાગુ: ${esc(x.who)}</span>
+                        ${qCases.length ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 shrink-0">🧭 ${qCases.length} ખાસ કેસ</span>` : ''}
+                      </div>
                     </div>
                     <span class="text-slate-400 text-xs font-bold">${open ? '▲' : '▼'}</span>
                   </button>
@@ -2402,6 +2469,28 @@
                       <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-950">
                         <b>⚠️ ખાસ ધ્યાન & ટ્રેપ:</b> ${esc(x.warn)}${dp.tip ? ' • ' + esc(dp.tip) : ''}
                       </div>
+                      ${qCases.length ? `
+                        <div class="pt-1 space-y-1.5">
+                          <div class="text-[11.5px] font-extrabold text-[#0b3a69] flex items-center gap-1">🧭 આ પ્રશ્નના ખાસ ફિલ્ડ કેસ (${qCases.length}):</div>
+                          ${qCases.map(c => `
+                            <details class="rounded-xl bg-white border border-slate-200 overflow-hidden">
+                              <summary class="p-2.5 cursor-pointer list-none flex items-start justify-between gap-2 hover:bg-slate-50">
+                                <div class="min-w-0">
+                                  <div class="text-[12px] font-extrabold text-slate-900 leading-snug">${c.icon} ${esc(c.title)}</div>
+                                  <div class="mt-1 inline-block text-[11px] font-extrabold px-2 py-0.5 rounded-lg ${c.badgeColor}">✅ ${esc(c.verdict)}</div>
+                                </div>
+                                <span class="text-[10.5px] font-extrabold text-[#125699] shrink-0 mt-0.5">વધુ ▼</span>
+                              </summary>
+                              <div class="px-2.5 pb-2.5 pt-1.5 border-t border-slate-100 space-y-1.5 bg-slate-50/70">
+                                <ul class="space-y-1 text-[11.5px] text-slate-700 leading-relaxed">
+                                  ${c.steps.map(st => `<li class="flex gap-1.5"><span class="text-[#125699] font-extrabold">•</span><span>${esc(st)}</span></li>`).join('')}
+                                </ul>
+                                ${c.dont ? `<div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-900">❌ ભૂલ ન કરવી: ${esc(c.dont)}</div>` : ''}
+                              </div>
+                            </details>
+                          `).join('')}
+                        </div>
+                      ` : ''}
                       <button type="button" data-qshare="${x.n}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11.5px] font-extrabold active:scale-95 transition">📤 આ પ્રશ્નની સમજૂતી WhatsApp માં મોકલો</button>
                     </div>
                   `; })() : ''}
