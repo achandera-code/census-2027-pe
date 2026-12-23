@@ -3358,40 +3358,7 @@
     }
 
     function renderHome(el) {
-      const q = state.globalSearch.trim().toLowerCase();
-      let searchHtml = '';
-
-      if (q) {
-        const hitCases = FIELD_CASES.filter(c => (c.title + ' ' + c.verdict + ' ' + c.keywords + ' ' + c.steps.join(' ')).toLowerCase().includes(q));
-        const hitQs = Q_MASTER.filter(x => (`q${x.n} પ્રશ્ન ${x.n} ${x.t} ${x.desc} ${x.ex} ${x.warn}`).toLowerCase().includes(q));
-        searchHtml = `
-          <div class="m3-card p-3 border-blue-200 bg-blue-50/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-[#0f4c81]">🔍 શોધ પરિણામ (${hitCases.length + hitQs.length})</span>
-              <button type="button" id="btnClearHomeSearch" class="text-[11px] font-bold text-rose-600">સાફ કરો ✕</button>
-            </div>
-            ${hitCases.length === 0 && hitQs.length === 0 ? `<div class="text-xs text-slate-500 py-2 text-center">કોઈ પરિણામ મળ્યું નહીં. બીજો શબ્દ લખો (દા.ત. તાળું, ગાર્ડ, પ્રસૂતિ, SC, 901).</div>` : ''}
-            <div class="space-y-1.5">
-              ${hitCases.slice(0, 5).map(c => `
-                <button type="button" data-open-case="${c.id}" class="home-hit-case w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400">
-                  <div class="text-xs font-extrabold text-slate-900">${c.icon} ${esc(c.title)}</div>
-                  <div class="text-[11px] font-bold text-emerald-700 mt-0.5">${esc(c.verdict)}</div>
-                </button>
-              `).join('')}
-              ${hitQs.slice(0, 4).map(x => `
-                <button type="button" data-open-q="${x.n}" class="home-hit-q w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400">
-                  <div class="text-xs font-extrabold text-[#0f4c81]">પ્રશ્ન ${x.n}: ${esc(x.t)}</div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">${esc(x.ex)}</div>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }
-
       const prog = getV3Progress();
-      const lvl = getV3Level(prog.xp || 0);
-      const daysLeft = getPeCountdownDays();
 
       el.innerHTML = `
         <div class="view-anim space-y-3">
@@ -3418,43 +3385,7 @@
             </div>
           </div>
 
-          <!-- 2. LIVE HERO CARD: LEVEL + COUNTDOWN + SEARCH + EMERGENCY BAR -->
-          <div class="rounded-3xl p-3.5 text-white shadow-lg space-y-3" style="background:linear-gradient(140deg,#0f4c81 0%,#0a2e55 58%,#1e1b4b 100%);">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center font-extrabold text-xs shrink-0" style="color:${lvl.color};">L${lvl.lvl}</div>
-                <div class="min-w-0">
-                  <div class="text-[12.5px] font-extrabold truncate">${esc(lvl.title)} • ${prog.xp || 0} XP</div>
-                  <div class="w-28 h-1.5 rounded-full bg-white/20 overflow-hidden mt-1">
-                    <div class="h-full rounded-full transition-all" style="width:${lvl.pct}%;background:${lvl.color};"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-300/40 text-right shrink-0">
-                <div class="text-[9px] font-bold text-amber-200">ગુજરાત PE</div>
-                <div class="text-[11px] font-extrabold text-white">${daysLeft > 0 ? daysLeft + ' દિવસ બાકી' : 'લાઇવ ચાલુ'}</div>
-              </div>
-            </div>
-
-            <div class="relative flex items-center">
-              <input type="search" id="homeSearchInput" value="${esc(state.globalSearch)}" placeholder="કોઈપણ મૂંઝવણ શોધો: તાળું, હોસ્ટેલ, Q19, ઉંમર..." class="w-full pl-9 pr-11 py-2.5 rounded-2xl bg-white text-slate-900 text-[12.5px] font-bold placeholder:text-slate-400 outline-none shadow-sm" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <button type="button" id="btnVoiceSearch" aria-label="બોલીને શોધો" title="ગુજરાતીમાં બોલીને શોધો" class="absolute right-1.5 w-8 h-8 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#0f4c81] flex items-center justify-center active:scale-95 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
-              </button>
-            </div>
-
-            <!-- 1-Touch Field Emergency Bar -->
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" id="btnEmgLock" class="py-2 px-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-white active:scale-95 transition">🔒 તાળું છે?</button>
-              <button type="button" id="btnEmgAge" class="py-2 px-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-white active:scale-95 transition">🎂 ઉંમર કાઢો</button>
-              <button type="button" id="btnEmgQ19" class="py-2 px-2 rounded-xl bg-white/12 hover:bg-white/20 border border-white/15 text-[11px] font-extrabold text-white active:scale-95 transition">🏭 Q19 કોડ</button>
-            </div>
-          </div>
-
-          ${searchHtml}
-
-          <!-- 3. INTERACTIVE PLAY & PRACTICE SPOTLIGHT (THE FUN ENGINE) -->
+          <!-- 2. INTERACTIVE PLAY & PRACTICE SPOTLIGHT -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" id="btnHomeRoleplay" class="p-3.5 rounded-2xl text-left text-white shadow-md active:scale-[0.97] transition relative overflow-hidden" style="background:linear-gradient(135deg,#059669 0%,#0f766e 100%);">
               <div class="flex items-center justify-between mb-1.5">
@@ -3474,7 +3405,7 @@
             </button>
           </div>
 
-          <!-- 4. PHONEPE / IOS BENTO GRID (CRISP SVG VECTOR ICONS) -->
+          <!-- 3. PHONEPE / IOS BENTO GRID (CRISP SVG VECTOR ICONS) -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" class="bento-tile flex items-center gap-2.5" data-jump="questions:all">
               <div class="svg-pill bg-blue-50 text-[#125699]">
@@ -3514,7 +3445,7 @@
             </button>
           </div>
 
-          <!-- 5. CERTIFICATE BANNER -->
+          <!-- 4. CERTIFICATE BANNER -->
           <button type="button" id="btnHomeCert" class="w-full p-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-400 to-orange-400 text-slate-950 font-extrabold shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 text-left">
               <span class="w-10 h-10 rounded-xl bg-white/40 flex items-center justify-center text-xl shrink-0">🏆</span>
@@ -3526,7 +3457,7 @@
             <span class="px-2.5 py-1 rounded-xl bg-slate-950/15 text-[11px] font-extrabold shrink-0">બનાવો →</span>
           </button>
 
-          <!-- 6. COMPACT OFFICIAL TIMELINE (BOTTOM) -->
+          <!-- 5. COMPACT OFFICIAL TIMELINE (BOTTOM) -->
           <div class="m3-card p-2.5 px-3 bg-gradient-to-r from-amber-50 to-orange-50/70 border-amber-200">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11px] font-extrabold text-amber-950">📅 ગુજરાત ફેઝ-2 સમયપત્રક (2027)</span>
@@ -3554,33 +3485,14 @@
         </div>
       `;
 
-      const inp = document.getElementById('homeSearchInput');
-      inp.addEventListener('input', (e) => {
-        state.globalSearch = e.target.value;
-        renderHome(el);
-        const r = document.getElementById('homeSearchInput');
-        if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); }
-      });
-      const clr = document.getElementById('btnClearHomeSearch');
-      if (clr) clr.addEventListener('click', () => { state.globalSearch = ''; renderHome(el); });
-
       document.querySelectorAll('[data-story-idx]').forEach(b => b.addEventListener('click', () => {
         openStoryViewer(Number(b.dataset.storyIdx));
       }));
-      document.getElementById('btnEmgLock').addEventListener('click', () => { state.tab = 'tools'; state.toolTab = 'wizard'; state.wizSel = 'locked_vacant'; render(); });
-      document.getElementById('btnEmgAge').addEventListener('click', () => { state.tab = 'tools'; state.toolTab = 'calc'; render(); });
-      document.getElementById('btnEmgQ19').addEventListener('click', () => {
-        state.tab = 'tools'; state.toolTab = 'calc'; render();
-        setTimeout(() => { const elQ19 = document.getElementById('inpQ19Search'); if (elQ19) { elQ19.scrollIntoView({ behavior: 'smooth', block: 'center' }); elQ19.focus(); } }, 120);
-      });
       document.getElementById('btnHomeRoleplay').addEventListener('click', () => openRoleplayGame());
       document.getElementById('btnHomeFlashcards').addEventListener('click', openFlashcards);
       document.getElementById('btnHomeCert').addEventListener('click', () => openCertificateSheet());
-
       document.getElementById('btnHomeAgeCalc').addEventListener('click', () => { state.tab = 'tools'; render(); });
       document.getElementById('btnHomeTrapGame').addEventListener('click', openTrapGame);
-      const bv = document.getElementById('btnVoiceSearch');
-      if (bv) bv.addEventListener('click', startVoiceSearch);
 
       document.querySelectorAll('[data-jump]').forEach(b => {
         b.addEventListener('click', () => {
@@ -3588,19 +3500,6 @@
           state.tab = t;
           if (t === 'cases') state.caseFilter = f;
           if (t === 'questions') state.qFilter = f;
-          render();
-        });
-      });
-      document.querySelectorAll('.home-hit-case').forEach(b => {
-        b.addEventListener('click', () => {
-          const c = FIELD_CASES.find(x => x.id === b.dataset.openCase);
-          if (c) openCaseSheet(c);
-        });
-      });
-      document.querySelectorAll('.home-hit-q').forEach(b => {
-        b.addEventListener('click', () => {
-          state.expandedQ = Number(b.dataset.openQ);
-          state.tab = 'questions';
           render();
         });
       });
