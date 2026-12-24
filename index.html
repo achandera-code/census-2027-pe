@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=19" />
+  <link rel="stylesheet" href="./app.css?v=20" />
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -1917,7 +1917,7 @@
       videoFilter: 'all',
       bookmarks: [],
       checklist: {},
-      expandedQ: 1
+      expandedQ: null
     };
 
     try {
@@ -3429,7 +3429,9 @@
       ];
 
       const sq = state.qSearch.trim().toLowerCase();
+      const focusedQ = Number.isInteger(state.expandedQ) ? state.expandedQ : null;
       const filtered = Q_MASTER.filter(x => {
+        if (focusedQ !== null && x.n !== focusedQ) return false;
         if (state.qFilter !== 'all' && x.g !== state.qFilter) return false;
         if (sq) {
           const linkedTxt = getCasesForQ(x.n).map(c => `${c.title} ${c.verdict} ${c.keywords}`).join(' ');
@@ -3440,13 +3442,21 @@
 
       el.innerHTML = `
         <div class="view-anim space-y-2.5">
-          <div class="flex gap-2">
-            <input type="search" id="qSearchInp" value="${esc(state.qSearch)}" placeholder="પ્રશ્ન નંબર કે શબ્દ શોધો (દા.ત. 21, SC, બેંક)..." class="field-input flex-1 !py-2 !text-xs" />
-            <button type="button" id="btnSkipInline" class="px-3 py-2 rounded-xl bg-[#125699] text-white text-xs font-extrabold shrink-0">⚡ સ્કિપ ચેકર</button>
-          </div>
-          <div class="chip-row">
-            ${groups.map(g => `<button type="button" data-qf="${g.k}" class="chip ${state.qFilter === g.k ? 'active' : ''}">${esc(g.l)}</button>`).join('')}
-          </div>
+          ${focusedQ !== null ? `
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-2 rounded-xl border border-blue-100 bg-white/95 p-2 shadow-sm backdrop-blur">
+              <button type="button" id="btnAllQuestions" class="px-3 py-2 rounded-lg bg-slate-100 text-[#125699] text-xs font-extrabold">← બધા પ્રશ્નો</button>
+              <div class="text-xs font-extrabold text-[#125699]">પ્રશ્ન ${focusedQ} / 40</div>
+              <div class="text-[10px] font-bold text-slate-500">Focus Mode</div>
+            </div>
+          ` : `
+            <div class="flex gap-2">
+              <input type="search" id="qSearchInp" value="${esc(state.qSearch)}" placeholder="પ્રશ્ન નંબર કે શબ્દ શોધો (દા.ત. 21, SC, બેંક)..." class="field-input flex-1 !py-2 !text-xs" />
+              <button type="button" id="btnSkipInline" class="px-3 py-2 rounded-xl bg-[#125699] text-white text-xs font-extrabold shrink-0">⚡ સ્કિપ ચેકર</button>
+            </div>
+            <div class="chip-row">
+              ${groups.map(g => `<button type="button" data-qf="${g.k}" class="chip ${state.qFilter === g.k ? 'active' : ''}">${esc(g.l)}</button>`).join('')}
+            </div>
+          `}
           <div class="space-y-2">
             ${filtered.map(x => {
               const open = state.expandedQ === x.n;
@@ -3525,22 +3535,40 @@
               `;
             }).join('')}
           </div>
+          ${focusedQ !== null ? `
+            <div class="sticky bottom-0 z-20 grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur">
+              <button type="button" id="btnPrevQuestion" ${focusedQ <= 1 ? 'disabled' : ''} class="py-2.5 rounded-xl bg-slate-100 text-[#125699] text-xs font-extrabold disabled:opacity-40">← પાછળ</button>
+              <button type="button" id="btnQuestionList" class="py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-extrabold">1–40 યાદી</button>
+              <button type="button" id="btnNextQuestion" ${focusedQ >= 40 ? 'disabled' : ''} class="py-2.5 rounded-xl bg-[#125699] text-white text-xs font-extrabold disabled:opacity-40">આગળ →</button>
+            </div>
+          ` : ''}
         </div>
       `;
 
+      const allBtn = document.getElementById('btnAllQuestions');
+      if (allBtn) allBtn.addEventListener('click', () => { state.expandedQ = null; renderQuestions(el); });
+      const prevBtn = document.getElementById('btnPrevQuestion');
+      if (prevBtn) prevBtn.addEventListener('click', () => { state.expandedQ = Math.max(1, state.expandedQ - 1); renderQuestions(el); el.scrollTop = 0; });
+      const nextBtn = document.getElementById('btnNextQuestion');
+      if (nextBtn) nextBtn.addEventListener('click', () => { state.expandedQ = Math.min(40, state.expandedQ + 1); renderQuestions(el); el.scrollTop = 0; });
+      const listBtn = document.getElementById('btnQuestionList');
+      if (listBtn) listBtn.addEventListener('click', () => { state.expandedQ = null; renderQuestions(el); });
+
       const inp = document.getElementById('qSearchInp');
-      inp.addEventListener('input', (e) => {
+      if (inp) inp.addEventListener('input', (e) => {
         state.qSearch = e.target.value;
         renderQuestions(el);
         const r = document.getElementById('qSearchInp');
         if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); }
       });
-      document.getElementById('btnSkipInline').addEventListener('click', openSkipChecker);
+      const skipBtn = document.getElementById('btnSkipInline');
+      if (skipBtn) skipBtn.addEventListener('click', openSkipChecker);
       document.querySelectorAll('[data-qf]').forEach(b => b.addEventListener('click', () => { state.qFilter = b.dataset.qf; render(); }));
       document.querySelectorAll('[data-qtog]').forEach(b => b.addEventListener('click', () => {
         const n = Number(b.dataset.qtog);
         state.expandedQ = state.expandedQ === n ? null : n;
         renderQuestions(el);
+        el.scrollTop = 0;
       }));
       document.querySelectorAll('[data-qspeak]').forEach(b => b.addEventListener('click', () => {
         const item = Q_MASTER.find(q => q.n === Number(b.dataset.qspeak));
@@ -4630,6 +4658,7 @@
     render();
   </script>
   <div id="v3OverlayRoot"></div>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -4637,6 +4666,5 @@
       });
     }
   </script>
-
 </body>
 </html>
