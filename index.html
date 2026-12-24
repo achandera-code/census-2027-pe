@@ -898,7 +898,7 @@
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="home"><span>🏠</span><span>ફિલ્ડ હોમ અને ત્વરિત ઉકેલ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>ફિલ્ડ & PE એપ કેસ (31)</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="tools"><span>🛠️</span><span>સ્માર્ટ ટૂલ્સ (વિઝાર્ડ • ઉંમર • Q19)</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="tools"><span>🛠️</span><span>ગણતરી કરવી કે નહીં • પ્રશ્ન 19 કોડ • ઉંમર ટૂલ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="saved"><span>⭐</span><span>મારા બુકમાર્ક કરેલા નિયમો</span><span id="drawerBmCount" class="ml-auto px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">0</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="questions"><span>📋</span><span>પ્રશ્ન 1 થી 40 માસ્ટર ગાઇડ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="chatbot"><span>💬</span><span>પ્રશ્ન સહાયક ચેટબોટ (Q1-40)</span></button>
@@ -3211,234 +3211,6 @@
       };
     }
 
-    function openRoleplayGame() {
-      let curHouse = generateUnlimitedHouse();
-      let sIdx = 0;
-      let answered = null;
-      let sessionDone = 0;
-
-      function renderHouseStep() {
-        const prog = getV3Progress();
-        const totalSolved = prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0);
-        const st = curHouse.steps[sIdx];
-        const html = `
-          <div class="p-3 rounded-2xl shadow-sm" style="background:linear-gradient(135deg,#0f4c81 0%,#1e3a8a 100%);color:#ffffff;">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-[13px] font-extrabold" style="color:#ffffff;">🏡 ${esc(curHouse.title)}</div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0" style="background:rgba(255,255,255,0.2);color:#ffffff;">∞ કુલ: ${totalSolved}</span>
-            </div>
-            <div class="text-[11px] font-semibold mt-1" style="color:#dbeafe;">પ્રસંગ ${sIdx + 1} / ${curHouse.steps.length} • અનલિમિટેડ પ્રેક્ટિસ (+25 XP)</div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="v3-sub-text text-[11.5px] font-extrabold">🗣️ ${esc(st.speaker)}</div>
-            <div class="chat-bubble-family">${esc(st.line)}</div>
-          </div>
-
-          <div class="v3-q-text text-[13.5px] font-extrabold pt-1">❓ ${esc(st.q)}</div>
-
-          <div class="space-y-2">
-            ${st.opts.map((o, oi) => {
-              let cls = 'v3-opt-btn';
-              if (answered !== null) {
-                if (o.ok) cls = 'v3-opt-ok';
-                else if (answered === oi) cls = 'v3-opt-bad';
-                else cls = 'v3-opt-dim';
-              }
-              return `
-                <button type="button" data-rpopt="${oi}" ${answered !== null ? 'disabled' : ''} class="w-full text-left p-3 rounded-2xl border-2 text-[12.5px] font-bold leading-snug transition ${cls}">
-                  ${esc(o.t)}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          ${answered !== null ? `
-            <div class="p-3 rounded-2xl text-[12.5px] font-bold leading-relaxed ${st.opts[answered].ok ? 'v3-fb-ok' : 'v3-fb-bad'}">
-              ${esc(st.opts[answered].fb)}
-            </div>
-            <button type="button" id="btnRpNext" class="w-full py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#059669 0%,#0f766e 100%);color:#ffffff;">
-              ${sIdx < curHouse.steps.length - 1 ? 'આગળનો પ્રસંગ ▶' : '🏡 નવું ઘર ગણો (+25 XP • ∞ અનલિમિટેડ) ▶'}
-            </button>
-          ` : ''}
-        `;
-
-        openV3Sheet('🏡 અસલી ઘર ગણતરી (∞ અનલિમિટેડ)', html, (body) => {
-          body.querySelectorAll('[data-rpopt]').forEach(b => b.addEventListener('click', () => {
-            answered = Number(b.dataset.rpopt);
-            renderHouseStep();
-          }));
-          const nxt = body.querySelector('#btnRpNext');
-          if (nxt) nxt.addEventListener('click', () => {
-            if (sIdx < curHouse.steps.length - 1) {
-              sIdx++; answered = null; renderHouseStep();
-            } else {
-              const p = getV3Progress();
-              p.totalHousesSolved = (p.totalHousesSolved || (p.solvedHouses ? p.solvedHouses.length : 0)) + 1;
-              p.xp = (p.xp || 0) + 25;
-              saveV3Progress(p);
-              sessionDone++;
-              if (state.tab === 'home') render();
-              curHouse = generateUnlimitedHouse();
-              sIdx = 0; answered = null;
-              renderHouseStep();
-            }
-          });
-        });
-      }
-
-      renderHouseStep();
-    }
-
-    // --- 3. UNLIMITED (∞) DUOLINGO-STYLE SWIPE FLASHCARDS ---
-    function getDynamicFlashcard() {
-      const r = _randInt(0, 3);
-      if (r === 0) {
-        const ad = _randInt(1950, 2005);
-        const vs = ad + 57;
-        const trueCard = Math.random() > 0.5;
-        const shownAge = trueCard ? (2027 - ad) : (2027 - ad + _pick([-3, 4, 5]));
-        return {
-          stmt: `જે વ્યક્તિનો જન્મ વિક્રમ સંવત ${vs} માં થયો હોય તેની 2027 માં અંદાજિત ઉંમર ${shownAge} વર્ષ થાય.`,
-          ans: trueCard,
-          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} વિક્રમ સંવત ${vs} - 57 = ઈ.સ. ${ad} → 2027 - ${ad} = ${2027 - ad} વર્ષ થાય.`
-        };
-      } else if (r === 1) {
-        const months = _randInt(1, 11);
-        const trueCard = Math.random() > 0.5;
-        return {
-          stmt: `${months} મહિનાના નાના બાળકની ઉંમર Q4 માં "${trueCard ? '00' : '01'}" લખવામાં આવે છે.`,
-          ans: trueCard,
-          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} 1 વર્ષથી ઓછી ઉંમરના કોઈપણ બાળક માટે Q4 માં હંમેશા "00" જ નોંધાય.`
-        };
-      } else if (r === 2) {
-        const y = _randInt(1, 9);
-        const trueCard = Math.random() > 0.5;
-        return {
-          stmt: `કોઈ વ્યક્તિ વર્તમાન ગામમાં ${y} વર્ષથી રહેતી હોય તો Q29 માં "${trueCard ? '0' + y : y}" લખવું પડે.`,
-          ans: trueCard,
-          exp: `${trueCard ? 'સાચું!' : 'ખોટું!'} Q29 માં હંમેશા 2-અંકનું ફોર્મેટ ("0${y}") જ વપરાય છે.`
-        };
-      }
-      return _pick(V3_FLASHCARDS);
-    }
-
-    function openFlashcards() {
-      let pool = [...V3_FLASHCARDS].sort(() => Math.random() - 0.5);
-      let poolIdx = 0;
-      let count = 1;
-      let streak = 0;
-      let score = 0;
-      let feedback = null;
-
-      function nextCardObj() {
-        if (poolIdx < pool.length && count % 3 !== 0) {
-          return pool[poolIdx++];
-        }
-        if (poolIdx >= pool.length) {
-          pool = [...V3_FLASHCARDS].sort(() => Math.random() - 0.5);
-          poolIdx = 0;
-        }
-        return getDynamicFlashcard();
-      }
-
-      let curCard = nextCardObj();
-
-      function drawCard() {
-        const prog = getV3Progress();
-        const best = Math.max(streak, prog.flashBest || 0);
-        const c = curCard;
-        const html = `
-          <div class="flex items-center justify-between gap-1.5 text-[11px] font-extrabold">
-            <span class="px-2.5 py-1 rounded-full" style="background:#dbeafe;color:#1e3a8a;">∞ કાર્ડ #${count}</span>
-            <span class="px-2.5 py-1 rounded-full" style="background:#fef3c7;color:#92400e;">🔥 સ્ટ્રીક: ${streak} (બેસ્ટ: ${best})</span>
-            <span class="px-2.5 py-1 rounded-full" style="background:#d1fae5;color:#065f46;">✅ ${score}</span>
-          </div>
-
-          <div id="fcBox" class="flash-card-box space-y-3">
-            <div class="text-[11px] font-extrabold uppercase tracking-wide" style="color:#4f46e5;">વિધાન વાંચો — સાચું છે કે ટ્રેપ?</div>
-            <div class="v3-q-text text-[15.5px] font-extrabold leading-relaxed">${esc(c.stmt)}</div>
-            <div class="v3-sub-text text-[10.5px] font-bold">👈 ડાબે સ્વાઇપ = ખોટું (ટ્રેપ) • જમણે સ્વાઇપ = સાચું 👉</div>
-          </div>
-
-          ${feedback === null ? `
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <button type="button" id="btnFcFalse" class="py-3.5 rounded-2xl text-sm font-extrabold active:scale-95 transition shadow-sm" style="background:#e11d48;color:#ffffff;">❌ ખોટું (ટ્રેપ!)</button>
-              <button type="button" id="btnFcTrue" class="py-3.5 rounded-2xl text-sm font-extrabold active:scale-95 transition shadow-sm" style="background:#059669;color:#ffffff;">✅ સાચું નિયમ</button>
-            </div>
-          ` : `
-            <div class="p-3.5 rounded-2xl text-[12.5px] font-bold leading-relaxed ${feedback.ok ? 'v3-fb-ok' : 'v3-fb-bad'}">
-              <div class="text-sm font-extrabold mb-1">${feedback.ok ? '🎉 બિલકુલ સાચું! (+5 XP)' : '⚠️ ટ્રેપમાં ફસાયા!'}</div>
-              ${esc(c.exp)}
-            </div>
-            <div class="flex gap-2">
-              <button type="button" id="btnFcNext" class="flex-1 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#125699;color:#ffffff;">આગળનું કાર્ડ (∞) ▶</button>
-              <button type="button" id="btnFcCert" class="px-3.5 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#f59e0b;color:#0f172a;">🏆 સર્ટિ.</button>
-            </div>
-          `}
-        `;
-
-        openV3Sheet('⚡ સાચું કે ટ્રેપ? (∞ અનલિમિટેડ)', html, (body) => {
-          const choose = (val) => {
-            if (feedback !== null) return;
-            const ok = (val === c.ans);
-            if (ok) {
-              score++; streak++;
-              const p = addV3Xp(5);
-              if (streak > (p.flashBest || 0)) { p.flashBest = streak; saveV3Progress(p); }
-            } else {
-              streak = 0;
-            }
-            feedback = { ok };
-            drawCard();
-          };
-          const bf = body.querySelector('#btnFcFalse');
-          const bt = body.querySelector('#btnFcTrue');
-          if (bf) bf.addEventListener('click', () => choose(false));
-          if (bt) bt.addEventListener('click', () => choose(true));
-          const bn = body.querySelector('#btnFcNext');
-          if (bn) bn.addEventListener('click', () => { count++; feedback = null; curCard = nextCardObj(); drawCard(); });
-          const bc = body.querySelector('#btnFcCert');
-          if (bc) bc.addEventListener('click', () => openCertificateSheet(Math.round((score / Math.max(1, count)) * 100)));
-
-          const box = body.querySelector('#fcBox');
-          if (box && feedback === null) {
-            let sx = 0;
-            box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-            box.addEventListener('touchend', (e) => {
-              const dx = e.changedTouches[0].clientX - sx;
-              if (dx > 55) choose(true);
-              else if (dx < -55) choose(false);
-            }, { passive: true });
-          }
-        });
-      }
-      drawCard();
-    }
-
-    // --- 4. CLIENT-SIDE PNG GENERATORS (CERTIFICATE + WHATSAPP RULE POSTER) ---
-    function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
-      const words = String(text || '').split(/\s+/);
-      let line = '';
-      let lines = [];
-      for (const w of words) {
-        const test = line ? line + ' ' + w : w;
-        if (ctx.measureText(test).width > maxW && line) {
-          lines.push(line);
-          line = w;
-        } else {
-          line = test;
-        }
-      }
-      if (line) lines.push(line);
-      if (maxLines && lines.length > maxLines) {
-        lines = lines.slice(0, maxLines);
-        lines[maxLines - 1] = lines[maxLines - 1].slice(0, -2) + '...';
-      }
-      lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineH));
-      return y + lines.length * lineH;
-    }
-
     async function shareOrDownloadCanvas(canvas, filename, titleText) {
       try {
         const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
@@ -3458,177 +3230,6 @@
         a.href = canvas.toDataURL('image/png');
         a.download = filename; a.click();
       }
-    }
-
-    function openCertificateSheet(presetScore) {
-      const prog = getV3Progress();
-      const lvl = getV3Level(prog.xp || 0);
-      const html = `
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="text-[10.5px] font-extrabold text-slate-600 block mb-1">પ્રગણકનું પૂરું નામ</label>
-            <input type="text" id="certName" value="${esc(prog.userName || '')}" placeholder="દા.ત. રાજેશભાઈ પટેલ" class="field-input w-full !py-2 !text-xs font-extrabold" />
-          </div>
-          <div>
-            <label class="text-[10.5px] font-extrabold text-slate-600 block mb-1">તાલુકો / જિલ્લો</label>
-            <input type="text" id="certTaluka" value="${esc(prog.userTaluka || '')}" placeholder="દા.ત. વેરાવળ, ગીર સોમનાથ" class="field-input w-full !py-2 !text-xs font-extrabold" />
-          </div>
-        </div>
-        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
-          <canvas id="certCanvas" width="1200" height="820" class="w-full h-auto block"></canvas>
-        </div>
-        <button type="button" id="btnCertSave" style="background:linear-gradient(135deg,#059669 0%,#0d9488 100%);color:#ffffff;" class="w-full py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition shadow-sm">
-          📥 સર્ટિફિકેટ ડાઉનલોડ / WhatsApp શેર કરો
-        </button>
-      `;
-
-      openV3Sheet('🏆 માસ્ટર પ્રગણક સર્ટિફિકેટ', html, (body) => {
-        const cvs = body.querySelector('#certCanvas');
-        const ctx = cvs.getContext('2d');
-        const inpN = body.querySelector('#certName');
-        const inpT = body.querySelector('#certTaluka');
-
-        function drawCert() {
-          const name = inpN.value.trim() || 'તમારું નામ અહીં લખો';
-          const tal = inpT.value.trim() || 'ગુજરાત રાજ્ય';
-          const p = getV3Progress();
-          p.userName = inpN.value.trim();
-          p.userTaluka = inpT.value.trim();
-          saveV3Progress(p);
-
-          // Background
-          const grad = ctx.createLinearGradient(0, 0, 1200, 820);
-          grad.addColorStop(0, '#f8fbff');
-          grad.addColorStop(1, '#eef4ff');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 1200, 820);
-
-          // Outer navy frame & gold inner border
-          ctx.strokeStyle = '#0f4c81'; ctx.lineWidth = 22;
-          ctx.strokeRect(24, 24, 1152, 772);
-          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4;
-          ctx.strokeRect(48, 48, 1104, 724);
-
-          // Tricolor top ribbon
-          ctx.fillStyle = '#ff9933'; ctx.fillRect(48, 48, 368, 14);
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(416, 48, 368, 14);
-          ctx.fillStyle = '#138808'; ctx.fillRect(784, 48, 368, 14);
-
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#0f4c81';
-          ctx.font = '800 32px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText('વસ્તી ગણતરી 2027 • ફેઝ-2 (PE) તાલીમ', 600, 138);
-
-          ctx.fillStyle = '#b45309';
-          ctx.font = '800 54px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText('🏆 સ્માર્ટ પ્રગણક પ્રમાણપત્ર', 600, 220);
-
-          ctx.fillStyle = '#475569';
-          ctx.font = '600 26px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText('આ પ્રમાણપત્ર ગર્વપૂર્વક એનાયત કરવામાં આવે છે કે', 600, 286);
-
-          // Name highlight pill
-          ctx.fillStyle = '#0f4c81';
-          ctx.font = '800 52px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText(name, 600, 372);
-          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(280, 392); ctx.lineTo(920, 392); ctx.stroke();
-
-          ctx.fillStyle = '#334155';
-          ctx.font = '700 28px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText(`📍 ${tal}`, 600, 442);
-
-          ctx.fillStyle = '#1e293b';
-          ctx.font = '600 26px "Noto Sans Gujarati", sans-serif';
-          const badgeLine = presetScore ? `ક્વિઝ સ્કોર: ${presetScore}%  •  ` : '';
-          ctx.fillText(`${badgeLine}લેવલ ${lvl.lvl}: ${lvl.title} (${prog.xp || 0} XP)`, 600, 515);
-
-          ctx.fillStyle = '#475569';
-          ctx.font = '500 23px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText('વસ્તી ગણતરી 2027 (Q1–Q40, PE App & ફિલ્ડ નિયમો) ની ડિજિટલ તાલીમ સફળતાપૂર્વક પૂર્ણ કરી છે.', 600, 575);
-
-          // Footer
-          ctx.fillStyle = '#0f4c81';
-          ctx.fillRect(48, 688, 1104, 84);
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '700 22px "Noto Sans Gujarati", sans-serif';
-          ctx.fillText('✨ વસ્તી ગણતરી 2027 — ફિલ્ડ માસ્ટર એપ  •  તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)', 600, 738);
-        }
-
-        drawCert();
-        inpN.addEventListener('input', drawCert);
-        inpT.addEventListener('input', drawCert);
-        body.querySelector('#btnCertSave').addEventListener('click', () => {
-          shareOrDownloadCanvas(cvs, 'vasti_gantari_2027_certificate.png', 'વસ્તી ગણતરી 2027 — મારું પ્રગણક સર્ટિફિકેટ');
-        });
-      });
-    }
-
-    function openRulePosterSheet(title, badge, mainText, warnText) {
-      const html = `
-        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-100">
-          <canvas id="posterCanvas" width="1080" height="1080" class="w-full h-auto block"></canvas>
-        </div>
-        <button type="button" id="btnPosterSave" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold active:scale-95 transition">
-          📤 WhatsApp ગ્રુપમાં ફોટો કાર્ડ શેર / ડાઉનલોડ કરો
-        </button>
-      `;
-      openV3Sheet('🖼️ WhatsApp ગ્રુપ નિયમ કાર્ડ', html, (body) => {
-        const cvs = body.querySelector('#posterCanvas');
-        const ctx = cvs.getContext('2d');
-
-        // Rich navy-indigo card background
-        const g = ctx.createLinearGradient(0, 0, 1080, 1080);
-        g.addColorStop(0, '#0b3a69');
-        g.addColorStop(1, '#1e1b4b');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        // Tricolor top bar
-        ctx.fillStyle = '#ff9933'; ctx.fillRect(0, 0, 360, 18);
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(360, 0, 360, 18);
-        ctx.fillStyle = '#138808'; ctx.fillRect(720, 0, 360, 18);
-
-        // Badge pill
-        ctx.fillStyle = 'rgba(255,255,255,0.16)';
-        ctx.fillRect(70, 74, 460, 56);
-        ctx.fillStyle = '#fde68a';
-        ctx.font = '800 28px "Noto Sans Gujarati", sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(`📌 ${badge || 'વસ્તી ગણતરી 2027 નિયમ'}`, 92, 112);
-
-        // Title
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 46px "Noto Sans Gujarati", sans-serif';
-        let nextY = wrapCanvasText(ctx, title, 70, 200, 940, 62, 3);
-
-        // White content box
-        const boxY = Math.max(330, nextY + 24);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(64, boxY, 952, 430);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '600 30px "Noto Sans Gujarati", sans-serif';
-        wrapCanvasText(ctx, '• ' + String(mainText || '').replace(/\n+/g, '  '), 96, boxY + 66, 888, 48, 7);
-
-        // Warning bar
-        if (warnText) {
-          ctx.fillStyle = '#fef3c7';
-          ctx.fillRect(64, boxY + 455, 952, 130);
-          ctx.fillStyle = '#92400e';
-          ctx.font = '800 27px "Noto Sans Gujarati", sans-serif';
-          wrapCanvasText(ctx, warnText, 92, boxY + 506, 896, 40, 2);
-        }
-
-        // Footer
-        ctx.fillStyle = '#bae6fd';
-        ctx.font = '700 24px "Noto Sans Gujarati", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('વસ્તી ગણતરી 2027 — ફિલ્ડ માસ્ટર એપ  •  તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)', 540, 1038);
-
-        body.querySelector('#btnPosterSave').addEventListener('click', () => {
-          shareOrDownloadCanvas(cvs, 'vasti_gantari_2027_rule_card.png', title);
-        });
-      });
     }
 
     function renderHome(el) {
@@ -3659,27 +3260,7 @@
             </div>
           </div>
 
-          <!-- 2. INTERACTIVE PLAY & PRACTICE SPOTLIGHT -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="btnHomeRoleplay" class="p-3.5 rounded-2xl text-left text-white shadow-md active:scale-[0.97] transition relative overflow-hidden" style="background:linear-gradient(135deg,#059669 0%,#0f766e 100%);">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">🏡</span>
-                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">∞ ${prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0)} પૂર્ણ</span>
-              </div>
-              <div class="text-[13.5px] font-extrabold leading-tight">અસલી ઘર ગણતરી</div>
-              <div class="text-[10.5px] text-emerald-100 mt-0.5 font-semibold">લાઇવ પરિવાર રોલપ્લે ગેમ</div>
-            </button>
-            <button type="button" id="btnHomeFlashcards" class="p-3.5 rounded-2xl text-left text-white shadow-md active:scale-[0.97] transition relative overflow-hidden" style="background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">⚡</span>
-                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[9.5px] font-extrabold">🔥 ∞ અનલિમિટેડ</span>
-              </div>
-              <div class="text-[13.5px] font-extrabold leading-tight">સાચું કે ટ્રેપ?</div>
-              <div class="text-[10.5px] text-violet-100 mt-0.5 font-semibold">60-સેકન્ડ સ્વાઇપ રિવિઝન</div>
-            </button>
-          </div>
-
-          <!-- 3. PHONEPE / IOS BENTO GRID (CRISP SVG VECTOR ICONS) -->
+          <!-- 2. PHONEPE / IOS BENTO GRID (CRISP SVG VECTOR ICONS) -->
           <div class="grid grid-cols-2 gap-2.5">
             <button type="button" class="bento-tile flex items-center gap-2.5" data-jump="questions:all">
               <div class="svg-pill bg-blue-50 text-[#125699]">
@@ -3713,25 +3294,13 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
               </div>
               <div class="min-w-0">
-                <div class="text-[13px] font-extrabold text-slate-900">સ્માર્ટ ટૂલ્સ</div>
-                <div class="text-[10px] text-slate-500 font-bold">વિઝાર્ડ • ઉંમર • Q19</div>
+                <div class="text-[13px] font-extrabold text-slate-900">ગણતરી કરવી કે નહીં</div>
+                <div class="text-[10px] text-slate-500 font-bold">પ્રશ્ન 19 કોડ • ઉંમર ટૂલ</div>
               </div>
             </button>
           </div>
 
-          <!-- 4. CERTIFICATE BANNER -->
-          <button type="button" id="btnHomeCert" style="background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0f172a;" class="w-full p-3 rounded-2xl font-extrabold shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 text-left">
-              <span class="w-10 h-10 rounded-xl bg-white/40 flex items-center justify-center text-xl shrink-0">🏆</span>
-              <div>
-                <div class="text-[13px] font-extrabold leading-tight">માસ્ટર પ્રગણક સર્ટિફિકેટ બનાવો</div>
-                <div class="text-[10.5px] font-bold opacity-85 mt-0.5">તમારા નામ & તાલુકા સાથે WhatsApp PNG</div>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded-xl bg-slate-950/15 text-[11px] font-extrabold shrink-0">બનાવો →</span>
-          </button>
-
-          <!-- 5. COMPACT OFFICIAL TIMELINE (BOTTOM) -->
+          <!-- 3. COMPACT OFFICIAL TIMELINE (BOTTOM) -->
           <div class="m3-card p-2.5 px-3 bg-gradient-to-r from-amber-50 to-orange-50/70 border-amber-200">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11px] font-extrabold text-amber-950">📅 ગુજરાત ફેઝ-2 સમયપત્રક (2027)</span>
@@ -3762,9 +3331,6 @@
       document.querySelectorAll('[data-story-idx]').forEach(b => b.addEventListener('click', () => {
         openStoryViewer(Number(b.dataset.storyIdx));
       }));
-      document.getElementById('btnHomeRoleplay').addEventListener('click', () => openRoleplayGame());
-      document.getElementById('btnHomeFlashcards').addEventListener('click', openFlashcards);
-      document.getElementById('btnHomeCert').addEventListener('click', () => openCertificateSheet());
       document.getElementById('btnHomeAgeCalc').addEventListener('click', () => { state.tab = 'tools'; render(); });
       document.getElementById('btnHomeTrapGame').addEventListener('click', openTrapGame);
 
@@ -5072,5 +4638,6 @@
       });
     }
   </script>
+
 </body>
 </html>
