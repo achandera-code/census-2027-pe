@@ -2454,7 +2454,7 @@
 
       const tabs = [
         { k: 'wizard', l: '🧭 નિર્ણય વિઝાર્ડ' },
-        { k: 'calc', l: '🔢 ઉંમર & Q19 કોડ' }
+        { k: 'calc', l: '🎂 ઉંમર ટૂલ' }
       ];
 
       let bodyHtml = '';
@@ -2463,7 +2463,7 @@
         const cur = WIZARD_SCENARIOS.find(w => w.id === state.wizSel) || WIZARD_SCENARIOS[0];
         bodyHtml = `
           <div class="m3-card p-3 space-y-2.5">
-            <div class="text-[13px] font-extrabold text-slate-900">🧭 1 ટચમાં જાણો: કોની ગણતરી કરવી & PE એપમાં શું ભરવું?</div>
+            <div class="text-[13px] font-extrabold text-slate-900">🧭 1 ટચમાં જાણો: ગણતરી કરવી કે નહીં? અને PE એપમાં શું ભરવું?</div>
             <div class="grid grid-cols-1 gap-1.5">
               ${WIZARD_SCENARIOS.map(w => `
                 <button type="button" data-wiz="${w.id}" class="text-left p-2.5 rounded-xl border text-[12px] font-extrabold flex items-center gap-2 transition ${state.wizSel === w.id ? 'bg-[#125699] text-white border-[#125699] shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'}">
@@ -2512,21 +2512,7 @@
             </div>
           </div>
 
-          <div class="m3-card p-3 space-y-2.5">
-            <div class="text-[13px] font-extrabold text-slate-900">🏭 Q19–Q25 સ્માર્ટ કોડ ફાઇન્ડર (કામ લખો, કોડ જાણો)</div>
-            <input type="search" id="inpQ19Search" value="${esc(state.q19Query)}" placeholder="લખો: શિક્ષક, ખેડૂત, ફેરીવાળો, ગૃહિણી, કડિયો, ડોક્ટર..." class="field-input w-full !py-2 !text-xs font-bold" />
-            <div class="space-y-2">
-              ${matches.map(m => `
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <div class="text-[12px] font-extrabold text-slate-900">${esc(m.job)}</div>
-                  <div class="inline-block px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-950 text-[11px] font-extrabold">${esc(m.code)}</div>
-                  <div class="text-[11px] font-bold text-[#125699]">⚡ ${esc(m.skip)}</div>
-                  <div class="text-[11px] text-slate-700 leading-snug">💡 ${esc(m.note)}</div>
-                </div>
-              `).join('')}
-              ${matches.length === 0 ? '<div class="text-xs text-slate-500 text-center py-2 font-bold">કોઈ સીધો વ્યવસાય ન મળ્યો — સામાન્ય શબ્દ લખો (દા.ત. દુકાન, ફેક્ટરી, ખેતી).</div>' : ''}
-            </div>
-          </div>
+
         `;
       }
 
@@ -2537,6 +2523,7 @@
               <button type="button" data-ttab="${t.k}" class="py-2 px-1.5 rounded-xl text-[12px] font-extrabold transition ${state.toolTab === t.k ? 'bg-white text-[#125699] shadow-sm' : 'text-slate-600'}">${esc(t.l)}</button>
             `).join('')}
           </div>
+          <div class="px-2.5 py-2 rounded-xl bg-blue-50 border border-blue-100 text-[10.5px] font-bold text-blue-900 leading-relaxed">💡 પ્રશ્ન 19 ના કોડ અલગથી અહીં નથી રાખ્યા — પ્રશ્નો 1–40 માં Q19 ખોલશો તો કામના નામથી કોડ સીધો શોધી શકશો.</div>
           ${bodyHtml}
         </div>
       `;
@@ -2578,13 +2565,6 @@
           document.getElementById('inpAdYear').value = b.dataset.hist;
           showAge(b.dataset.hist, b.textContent.trim());
         }));
-        document.getElementById('inpQ19Search').addEventListener('input', (e) => {
-          state.q19Query = e.target.value;
-          const pos = e.target.selectionStart;
-          renderProTools(el);
-          const ni = document.getElementById('inpQ19Search');
-          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
-        });
       }
     }
 
@@ -3486,6 +3466,21 @@
                         </div>
                       ` : ''}
                       ${dp.codes ? `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-[11.5px] text-blue-950"><b>📱 એપ વિકલ્પો / કોડ:</b> ${esc(dp.codes)}</div>` : ''}
+                      ${x.n === 19 ? (() => {
+                        const q = (state.q19Query || '').trim().toLowerCase();
+                        const matches = q ? Q19_FINDER_DB.filter(z => (z.kw + ' ' + z.job + ' ' + z.code + ' ' + z.note).toLowerCase().includes(q)) : Q19_FINDER_DB;
+                        return `<div class="p-2.5 rounded-xl bg-white border border-indigo-200 space-y-2">
+                          <div class="font-extrabold text-[12px] text-indigo-950">🔎 પ્રશ્ન 19 કોડ શોધો — કામ / પ્રવૃત્તિ લખો</div>
+                          <input type="search" data-q19-inline value="${esc(state.q19Query || '')}" placeholder="દા.ત. ખેડૂત, દૂધ, શિક્ષક, કડિયો, દુકાન..." class="field-input w-full !py-2 !text-xs font-bold" />
+                          <div class="space-y-1.5">${matches.map(m => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+                            <div class="text-[11.5px] font-extrabold text-slate-900">${esc(m.job)}</div>
+                            <div class="inline-block px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-950 text-[10.5px] font-extrabold">${esc(m.code)}</div>
+                            <div class="text-[10.5px] font-bold text-[#125699]">⚡ ${esc(m.skip)}</div>
+                            <div class="text-[10.5px] text-slate-700">💡 ${esc(m.note)}</div>
+                          </div>`).join('')}${matches.length ? '' : '<div class="text-[11px] text-slate-500 font-bold py-2">આ શબ્દ માટે કોડ મળ્યો નથી. બીજો સામાન્ય શબ્દ લખીને શોધો.</div>'}</div>
+                          <div class="text-[10px] text-slate-500">નોંધ: શોધ પરિણામ માર્ગદર્શન માટે છે; અંતિમ શ્રેણી વ્યક્તિના વાસ્તવિક કામ અને PDF ના નિયમ પ્રમાણે નક્કી કરો.</div>
+                        </div>`;
+                      })() : ''}
                       ${dp.ask ? `<div class="p-2 rounded-xl bg-purple-50 border border-purple-200 text-[11.5px] text-purple-950"><b>🗣️ ઘરે કેવી રીતે પૂછવું:</b> ${esc(dp.ask)}</div>` : ''}
                       <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950">
                         <b>✅ ફિલ્ડ ઉદાહરણ:</b> ${esc(x.ex)}
@@ -3537,6 +3532,14 @@
         if (r) { r.focus(); r.setSelectionRange(r.value.length, r.value.length); }
       });
       document.getElementById('btnSkipInline').addEventListener('click', openSkipChecker);
+      const q19Inp = el.querySelector('[data-q19-inline]');
+      if (q19Inp) q19Inp.addEventListener('input', (e) => {
+        state.q19Query = e.target.value;
+        const pos = e.target.selectionStart;
+        renderQuestions(el);
+        const next = el.querySelector('[data-q19-inline]');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
       document.querySelectorAll('[data-qf]').forEach(b => b.addEventListener('click', () => { state.qFilter = b.dataset.qf; render(); }));
       document.querySelectorAll('[data-qtog]').forEach(b => b.addEventListener('click', () => {
         const n = Number(b.dataset.qtog);
