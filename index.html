@@ -926,11 +926,8 @@
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="game"><span>🎯</span><span>Q1-40 ફિલ્ડ ક્વિઝ (100 પ્રશ્ન બેંક)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="roleplay"><span>🏡</span><span>અસલી ઘર ગણતરી (∞ રોલપ્લે)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="flashcards"><span>⚡</span><span>સાચું કે ટ્રેપ? (∞ ફ્લેશકાર્ડ)</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="certificate"><span>🏆</span><span>PNG સર્ટિફિકેટ બનાવો</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="map"><span>🗺️</span><span>નજરી નકશો, ચિન્હો & ચેકલિસ્ટ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="videos"><span>🎬</span><span>43 YouTube તાલીમ વિડિયો</span></button>
-
-        <div class="my-2 border-t border-slate-200"></div>
+<button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="map"><span>🗺️</span><span>નજરી નકશો, ચિન્હો & ચેકલિસ્ટ</span></button>
+<div class="my-2 border-t border-slate-200"></div>
         <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed">
           <div class="font-extrabold mb-0.5">🔒 જનગણના અધિનિયમ, 1948</div>
           માહિતી 100% ગુપ્ત છે (RTI હેઠળ પણ નહીં). ક્યારેય PE એપની સ્ક્રીનના સ્ક્રીનશોટ WhatsApp માં શેર ન કરવા!
@@ -2310,8 +2307,7 @@
               <div class="space-y-2 pt-1">
                 <button type="button" id="btnReplayGame" class="w-full py-3 rounded-xl bg-[#125699] text-white font-extrabold text-sm active:scale-95 transition">🔄 નવા 20 અલગ પ્રશ્નો રમો</button>
                 <button type="button" id="btnShareQuizScore" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold text-xs active:scale-95 transition">📤 મારો સ્કોર WhatsApp માં શેર કરો</button>
-                <button type="button" id="btnQuizCert" class="w-full py-2.5 rounded-xl font-extrabold text-xs active:scale-95 transition" style="background:linear-gradient(135deg,#b45309,#d97706);color:#ffffff;">🏆 PNG સર્ટિફિકેટ ડાઉનલોડ કરો</button>
-              </div>
+</div>
             </div>
           `;
           document.getElementById('btnReplayGame').addEventListener('click', () => {
@@ -2319,11 +2315,7 @@
             idx = 0; score = 0; answered = false;
             renderStep();
           });
-          document.getElementById('btnQuizCert').addEventListener('click', () => {
-            closeSheet();
-            openCertificateSheet(pct);
-          });
-          document.getElementById('btnShareQuizScore').addEventListener('click', () => {
+document.getElementById('btnShareQuizScore').addEventListener('click', () => {
             const txt = `🏆 *વસ્તી ગણતરી 2027 — ફિલ્ડ ક્વિઝ સ્કોર*\n\nમારો સ્કોર: *${score} / 20 (${pct}%)*\n(100 પ્રશ્નોની બેંકમાંથી 20 પ્રશ્નોની ટેસ્ટ)\n\n— તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)`;
             window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
           });
@@ -2637,12 +2629,7 @@
             <button type="button" id="btnInstallPwa" class="w-full py-2.5 rounded-xl bg-[#125699] hover:bg-[#0b3a69] text-white text-xs font-extrabold active:scale-95 transition">📲 હોમ સ્ક્રીન પર એપ ઇન્સ્ટોલ કરો</button>
           </div>
 
-          <div class="m3-card p-3.5 space-y-2" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a;">
-            <div class="text-[13px] font-extrabold text-amber-950">🏆 પ્રગણક તાલીમ PNG સર્ટિફિકેટ</div>
-            <div class="text-[11.5px] text-amber-900 leading-relaxed">તમારું નામ અને તાલુકો લખી 1 ટચમાં વસ્તી ગણતરી 2027 નું સુંદર PNG સર્ટિફિકેટ બનાવો અને WhatsApp માં શેર કરો.</div>
-            <button type="button" id="btnToolsCert" class="w-full py-2.5 rounded-xl text-xs font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#b45309,#d97706);color:#ffffff;">🏆 સર્ટિફિકેટ બનાવો</button>
-          </div>
-        `;
+`;
       } else if (state.toolTab === 'eblock') {
         if (!state.ebCheck) state.ebCheck = { res: '', inst: '', nonres: '', locked: '', vacant: '', demo: '', inc: '0', pend: '0', lStart: '', lEnd: '' };
         const c = state.ebCheck;
@@ -2799,9 +2786,7 @@
           state.wizSel = b.dataset.wiz;
           renderProTools(el);
         }));
-        const certBtn = document.getElementById('btnToolsCert');
-        if (certBtn) certBtn.addEventListener('click', () => openCertificateSheet());
-        const pwaBtn = document.getElementById('btnInstallPwa');
+const pwaBtn = document.getElementById('btnInstallPwa');
         if (pwaBtn) pwaBtn.addEventListener('click', async () => {
           if (_deferredPwaPrompt) {
             _deferredPwaPrompt.prompt();
@@ -3591,8 +3576,7 @@
             </div>
             <div class="flex gap-2">
               <button type="button" id="btnFcNext" class="flex-1 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#125699;color:#ffffff;">આગળનું કાર્ડ (∞) ▶</button>
-              <button type="button" id="btnFcCert" class="px-3.5 py-3 rounded-2xl text-xs font-extrabold active:scale-95 transition" style="background:#f59e0b;color:#0f172a;">🏆 સર્ટિ.</button>
-            </div>
+</div>
           `}
         `;
 
@@ -3616,10 +3600,7 @@
           if (bt) bt.addEventListener('click', () => choose(true));
           const bn = body.querySelector('#btnFcNext');
           if (bn) bn.addEventListener('click', () => { count++; feedback = null; curCard = nextCardObj(); drawCard(); });
-          const bc = body.querySelector('#btnFcCert');
-          if (bc) bc.addEventListener('click', () => openCertificateSheet(Math.round((score / Math.max(1, count)) * 100)));
-
-          const box = body.querySelector('#fcBox');
+const box = body.querySelector('#fcBox');
           if (box && feedback === null) {
             let sx = 0;
             box.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
@@ -3906,24 +3887,7 @@
             </div>
           </section>
 
-          <section class="premium-quick-panel rounded-2xl p-3">
-            <div class="flex items-center justify-between mb-2">
-              <div class="text-[12px] font-black text-slate-800">10-સેકન્ડ નિયમ સ્ટોરીઝ</div>
-              <div class="text-[10px] font-extrabold text-[#125699]">${prog.seenStories.length}/${V3_STORIES.length} જોયા</div>
-            </div>
-            <div class="story-strip">
-              ${V3_STORIES.map((st, idx) => {
-                const seen = prog.seenStories.includes(st.id);
-                return `
-                  <button type="button" class="story-bubble" data-story-idx="${idx}">
-                    <div class="story-ring ${seen ? 'seen' : ''}"><div class="story-ring-inner"><div class="story-core" style="background:${st.pillBg};">${st.icon}</div></div></div>
-                    <span class="story-label">${esc(st.short)}</span>
-                  </button>`;
-              }).join('')}
-            </div>
-          </section>
-
-          <section class="space-y-2">
+<section class="space-y-2">
             <div class="flex items-center justify-between px-1">
               <div class="text-[12.5px] font-black text-slate-800">🎮 પ્રેક્ટિસ ઝોન (∞ Unlimited)</div>
               <div class="text-[10px] font-extrabold text-emerald-700">${totalHouses} ઘર પૂર્ણ • શ્રેષ્ઠ ${prog.flashBest || 0}</div>
@@ -5452,7 +5416,6 @@
         if (g === 'game') { openTrapGame(); return; }
         if (g === 'roleplay') { openRoleplayGame(); return; }
         if (g === 'flashcards') { openFlashcards(); return; }
-        if (g === 'certificate') { openCertificateSheet(); return; }
         if (g === 'chatbot') { openChatModal(); return; }
         if (g === 'saved') { state.tab = 'cases'; state.caseFilter = 'saved'; render(); return; }
         state.tab = g;
@@ -5465,6 +5428,7 @@
   </script>
   <div id="v3OverlayRoot"></div>
 
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -5474,4 +5438,3 @@
   </script>
 </body>
 </html>
-
