@@ -2539,42 +2539,42 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
 
     const WIZARD_SCENARIOS = [
       {
-        id: 'normal_present', icon: '🏠', label: 'પરિવારના સભ્ય હાજર છે / થોડા દિવસ બહાર છે',
+        id: 'normal_present', icon: '🏠', short: 'હાજર / થોડા દિવસ બહાર', label: 'પરિવારના સભ્ય હાજર છે / થોડા દિવસ બહાર છે',
         verdict: '✅ અહીં જ ગણતરી કરો (સામાન્ય કુટુંબ)',
         tone: 'bg-emerald-50 border-emerald-300 text-emerald-950',
         detail: '25 જાન્યુઆરી થી 28 ફેબ્રુઆરી 2027 દરમિયાન કોઈપણ દિવસ ઘરે હાજર હોય (અથવા 2–5 દિવસ બહાર ગયા હોય) તો તેમની ગણતરી અહીં જ થશે.',
         action: 'PE App → Household Entry → મકાનનો ઉપયોગ: "રહેણાક (Residential)" → પહેલાં બધાના Q1–6, પછી Q7–40.'
       },
       {
-        id: 'hostel_student', icon: '🏫', label: 'વિદ્યાર્થી હોસ્ટેલ / PG માં ભણે છે',
+        id: 'hostel_student', icon: '🏫', short: 'હોસ્ટેલ / PG વિદ્યાર્થી', label: 'વિદ્યાર્થી હોસ્ટેલ / PG માં ભણે છે',
         verdict: '🏫 હોસ્ટેલમાં હોય તો ત્યાં જ | ઘરે હોય તો ઘરે (ડબલ નહીં!)',
         tone: 'bg-blue-50 border-blue-300 text-blue-950',
         detail: 'આખા PE ગાળામાં હોસ્ટેલમાં રહેતો હોય તો હોસ્ટેલમાં જ ગણાય (માતા-પિતાના ઘરે નહીં). સામાન્ય મેસ + હોસ્ટેલ/રજિસ્ટર્ડ PG = "સંસ્થાગત (Institutional)" અને Q2 = અસંબંધિત. બિન-રજિસ્ટર્ડ PG કે અલગ ટિફિન = "સામાન્ય કુટુંબ".',
         action: 'PE App (હોસ્ટેલમાં): Q17(a) = પાસ કરેલું ધોરણ • Q23 = વિદ્યાર્થી • Q28 = શિક્ષણ • Q30 = માતા-પિતાનું કાયમી સરનામું.'
       },
       {
-        id: 'locked_vacant', icon: '🔒', label: 'ઘરને તાળું છે / ખાલી છે / દુકાન છે',
+        id: 'locked_vacant', icon: '🔒', short: 'તાળું / ખાલી / દુકાન', label: 'ઘરને તાળું છે / ખાલી છે / દુકાન છે',
         verdict: '🔒 2-5 દિવસ બહાર = બંધ (Locked) | કાયમી ગયા = ખાલી (Vacant)',
         tone: 'bg-amber-50 border-amber-300 text-amber-950',
         detail: 'પાડોશીને પૂછો: પરિવાર પાછો આવવાનો હોય તો "બંધ (Locked)" નોંધો (જે Pending Summary માં દેખાશે — ફરી મુલાકાત લેવી). કાયમી બીજે ગયા હોય તો "ખાલી (Vacant)" અને દુકાન/શાળા માટે "બિન-રહેણાક" + ટિપ્પણી લખી પૂરું કરો.',
         action: 'PE App → માત્ર વર્તમાન ઉપયોગ + ટિપ્પણી લખો (Q1–Q40 ખુલશે નહીં).'
       },
       {
-        id: 'guest_visitor', icon: '🧳', label: 'ઘરે મહેમાન / પ્રવાસી આવ્યા છે',
+        id: 'guest_visitor', icon: '🧳', short: 'ઘરે મહેમાન / પ્રવાસી', label: 'ઘરે મહેમાન / પ્રવાસી આવ્યા છે',
         verdict: '⚠️ આખા ગાળામાં અહીં જ હોય & પોતાના ઘરે ન ગણાયા હોય તો જ ગણો!',
         tone: 'bg-purple-50 border-purple-300 text-purple-950',
         detail: 'જો મહેમાન પોતાના મૂળ ઘરે આખા PE સમયગાળામાં હાજર રહેવાના ન હોય અને ત્યાં તેમની ગણતરી ન થઈ હોય, તો જ તેમને અહીં ગણવા. 2–4 દિવસ માટે આવેલા મહેમાનને તેમના પોતાના ઘરે જ ગણાશે.',
         action: 'Q1–Q2 માં સંબંધ લખો (સગાં ન હોય તો "અસંબંધિત") અને ડબલ ગણતરી ન થાય તેની ખાતરી કરો.'
       },
       {
-        id: 'houseless', icon: '⛺', label: 'બેઘર (ફૂટપાથ / પુલ નીચે / ખુલ્લામાં સૂતા)',
+        id: 'houseless', icon: '⛺', short: 'બેઘર (ફૂટપાથ / પુલ)', label: 'બેઘર (ફૂટપાથ / પુલ નીચે / ખુલ્લામાં સૂતા)',
         verdict: '🌙 28 ફેબ્રુઆરી 2027 ની રાત્રે જ ગણતરી (દિવસે નહીં!)',
         tone: 'bg-indigo-50 border-indigo-300 text-indigo-950',
         detail: 'બેઘર લોકો ફરતા રહેતા હોવાથી દિવસે ગણતરી કરવાથી ડબલ એન્ટ્રી થાય. અગાઉથી દિવસે જગ્યાની નોંધ (રેકી) કરી રાખવી અને 28 ફેબ્રુઆરી સાંજે 6 વાગ્યા પછી રાત્રે જ ગણતરી કરવી.',
         action: 'PE App → Dashboard માં "Houseless Enumeration" વિકલ્પ → પૂરા Q1 થી Q40 ભરવા.'
       },
       {
-        id: 'abroad', icon: '✈️', label: 'સભ્ય વિદેશમાં રહે છે / ભણે છે',
+        id: 'abroad', icon: '✈️', short: 'વિદેશમાં રહે / ભણે', label: 'સભ્ય વિદેશમાં રહે છે / ભણે છે',
         verdict: '❌ આખા ગણતરી ગાળામાં વિદેશમાં હોય તો ગણતરી નહીં થાય!',
         tone: 'bg-rose-50 border-rose-300 text-rose-950',
         detail: 'જો વ્યક્તિ 25 જાન્યુઆરી થી 28 ફેબ્રુઆરી 2027 દરમિયાન ભારતમાં બિલકુલ આવવાની ન હોય, તો તેની ગણતરી ભારતમાં થશે નહીં. જો આ ગાળામાં ભારતમાં ઘરે આવી હોય તો જ ગણતરી થશે.',
@@ -2592,14 +2592,13 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
     }
 
     function renderProTools(el) {
-      if (!state.toolTab || state.toolTab === 'eb') state.toolTab = 'wizard';
+      if (!state.toolTab || state.toolTab === 'eb' || state.toolTab === 'eblock') state.toolTab = 'wizard';
       if (!state.wizSel) state.wizSel = 'normal_present';
       if (state.q19Query === undefined) state.q19Query = '';
 
       const tabs = [
         { k: 'wizard', l: '🧭 નિર્ણય વિઝાર્ડ' },
-        { k: 'calc', l: '🔢 ઉંમર & Q19 કોડ' },
-        { k: 'eblock', l: '✅ EB Lock & મિલાન' }
+        { k: 'calc', l: '🔢 ઉંમર & Q19 કોડ' }
       ];
 
       let bodyHtml = '';
@@ -2609,12 +2608,14 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
         bodyHtml = `
           <div class="m3-card p-3 space-y-2.5">
             <div class="text-[13px] font-extrabold text-slate-900">🧭 1 ટચમાં જાણો: કોની ગણતરી કરવી & PE એપમાં શું ભરવું?</div>
-            <div class="grid grid-cols-1 gap-1.5">
-              ${WIZARD_SCENARIOS.map(w => `
-                <button type="button" data-wiz="${w.id}" class="text-left p-2.5 rounded-xl border text-[12px] font-extrabold flex items-center gap-2 transition ${state.wizSel === w.id ? 'bg-[#125699] text-white border-[#125699] shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'}">
-                  <span class="text-base">${w.icon}</span><span>${esc(w.label)}</span>
-                </button>
-              `).join('')}
+            <div class="grid grid-cols-2 gap-2">
+              ${WIZARD_SCENARIOS.map(w => {
+                const isSel = state.wizSel === w.id;
+                return `
+                <button type="button" data-wiz="${w.id}" class="text-left px-2.5 py-2 rounded-xl border text-[11.5px] leading-snug font-extrabold flex items-center gap-2 transition active:scale-[0.98] ${isSel ? 'shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'}" ${isSel ? 'style="background:linear-gradient(135deg,#125699,#0d3b66);color:#ffffff;border-color:#125699;"' : ''}>
+                  <span class="text-lg shrink-0">${w.icon}</span><span class="line-clamp-2">${esc(w.short || w.label)}</span>
+                </button>`;
+              }).join('')}
             </div>
             <div class="p-3 rounded-2xl border-2 ${cur.tone} space-y-2 mt-1">
               <div class="text-[13.5px] font-extrabold">${esc(cur.verdict)}</div>
@@ -2630,95 +2631,6 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
           </div>
 
 `;
-      } else if (state.toolTab === 'eblock') {
-        if (!state.ebCheck) state.ebCheck = { res: '', inst: '', nonres: '', locked: '', vacant: '', demo: '', inc: '0', pend: '0', lStart: '', lEnd: '' };
-        const c = state.ebCheck;
-        const n = v => Math.max(0, parseInt(v, 10) || 0);
-        const hhTotal = n(c.res) + n(c.inst);
-        const chTotal = hhTotal + n(c.nonres) + n(c.locked) + n(c.vacant) + n(c.demo);
-        const incN = n(c.inc), pendN = n(c.pend);
-        const isReady = chTotal > 0 && incN === 0 && pendN === 0;
-        const lS = parseInt(c.lStart, 10), lE = parseInt(c.lEnd, 10);
-        const ahlRange = (lS > 0 && lE >= lS) ? ((lE - lS) + 1) : 0;
-
-        bodyHtml = `
-          <div class="m3-card p-3.5 space-y-3">
-            <div>
-              <div class="text-[13.5px] font-extrabold text-slate-900">✅ EB Lock & ભવન-મકાન-પરિવાર મિલાન ચેકર</div>
-              <div class="text-[11px] font-semibold text-slate-600 mt-0.5">PE એપના <b>View Summary</b> ના આંકડા નાખો — Mark as Complete માટે તૈયાર છો કે નહીં તરત જાણો!</div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
-                <label class="text-[10.5px] font-extrabold text-emerald-900 block mb-1">🏠 આબાદ આવાસી (Res)</label>
-                <input type="number" min="0" data-ebk="res" value="${esc(c.res)}" placeholder="દા.ત. 64" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200">
-                <label class="text-[10.5px] font-extrabold text-emerald-900 block mb-1">🏫 સંસ્થાગત (Inst)</label>
-                <input type="number" min="0" data-ebk="inst" value="${esc(c.inst)}" placeholder="દા.ત. 2" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="text-[10.5px] font-extrabold text-slate-800 block mb-1">🏪 ગેર-આવાસી (દુકાન/પશુશાળા)</label>
-                <input type="number" min="0" data-ebk="nonres" value="${esc(c.nonres)}" placeholder="દા.ત. 9" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="text-[10.5px] font-extrabold text-slate-800 block mb-1">🔒 બંધ (Locked)</label>
-                <input type="number" min="0" data-ebk="locked" value="${esc(c.locked)}" placeholder="દા.ત. 3" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="text-[10.5px] font-extrabold text-slate-800 block mb-1">🏚️ ખાલી (Vacant)</label>
-                <input type="number" min="0" data-ebk="vacant" value="${esc(c.vacant)}" placeholder="દા.ત. 2" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                <label class="text-[10.5px] font-extrabold text-slate-800 block mb-1">🧱 ધ્વસ્ત (Demolished)</label>
-                <input type="number" min="0" data-ebk="demo" value="${esc(c.demo)}" placeholder="દા.ત. 1" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-amber-50 border border-amber-200">
-                <label class="text-[10.5px] font-extrabold text-amber-950 block mb-1">⏳ અપૂર્ણ (Incomplete)</label>
-                <input type="number" min="0" data-ebk="inc" value="${esc(c.inc)}" placeholder="0" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-              <div class="p-2 rounded-xl bg-rose-50 border border-rose-200">
-                <label class="text-[10.5px] font-extrabold text-rose-950 block mb-1">⚠️ લંબિત (Pending)</label>
-                <input type="number" min="0" data-ebk="pend" value="${esc(c.pend)}" placeholder="0" class="field-input w-full !py-1.5 !text-xs font-extrabold" />
-              </div>
-            </div>
-
-            <div id="ebLockResBox" class="p-3 rounded-2xl border-2 ${isReady ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : (chTotal === 0 ? 'bg-blue-50 border-blue-200 text-blue-950' : 'bg-rose-50 border-rose-400 text-rose-950')} space-y-1.5">
-              <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="p-2 rounded-xl bg-white/80 border border-slate-200">
-                  <div class="text-[10px] font-extrabold text-slate-600">આવર્ત પરિવાર (Res+Inst)</div>
-                  <div class="text-xl font-black text-[#125699]">${hhTotal}</div>
-                </div>
-                <div class="p-2 rounded-xl bg-white/80 border border-slate-200">
-                  <div class="text-[10px] font-extrabold text-slate-600">કુલ જનગણના મકાન (બધા 6)</div>
-                  <div class="text-xl font-black text-emerald-700">${chTotal}</div>
-                </div>
-              </div>
-              <div class="text-[12px] font-extrabold leading-snug pt-1">
-                ${chTotal === 0
-                  ? '👆 ઉપરના ખાનામાં તમારા EB ના આંકડા નાખો — અહીં પરિવાર મિલાન અને EB Lock સ્ટેટસ બતાવશે.'
-                  : isReady
-                    ? '✅ 100% તૈયાર! Incomplete = 0 અને Pending = 0 છે. બધો ડેટા Sync કર્યા પછી "Mark as Complete" → સહી → Submit કરો (SMS/Email આવશે).'
-                    : `🚫 હજી EB Lock ન કરશો! ${incN > 0 ? `અપૂર્ણ (${incN}) ને Update Data માં જઈ પૂરા કરો. ` : ''}${pendN > 0 ? `લંબિત (${pendN}) માટે બાકી રહેલી ગેર-આવાસી દુકાનો/પશુશાળા/ખાલી મકાનોને ભવન નંબર (BN) થી શોધી વેરિફાય કરો!` : ''}`
-                }
-              </div>
-            </div>
-          </div>
-
-          <div class="m3-card p-3.5 space-y-2.5">
-            <div class="text-[13px] font-extrabold text-slate-900">📋 AHL લાઇન રેન્જ કુલ એન્ટ્રી ગણતરી</div>
-            <div class="grid grid-cols-2 gap-2">
-              <input type="number" min="1" data-ebk="lStart" value="${esc(c.lStart)}" placeholder="પ્રથમ લાઇન (દા.ત. 173)" class="field-input w-full !py-2 !text-xs font-extrabold" />
-              <input type="number" min="1" data-ebk="lEnd" value="${esc(c.lEnd)}" placeholder="અંતિમ લાઇન (દા.ત. 243)" class="field-input w-full !py-2 !text-xs font-extrabold" />
-            </div>
-            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[12px] font-extrabold text-slate-800">
-              ${ahlRange > 0
-                ? `✅ લાઇન ${lS} થી ${lE} = કુલ <span class="text-base text-[#125699]">${ahlRange}</span> એન્ટ્રી ${(chTotal > 0 && chTotal === ahlRange) ? ' (🎉 તમારા કુલ જનગણના મકાન સાથે 100% મેચ!)' : (chTotal > 0 ? ` (હાલ કુલ મકાન: ${chTotal}, તફાવત: ${chTotal - ahlRange})` : '')}`
-                : '💡 ફોર્મ્યુલા: (અંતિમ લાઇન − પ્રથમ લાઇન) + 1 = કુલ AHL એન્ટ્રી.'
-              }
-            </div>
-          </div>
-        `;
       } else {
         const q = state.q19Query.trim().toLowerCase();
         const matches = q ? Q19_FINDER_DB.filter(x => (x.kw + ' ' + x.job + ' ' + x.code + ' ' + x.note).toLowerCase().includes(q)) : Q19_FINDER_DB.slice(0, 6);
@@ -2795,17 +2707,6 @@ const pwaBtn = document.getElementById('btnInstallPwa');
           } else {
             openV3Sheet('📲 હોમ સ્ક્રીન પર એપ ઉમેરો', '<div class="space-y-2.5 text-xs font-bold leading-relaxed text-slate-700"><div class="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-[#0f4c81]">1️⃣ Chrome બ્રાઉઝરમાં ઉપર જમણી બાજુ <b>3 ટપકાં (⋮)</b> પર ટચ કરો.</div><div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">2️⃣ <b>"Add to Home screen"</b> (હોમ સ્ક્રીન પર ઉમેરો) પસંદ કરો.</div><div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900">3️⃣ <b>Install / Add</b> દબાવતાં જ તમારા ફોનમાં અસલી એપ જેવો આઇકન આવી જશે!</div></div>');
           }
-        });
-      } else if (state.toolTab === 'eblock') {
-        el.querySelectorAll('[data-ebk]').forEach(inp => {
-          inp.addEventListener('input', (e) => {
-            const k = e.target.dataset.ebk;
-            const pos = e.target.selectionStart;
-            state.ebCheck[k] = e.target.value;
-            renderProTools(el);
-            const ni = el.querySelector(`[data-ebk="${k}"]`);
-            if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch(_) {} }
-          });
         });
       } else {
         const resBox = document.getElementById('ageCalcRes');
@@ -4821,7 +4722,7 @@ const box = body.querySelector('#fcBox');
         keys: ['eb lock', 'mark as complete', 'લોક', 'મિલાન', 'tally', 'આવર્ત પરિવાર', 'કુલ મકાન'],
         title: 'EB Lock (Mark as Complete) & ભવન-મકાન-પરિવાર મિલાન ફોર્મ્યુલા',
         ans: 'ડેશબોર્ડ પર "આવર્ત પરિવાર (Households)" = માત્ર આબાદ આવાસી + સંસ્થાગત! ગેર-આવાસી, બંધ, ખાલી અને ધ્વસ્ત મકાનો કુલ જનગણના મકાનમાં ઉમેરાય છે (પરિવારમાં નહીં). EB Lock કરતા પહેલાં Incomplete = 0, Pending = 0 અને 100% Sync ફરજિયાત છે. Mark as Complete → ઘોષણા ટિક → સહી → Submit કરતા જ SMS અને Email કન્ફર્મેશન આવશે.',
-        ex: 'સ્માર્ટ ટૂલ્સ → "✅ EB Lock & મિલાન" કેલ્ક્યુલેટરમાં તમારા આંકડા નાખી તરત ચકાસી શકો!'
+        ex: 'PE એપના View Summary માં આવર્ત પરિવાર (Res+Inst), Incomplete=0 અને Pending=0 તપાસી Mark as Complete કરો!'
       },
       {
         keys: ['pending', 'લંબિત', 'દુકાન', 'શોપ', 'મલ્ટી શોપ', 'બધા પરિવાર'],
@@ -5428,7 +5329,6 @@ const box = body.querySelector('#fcBox');
   </script>
   <div id="v3OverlayRoot"></div>
 
-
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -5436,5 +5336,6 @@ const box = body.querySelector('#fcBox');
       });
     }
   </script>
+
 </body>
 </html>
