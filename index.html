@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0f4c81" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=23" />
+  <link rel="stylesheet" href="./app.css?v=24" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="વસ્તી ગણતરી 27" />
@@ -4022,7 +4022,7 @@ const box = body.querySelector('#fcBox');
       });
 
       el.innerHTML = `
-        <div class="view-anim space-y-2.5">
+        <div class="view-anim space-y-2.5 ${focusedQ !== null ? 'pb-24' : ''}">
           ${focusedQ !== null ? `
             <div class="focus-question-toolbar sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-blue-100 bg-white/95 p-2.5 shadow-sm backdrop-blur">
               <button type="button" id="btnAllQuestions" class="px-2.5 py-2 rounded-xl bg-slate-100 text-[#125699] text-[11.5px] font-extrabold shrink-0">← યાદી</button>
@@ -4191,8 +4191,8 @@ const box = body.querySelector('#fcBox');
       document.querySelectorAll('[data-qf]').forEach(b => b.addEventListener('click', () => { state.qFilter = b.dataset.qf; render(); }));
       document.querySelectorAll('[data-qtog]').forEach(b => b.addEventListener('click', () => {
         const n = Number(b.dataset.qtog);
-        state.expandedQ = n;
-        state.qFilter = 'all';
+        state.expandedQ = (state.expandedQ === n) ? null : n;
+        if (state.expandedQ !== null) state.qFilter = 'all';
         renderQuestions(el);
         el.scrollTop = 0;
       }));
