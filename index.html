@@ -4180,7 +4180,6 @@ const box = body.querySelector('#fcBox');
 
     function renderHome(el) {
       const prog = getV3Progress();
-      const lvl = getV3Level(prog.xp || 0);
       const daysLeft = getPeCountdownDays();
       const totalHouses = prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0);
       const readCount = state.readQs.length;
@@ -4188,8 +4187,6 @@ const box = body.querySelector('#fcBox');
       const generalCount = getGeneralFieldCases().length;
       const quizBankCount = TRAP_GAME.length;
       const tip = DAILY_TIPS[state.tipIdx % DAILY_TIPS.length];
-      const seenStories = Array.isArray(prog.seenStories) ? prog.seenStories : [];
-      const unseenCount = V3_STORIES.filter(s => !seenStories.includes(s.id)).length;
 
       let countdownLabel = '';
       if (daysLeft > 0) countdownLabel = `⏳ PE શરૂ થવામાં ${daysLeft} દિવસ`;
@@ -4210,22 +4207,14 @@ const box = body.querySelector('#fcBox');
 
       el.innerHTML = `
         <div class="view-anim premium-home space-y-3.5">
-          <!-- FLAGSHIP HERO + LIVE SEARCH + XP LEVEL CARD -->
+          <!-- CLEAN FLAGSHIP HERO + LIVE SEARCH -->
           <section class="v4-hero rounded-3xl p-4 text-white">
             <div class="relative z-10">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full v4-countdown-pill text-[10px] font-extrabold tracking-wide">
-                    ${countdownLabel}
-                  </div>
-                  <div class="text-[22px] leading-tight font-black mt-2">નમસ્તે${prog.userName ? ', ' + esc(prog.userName.split(' ')[0]) : ''}! 👋</div>
-                  <div class="text-[11.5px] text-blue-100/95 mt-0.5 font-medium">વસ્તી ગણતરી 2027 — તમારો સ્માર્ટ ફિલ્ડ સાથી</div>
-                </div>
-                <button type="button" id="btnHeroCert" class="shrink-0 flex flex-col items-center justify-center px-2.5 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/20 active:scale-95 transition" title="માસ્ટર પ્રગણક સર્ટિફિકેટ">
-                  <span class="text-lg leading-none">🏆</span>
-                  <span class="text-[9.5px] font-extrabold text-amber-200 mt-0.5">LVL ${lvl.lvl}</span>
-                </button>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full v4-countdown-pill text-[10px] font-extrabold tracking-wide">
+                ${countdownLabel}
               </div>
+              <div class="text-[22px] leading-tight font-black mt-2">નમસ્તે${prog.userName ? ', ' + esc(prog.userName.split(' ')[0]) : ''}! 👋</div>
+              <div class="text-[11.5px] text-blue-100/95 mt-0.5 font-medium">વસ્તી ગણતરી 2027 — તમારો સ્માર્ટ ફિલ્ડ સાથી</div>
 
               <!-- Live Smart Search -->
               <div class="mt-3.5 flex items-center gap-1.5 rounded-2xl bg-white/15 border border-white/25 px-2.5 py-1.5 backdrop-blur-sm">
@@ -4235,53 +4224,6 @@ const box = body.querySelector('#fcBox');
                 <button type="button" id="btnHomeSearchGo" aria-label="શોધો" title="શોધો" class="px-2.5 h-8 rounded-xl bg-white text-[#0b3d68] text-[11.5px] font-extrabold flex items-center justify-center shrink-0 active:scale-95 transition shadow-sm">શોધો</button>
               </div>
               <div id="homeInstantResults" class="hidden mt-2 rounded-2xl bg-white text-slate-900 shadow-xl border border-slate-200 overflow-hidden"></div>
-
-              <!-- Compact Progress & XP Dashboard -->
-              <div class="mt-3 grid grid-cols-2 gap-2">
-                <button type="button" data-jump="questions:all" class="v4-xp-card p-2.5 text-left active:scale-95 transition">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold text-blue-100">
-                    <span>📖 Q1–40 વાંચન</span>
-                    <span class="text-white">${readCount}/40</span>
-                  </div>
-                  <div class="mt-1.5 h-1.5 rounded-full bg-white/20 overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-300" style="width:${Math.max(readPct, readCount ? 5 : 0)}%;background:linear-gradient(90deg,#4ade80,#2dd4bf);"></div>
-                  </div>
-                </button>
-                <button type="button" id="btnHeroXp" class="v4-xp-card p-2.5 text-left active:scale-95 transition">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold text-blue-100">
-                    <span class="truncate">${esc(lvl.title)}</span>
-                    <span class="text-amber-200 shrink-0">${prog.xp || 0} XP</span>
-                  </div>
-                  <div class="mt-1.5 h-1.5 rounded-full bg-white/20 overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-300" style="width:${lvl.pct}%;background:${lvl.color};"></div>
-                  </div>
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- INSTAGRAM-STYLE 10-SECOND RULE STORIES (V3_STORIES!) -->
-          <section class="premium-quick-panel rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between px-0.5">
-              <div class="text-[12.5px] font-black text-slate-800">⚡ 10-સેકન્ડ સ્ટોરી નિયમો</div>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${unseenCount > 0 ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">
-                ${unseenCount > 0 ? `${unseenCount} નવી • +10 XP` : 'બધી વાંચી ✓'}
-              </span>
-            </div>
-            <div class="story-strip">
-              ${V3_STORIES.map((st, idx) => {
-                const seen = seenStories.includes(st.id);
-                return `
-                  <button type="button" data-story-idx="${idx}" class="story-bubble" aria-label="${esc(st.title)}">
-                    <div class="story-ring ${seen ? 'seen' : 'unseen'}">
-                      <div class="story-ring-inner">
-                        <div class="story-core" style="background:${st.pillBg};">${st.icon}</div>
-                      </div>
-                    </div>
-                    <span class="story-label">${seen ? '✓ ' : ''}${esc(st.short)}</span>
-                  </button>
-                `;
-              }).join('')}
             </div>
           </section>
 
@@ -4326,16 +4268,6 @@ const box = body.querySelector('#fcBox');
                 <span class="premium-card-arrow">↗</span>
               </button>
             </div>
-          </section>
-
-          <!-- QUICK UTILITY DOCK (UNLOCKS ALL HIDDEN TOOLS!) -->
-          <section class="utility-dock" aria-label="વધારાના ટૂલ્સ">
-            <button type="button" class="utility-pill" data-util="videos"><span>🎥</span><span>${VIDEOS_DATA.length} વિડિયો</span></button>
-            <button type="button" class="utility-pill" data-util="map"><span>🗺️</span><span>નકશો & ચેકલિસ્ટ</span></button>
-            <button type="button" class="utility-pill" data-util="memberorder"><span>👨‍👩‍👧‍👦</span><span>Q1 ક્રમ</span></button>
-            <button type="button" class="utility-pill" data-util="script"><span>🗣️</span><span>7 સીધા સવાલો</span></button>
-            <button type="button" class="utility-pill" data-util="cert"><span>🏆</span><span>સર્ટિફિકેટ</span></button>
-            <button type="button" class="utility-pill" data-util="saved"><span>⭐</span><span>સેવ (${state.bookmarks.length})</span></button>
           </section>
 
           <!-- PRACTICE ZONE (UNLIMITED) -->
@@ -4409,14 +4341,6 @@ const box = body.querySelector('#fcBox');
         </div>
       `;
 
-      document.querySelectorAll('[data-story-idx]').forEach(b => b.addEventListener('click', () => {
-        haptic(8);
-        openStoryViewer(Number(b.dataset.storyIdx));
-      }));
-      const certHeroBtn = document.getElementById('btnHeroCert');
-      if (certHeroBtn) certHeroBtn.addEventListener('click', () => openCertificateSheet(prog.quizBest || 0));
-      const xpHeroBtn = document.getElementById('btnHeroXp');
-      if (xpHeroBtn) xpHeroBtn.addEventListener('click', () => openCertificateSheet(prog.quizBest || 0));
       const toolsBtn = document.getElementById('btnHomeAgeCalc');
       if (toolsBtn) toolsBtn.addEventListener('click', () => { state.tab = 'tools'; render(); });
       const quizBtn = document.getElementById('btnHomeTrapGame');
@@ -4425,17 +4349,6 @@ const box = body.querySelector('#fcBox');
       if (rpBtn) rpBtn.addEventListener('click', openRoleplayGame);
       const fcBtn = document.getElementById('btnHomeFlashcards');
       if (fcBtn) fcBtn.addEventListener('click', openFlashcards);
-
-      document.querySelectorAll('[data-util]').forEach(b => b.addEventListener('click', () => {
-        const u = b.dataset.util;
-        haptic(8);
-        if (u === 'videos') { state.tab = 'videos'; render(); }
-        else if (u === 'map') { state.tab = 'map'; render(); }
-        else if (u === 'memberorder') openMemberOrderGuide();
-        else if (u === 'script') openInterviewScript();
-        else if (u === 'cert') openCertificateSheet(prog.quizBest || 0);
-        else if (u === 'saved') { state.tab = 'cases'; state.caseFilter = 'saved'; render(); }
-      }));
 
       const nextTipBtn = document.getElementById('btnNextTip');
       if (nextTipBtn) nextTipBtn.addEventListener('click', () => {
