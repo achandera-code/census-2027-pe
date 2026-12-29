@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>વસ્તી ગણતરી 2027 — ફિલ્ડ સમજૂતી માસ્ટર એપ</title>
+  <meta name="description" content="ગુજરાતના ગણતરીદારો માટે વસ્તી ગણતરી 2027 (તબક્કો-2 PE) ની સરળ, સચોટ અને ઓફલાઇન ગુજરાતી માર્ગદર્શિકા — પ્રશ્ન 1–40, ફિલ્ડ કેસ, નિર્ણય વિઝાર્ડ, ક્વિઝ અને AI સહાયક." />
+  <link rel="stylesheet" href="./app.css?v=25" />
   <meta name="theme-color" content="#0f4c81" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="description" content="વસ્તી ગણતરી 2027 — PE (ઘર યાદી) માટેની મદદનીશ એપ" />
-  <link rel="stylesheet" href="./app.css?v=25" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="વસ્તી ગણતરી 27" />
@@ -15,7 +15,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f4c81'/%3E%3Crect y='0' width='128' height='10' fill='%23ff9933'/%3E%3Crect y='10' width='128' height='8' fill='%23ffffff'/%3E%3Crect y='18' width='128' height='10' fill='%23138808'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-size='44' font-weight='900' fill='%23ffffff' font-family='sans-serif'%3E2027%3C/text%3E%3Ctext x='64' y='108' text-anchor='middle' font-size='18' font-weight='700' fill='%23bae6fd' font-family='sans-serif'%3EPE GUIDE%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <style>
-
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -852,6 +851,474 @@
     .focus-question-card { border-radius:22px !important; border:1px solid #e1eaf3 !important; box-shadow:0 8px 22px rgba(15,55,90,.07) !important; }
     .dark-mode .focus-question-toolbar { background:#142238 !important; border-color:#2b405c !important; }
     .dark-mode .focus-question-card { background:#151f32 !important; border-color:#293950 !important; }
+
+    /* === CIVIC PRESTIGE UI SYSTEM (v10 — Ultra-Clean, Calm, Simple & Professional) === */
+    :root {
+      --bg-outer: #dde5ef;
+      --bg-canvas: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-card-soft: #f8fafc;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --brand-deep: #0a2d54;
+      --brand-mid: #134e8e;
+      --brand-teal: #0b6e63;
+      --brand-accent: #d97706;
+      --hairline: rgba(15, 23, 42, 0.085);
+      --hairline-strong: rgba(15, 23, 42, 0.14);
+      --shadow-card: 0 2px 10px rgba(10, 45, 84, 0.045), 0 1px 2px rgba(10, 45, 84, 0.03);
+      --shadow-float: 0 10px 28px rgba(10, 45, 84, 0.12);
+      --radius-card: 20px;
+      --radius-pill: 999px;
+    }
+
+    html.dark-mode {
+      --bg-outer: #030712;
+      --bg-canvas: #080f1d;
+      --bg-card: #111c30;
+      --bg-card-soft: #0d1626;
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --hairline: rgba(148, 163, 184, 0.16);
+      --hairline-strong: rgba(148, 163, 184, 0.28);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    html, body {
+      font-family: 'Noto Sans Gujarati', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+      background: radial-gradient(circle at 20% 0%, #e7eef6 0%, var(--bg-outer) 100%) !important;
+      color: var(--ink-primary) !important;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    html.dark-mode, html.dark-mode body {
+      background: #030712 !important;
+    }
+
+    .app-shell {
+      background: var(--bg-canvas) !important;
+      box-shadow: 0 0 60px rgba(10, 45, 84, 0.16) !important;
+    }
+
+    .tricolor-strip {
+      height: 3px !important;
+      background: linear-gradient(90deg, #f59e0b 0%, #f59e0b 33.33%, #f8fafc 33.33%, #f8fafc 66.66%, #10b981 66.66%, #10b981 100%) !important;
+    }
+
+    .app-bar {
+      background: linear-gradient(125deg, #0a2d54 0%, #134e8e 70%, #0f5f7a 100%) !important;
+      padding: 11px 14px !important;
+      box-shadow: 0 4px 18px rgba(10, 45, 84, 0.2) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    html.dark-mode .app-bar {
+      background: linear-gradient(125deg, #081c36 0%, #0f325a 100%) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+    }
+    .app-bar-btn {
+      background: rgba(255, 255, 255, 0.13) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+      backdrop-filter: blur(8px);
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .app-bar-btn:active { transform: scale(0.93); background: rgba(255, 255, 255, 0.24) !important; }
+
+    .app-scroll {
+      padding: 14px 14px 28px 14px !important;
+      background: var(--bg-canvas) !important;
+      scroll-behavior: smooth;
+    }
+
+    .m3-card {
+      background: var(--bg-card) !important;
+      border-radius: var(--radius-card) !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--shadow-card) !important;
+    }
+
+    /* Refined Home Hero */
+    .premium-home { padding-bottom: 10px !important; }
+    .premium-welcome {
+      background:
+        radial-gradient(120% 90% at 95% 0%, rgba(20, 184, 166, 0.34) 0%, transparent 55%),
+        radial-gradient(90% 80% at 0% 100%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        linear-gradient(135deg, #0a2d54 0%, #134e8e 60%, #0b6e63 100%) !important;
+      border-radius: 24px !important;
+      padding: 18px 16px 16px !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: 0 14px 32px rgba(10, 45, 84, 0.2) !important;
+    }
+    html.dark-mode .premium-welcome {
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48) !important;
+      border-color: rgba(125, 211, 252, 0.18) !important;
+    }
+    .hero-search-wrap {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 5px 5px 5px 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Quick Start Cards */
+    .premium-action-card {
+      position: relative;
+      min-height: 128px;
+      padding: 15px 14px 14px !important;
+      border-radius: 20px !important;
+      background: var(--bg-card) !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--shadow-card) !important;
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease, border-color 0.15s ease !important;
+    }
+    .premium-action-card:hover { border-color: rgba(19, 78, 142, 0.22) !important; box-shadow: 0 8px 22px rgba(10, 45, 84, 0.08) !important; }
+    .premium-action-card:active { transform: scale(0.968) !important; }
+    .premium-icon {
+      width: 42px !important;
+      height: 42px !important;
+      border-radius: 14px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px !important;
+      border: 1px solid rgba(15, 23, 42, 0.04);
+    }
+    .premium-icon.blue { background: #e8f1fb !important; }
+    .premium-icon.violet { background: #eef2ff !important; }
+    .premium-icon.green { background: #e6f6f0 !important; }
+    .premium-icon.amber { background: #fef4e2 !important; }
+    html.dark-mode .premium-icon.blue { background: rgba(56, 189, 248, 0.16) !important; border-color: rgba(56, 189, 248, 0.2); }
+    html.dark-mode .premium-icon.violet { background: rgba(129, 140, 248, 0.16) !important; border-color: rgba(129, 140, 248, 0.2); }
+    html.dark-mode .premium-icon.green { background: rgba(16, 185, 129, 0.16) !important; border-color: rgba(16, 185, 129, 0.2); }
+    html.dark-mode .premium-icon.amber { background: rgba(245, 158, 11, 0.16) !important; border-color: rgba(245, 158, 11, 0.2); }
+
+    .premium-card-arrow {
+      right: 12px !important;
+      top: 12px !important;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px !important;
+    }
+    html.dark-mode .premium-card-arrow {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1 !important;
+    }
+
+    /* Sleek Practice Duo Cards */
+    .practice-card {
+      border-radius: 20px;
+      padding: 15px 14px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(10, 45, 84, 0.14);
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s ease;
+    }
+    .practice-card:active { transform: scale(0.968); }
+
+    /* Connected Gujarat Schedule Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .timeline-pill {
+      padding: 9px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+    }
+    .timeline-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Roadmap numbered pills */
+    .roadmap-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #e8f1fb;
+      color: #0a2d54;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    html.dark-mode .roadmap-step-num {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+    }
+
+    /* Chips & Segmented Controls */
+    .chip {
+      padding: 7px 13px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      border: 1px solid var(--hairline-strong) !important;
+      background: var(--bg-card) !important;
+      color: var(--ink-secondary) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #0a2d54 0%, #134e8e 100%) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 12px rgba(19, 78, 142, 0.28) !important;
+    }
+    html.dark-mode .chip.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(125, 211, 252, 0.4) !important;
+    }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 16px;
+      background: #e2e8f0;
+      border: 1px solid var(--hairline);
+    }
+    html.dark-mode .seg-bar { background: #131f33; border-color: var(--hairline); }
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      background: transparent;
+      border: none;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    html.dark-mode .seg-btn { color: #94a3b8; }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #0a2d54;
+      box-shadow: 0 2px 8px rgba(10, 45, 84, 0.1);
+    }
+    html.dark-mode .seg-btn.active {
+      background: #1e3352;
+      color: #f8fafc;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Focus Mode Editorial Cards */
+    .focus-question-toolbar,
+    .focus-pager-bar {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid var(--hairline-strong) !important;
+      box-shadow: var(--shadow-float) !important;
+    }
+    html.dark-mode .focus-question-toolbar,
+    html.dark-mode .focus-pager-bar {
+      background: rgba(15, 26, 44, 0.94) !important;
+      border-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    .focus-question-card {
+      border-radius: 22px !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--shadow-card) !important;
+    }
+    .q-info-block {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.56;
+      border: 1px solid var(--hairline);
+    }
+    .q-info-label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+      letter-spacing: 0.15px;
+    }
+
+    /* Case icon well */
+    .case-icon-well {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: #f1f5f9;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    html.dark-mode .case-icon-well { background: #1a2740; border-color: var(--hairline); }
+
+    /* Sleek Frosted Bottom Navigation & Credit Strip */
+    .credit-ribbon {
+      background: linear-gradient(90deg, #0a2d54 0%, #134e8e 50%, #0a2d54 100%) !important;
+      color: #e0f2fe !important;
+      font-size: 10.5px !important;
+      padding: 4px 10px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    html.dark-mode .credit-ribbon {
+      background: linear-gradient(90deg, #071527 0%, #0d2644 50%, #071527 100%) !important;
+    }
+
+    .bottom-nav {
+      background: rgba(255, 255, 255, 0.94) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--hairline) !important;
+      box-shadow: 0 -4px 18px rgba(10, 45, 84, 0.05);
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px)) 6px !important;
+    }
+    html.dark-mode .bottom-nav {
+      background: rgba(13, 22, 38, 0.96) !important;
+      border-top-color: var(--hairline) !important;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+    }
+    .nav-btn {
+      font-size: 10.5px !important;
+      font-weight: 700 !important;
+      gap: 3px !important;
+      transition: color 0.15s ease;
+    }
+    .nav-pill {
+      width: 50px !important;
+      height: 28px !important;
+      font-size: 16.5px !important;
+      transition: background-color 0.18s ease, transform 0.16s ease !important;
+    }
+    .nav-btn:active .nav-pill { transform: scale(0.92); }
+    .nav-btn.active { color: #0a2d54 !important; font-weight: 800 !important; }
+    .nav-btn.active .nav-pill { background: #dbeafe !important; }
+    html.dark-mode .nav-btn.active { color: #7dd3fc !important; }
+    html.dark-mode .nav-btn.active .nav-pill { background: rgba(56, 189, 248, 0.2) !important; }
+
+    /* Drawer & Bottom Sheet polish */
+    .drawer-item {
+      border-radius: 13px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      transition: background-color 0.12s ease, transform 0.12s ease;
+    }
+    .drawer-item:active { transform: scale(0.985); }
+    .sheet-card {
+      border-radius: 26px 26px 0 0 !important;
+      background: var(--bg-card) !important;
+    }
+    html.dark-mode #mainScroll:has(.premium-home) {
+      background: var(--bg-canvas) !important;
+    }
+    /* Crisp details summary chevron hide */
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] > summary .chev-icon { transform: rotate(180deg); }
+    .chev-icon { display: inline-block; transition: transform 0.18s ease; }
+
+    /* Polished Chat Header */
+    .chat-header {
+      background: linear-gradient(125deg, #0a2d54 0%, #134e8e 65%, #0b6e63 100%) !important;
+      padding: 13px 14px 11px !important;
+    }
+    .chat-icon-btn { transition: transform 0.14s ease; }
+    .chat-icon-btn:active { transform: scale(0.92); }
+
+    /* === v10.1 QA POLISH & DARK-MODE CONTRAST FIXES === */
+    /* Prevent programmatic scroll of outer viewport/shell so header stays pinned */
+    html, body { overflow: hidden; overflow: clip; }
+    .app-shell { overflow: hidden; overflow: clip; min-height: 0; }
+    .app-scroll {
+      flex: 1 1 0%;
+      min-height: 0;
+      overscroll-behavior: contain;
+      scroll-behavior: auto !important;
+    }
+    .focus-question-toolbar {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 25 !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+    }
+    html.dark-mode .focus-question-toolbar {
+      background: rgba(15, 26, 44, 0.96) !important;
+    }
+    #mainScroll:has(.focus-question-toolbar) {
+      padding-top: 8px !important;
+    }
+
+    /* Seamless frosted search input inside hero banner (Dark Mode) */
+    html.dark-mode .hero-search-wrap input,
+    html.dark-mode #homeQuickSearch {
+      background: transparent !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      color: #ffffff !important;
+    }
+    html.dark-mode .hero-search-wrap input:focus,
+    html.dark-mode #homeQuickSearch:focus {
+      background: transparent !important;
+      outline: none !important;
+    }
+
+    /* Complete Dark Mode coverage for Tailwind opacity & subtle pastel classes */
+    html.dark-mode .bg-slate-50\/60,
+    html.dark-mode .bg-slate-50\/70,
+    html.dark-mode [class*="bg-slate-50/"] {
+      background-color: #111b2e !important;
+      border-color: #26354d !important;
+    }
+    html.dark-mode .bg-blue-50\/50,
+    html.dark-mode .bg-blue-50\/70,
+    html.dark-mode [class*="bg-blue-50/"] {
+      background-color: rgba(30, 58, 95, 0.42) !important;
+      border-color: rgba(56, 189, 248, 0.28) !important;
+    }
+    html.dark-mode .bg-rose-50\/80,
+    html.dark-mode [class*="bg-rose-50/"] {
+      background-color: rgba(136, 19, 55, 0.34) !important;
+      border-color: rgba(251, 113, 133, 0.38) !important;
+    }
+    html.dark-mode .bg-rose-50\/80 b,
+    html.dark-mode .bg-rose-50 b { color: #fecdd3 !important; }
+    html.dark-mode .bg-purple-50 { background-color: rgba(88, 28, 135, 0.28) !important; border-color: rgba(168, 85, 247, 0.34) !important; }
+    html.dark-mode .bg-purple-100 { background-color: rgba(107, 33, 168, 0.38) !important; color: #e9d5ff !important; }
+    html.dark-mode .bg-cyan-100 { background-color: rgba(14, 116, 144, 0.36) !important; color: #cffafe !important; }
+    html.dark-mode .border-slate-100 { border-color: #243248 !important; }
+    html.dark-mode .border-rose-100 { border-color: rgba(251, 113, 133, 0.35) !important; }
+    html.dark-mode .border-blue-100 { border-color: rgba(56, 189, 248, 0.26) !important; }
+    html.dark-mode .border-violet-100 { border-color: rgba(167, 139, 250, 0.32) !important; }
+    html.dark-mode .bg-white\/80 { background-color: rgba(21, 31, 50, 0.9) !important; color: #e2e8f0 !important; }
+    html.dark-mode .bg-white\/95 { background-color: rgba(15, 26, 44, 0.96) !important; color: #e2e8f0 !important; }
+    html.dark-mode .case-expanded-steps li { color: #e2e8f0 !important; }
+  
+    /* restored utilities (Tailwind CDN removed): used by new UI in this build */
+    .mr-6{margin-right:1.5rem}
+    .pb-3\.5{padding-bottom:.875rem}
+    .tracking-\[\.14em\]{letter-spacing:.14em}
 </style>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EE2XY9VJV1"></script>
@@ -868,15 +1335,15 @@
 
     <!-- TOP MATERIAL 3 APP BAR -->
     <header class="app-bar px-3 py-2.5 flex items-center gap-2.5">
-      <button type="button" id="btnOpenDrawer" aria-label="મેનુ" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/15 active:bg-white/25 transition shrink-0">
+      <button type="button" id="btnOpenDrawer" aria-label="મેનુ" class="app-bar-btn w-9 h-9 rounded-full flex items-center justify-center shrink-0">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <div class="flex-1 min-w-0">
         <div id="topTitle" class="text-[15.5px] font-extrabold leading-tight truncate">વસ્તી ગણતરી 2027</div>
         <div id="topSub" class="text-[11px] text-blue-100 font-semibold truncate">ગણતરીદાર ફિલ્ડ સમજૂતી એપ (PE)</div>
       </div>
-      <button type="button" id="btnToggleDark" aria-label="ડાર્ક મોડ" title="ડાર્ક/લાઇટ મોડ" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-sm flex items-center justify-center shrink-0">🌙</button>
-      <button type="button" id="btnOpenSkipChecker" class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-[11px] font-bold flex items-center gap-1 shrink-0">
+      <button type="button" id="btnToggleDark" aria-label="ડાર્ક મોડ" title="ડાર્ક/લાઇટ મોડ" class="app-bar-btn w-9 h-9 rounded-full text-sm flex items-center justify-center shrink-0">🌙</button>
+      <button type="button" id="btnOpenSkipChecker" class="app-bar-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 shrink-0">
         <span>⚡</span><span>નિયમ ચેકર</span>
       </button>
     </header>
@@ -911,7 +1378,7 @@
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <aside class="drawer-panel" id="drawerPanel">
       <div class="tricolor-strip"></div>
-      <div class="p-4 text-white" style="background:linear-gradient(135deg,#125699,#0b3a69);">
+      <div class="p-4 text-white" style="background:radial-gradient(circle at 90% 10%,rgba(20,184,166,0.32),transparent 55%),linear-gradient(135deg,#0a2d54 0%,#134e8e 100%);">
         <div class="flex items-center justify-between">
           <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-2xl">📘</div>
           <button type="button" id="btnCloseDrawer" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold">✕</button>
@@ -2774,7 +3241,7 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
               ${WIZARD_SCENARIOS.map(w => {
                 const isSel = state.wizSel === w.id;
                 return `
-                <button type="button" data-wiz="${w.id}" class="text-left px-2.5 py-2 rounded-xl border text-[11.5px] leading-snug font-extrabold flex items-center gap-2 transition active:scale-[0.98] ${isSel ? 'shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'}" ${isSel ? 'style="background:linear-gradient(135deg,#125699,#0d3b66);color:#ffffff;border-color:#125699;"' : ''}>
+                <button type="button" data-wiz="${w.id}" class="text-left px-2.5 py-2 rounded-xl border text-[11.5px] leading-snug font-extrabold flex items-center gap-2 transition active:scale-[0.98] ${isSel ? 'shadow-sm' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-blue-50'}" ${isSel ? 'style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;border-color:#0a2d54;box-shadow:0 4px 12px rgba(10,45,84,0.22);"' : ''}>
                   <span class="text-lg shrink-0">${w.icon}</span><span class="line-clamp-2">${esc(w.short || w.label)}</span>
                 </button>`;
               }).join('')}
@@ -2789,7 +3256,7 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
           <div class="m3-card p-3.5 bg-gradient-to-r from-indigo-50 to-blue-50 border-blue-200 space-y-2">
             <div class="text-[13px] font-extrabold text-[#0b3a69]">📲 અસલી Android App તરીકે ફોનમાં ઉમેરો (PWA)</div>
             <div class="text-[11.5px] text-slate-700 leading-relaxed">હોમ સ્ક્રીન પર આઇકન રાખશો તો ઉપરનો ક્રોમ બાર ગાયબ થઈ જશે અને એપ 1 ટચમાં ખુલશે.</div>
-            <button type="button" id="btnInstallPwa" class="w-full py-2.5 rounded-xl bg-[#125699] hover:bg-[#0b3a69] text-white text-xs font-extrabold active:scale-95 transition">📲 હોમ સ્ક્રીન પર એપ ઇન્સ્ટોલ કરો</button>
+            <button type="button" id="btnInstallPwa" class="w-full py-2.5 rounded-xl text-xs font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">📲 હોમ સ્ક્રીન પર એપ ઇન્સ્ટોલ કરો</button>
           </div>
 
 `;
@@ -2824,7 +3291,7 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
           <div class="m3-card p-3 space-y-2.5">
             <div class="text-[13px] font-extrabold text-slate-900">🏭 Q19–Q25 સ્માર્ટ કોડ ફાઇન્ડર (કામ લખો, કોડ જાણો)</div>
             <input type="search" id="inpQ19Search" value="${esc(state.q19Query)}" placeholder="લખો: શિક્ષક, ખેડૂત, ફેરીવાળો, ગૃહિણી, કડિયો, ડોક્ટર..." class="field-input w-full !py-2 !text-xs font-bold" />
-            <div class="space-y-2">
+            <div id="q19MatchesList" class="space-y-2">
               ${matches.map(m => `
                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                   <div class="text-[12px] font-extrabold text-slate-900">${esc(m.job)}</div>
@@ -2841,9 +3308,9 @@ document.getElementById('btnShareQuizScore').addEventListener('click', () => {
 
       el.innerHTML = `
         <div class="view-anim space-y-2.5">
-          <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+          <div class="seg-bar">
             ${tabs.map(t => `
-              <button type="button" data-ttab="${t.k}" class="py-2 px-1.5 rounded-xl text-[12px] font-extrabold transition ${state.toolTab === t.k ? 'bg-white text-[#125699] shadow-sm' : 'text-slate-600'}">${esc(t.l)}</button>
+              <button type="button" data-ttab="${t.k}" class="seg-btn ${state.toolTab === t.k ? 'active' : ''}">${esc(t.l)}</button>
             `).join('')}
           </div>
           ${bodyHtml}
@@ -2889,10 +3356,18 @@ const pwaBtn = document.getElementById('btnInstallPwa');
         }));
         document.getElementById('inpQ19Search').addEventListener('input', (e) => {
           state.q19Query = e.target.value;
-          const pos = e.target.selectionStart;
-          renderProTools(el);
-          const ni = document.getElementById('inpQ19Search');
-          if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+          const listEl = document.getElementById('q19MatchesList');
+          if (!listEl) return;
+          const q = state.q19Query.trim().toLowerCase();
+          const mList = Q19_FINDER_DB.filter(m => !q || `${m.k} ${m.job} ${m.code} ${m.skip} ${m.note}`.toLowerCase().includes(q));
+          listEl.innerHTML = mList.map(m => `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="text-[12px] font-extrabold text-slate-900">${esc(m.job)}</div>
+              <div class="inline-block px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-950 text-[11px] font-extrabold">${esc(m.code)}</div>
+              <div class="text-[11px] font-bold text-[#125699]">⚡ ${esc(m.skip)}</div>
+              <div class="text-[11px] text-slate-700 leading-snug">💡 ${esc(m.note)}</div>
+            </div>
+          `).join('') + (mList.length === 0 ? '<div class="text-xs text-slate-500 text-center py-2 font-bold">કોઈ સીધો વ્યવસાય ન મળ્યો — સામાન્ય શબ્દ લખો (દા.ત. દુકાન, ફેક્ટરી, ખેતી).</div>' : '');
         });
       }
     }
@@ -3959,125 +4434,160 @@ const box = body.querySelector('#fcBox');
       const totalHouses = prog.totalHousesSolved || (prog.solvedHouses ? prog.solvedHouses.length : 0);
       const readCount = state.readQs.length;
       el.innerHTML = `
-        <div class="view-anim premium-home space-y-4">
-          <section class="premium-welcome rounded-3xl p-4 text-white overflow-hidden relative">
+        <div class="view-anim premium-home space-y-3.5">
+          <section class="premium-welcome text-white overflow-hidden relative">
             <div class="relative z-10">
-              <div class="text-[10px] font-extrabold tracking-[.16em] text-blue-100">SMART FIELD ASSISTANT</div>
-              <div class="text-[21px] leading-tight font-black mt-1">નમસ્તે! 👋</div>
-              <div class="text-[12px] text-blue-100 mt-1">વસ્તી ગણતરી 2027 માટે જરૂરી માર્ગદર્શન એક જ જગ્યાએ.</div>
-              <div class="mt-4 flex items-center gap-1.5 rounded-2xl bg-white/15 border border-white/25 px-2.5 py-1.5">
-                <input id="homeQuickSearch" type="search" value="${esc(state.globalSearch || '')}" placeholder="પ્રશ્ન નંબર કે શબ્દ શોધો (તાળું, Q19, હોસ્ટેલ)..." class="flex-1 min-w-0 bg-transparent outline-none text-white placeholder:text-blue-100 text-[12px] font-semibold px-1 py-1" aria-label="પ્રશ્ન અથવા નિયમ શોધો" />
-                <button type="button" id="btnHomeVoice" aria-label="ગુજરાતીમાં બોલીને શોધો" title="ગુજરાતીમાં બોલો" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 text-white text-sm flex items-center justify-center shrink-0 active:scale-95 transition">🎤</button>
-                <button type="button" id="btnHomeSearchGo" aria-label="શોધો" title="શોધો" class="px-2.5 h-8 rounded-xl bg-white text-[#0b3d68] text-[11.5px] font-extrabold flex items-center justify-center shrink-0 active:scale-95 transition">શોધો</button>
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-extrabold tracking-[.14em]" style="color:#bae6fd;">ગુજરાત • તબક્કો-2 (PE)</div>
+                  <h1 class="text-[22px] leading-tight font-black mt-0.5" style="color:#ffffff;">નમસ્તે! 👋</h1>
+                </div>
+                <div class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#e0f2fe;">
+                  ${readCount}/40 વાંચ્યા
+                </div>
               </div>
-              <div id="homeInstantResults" class="hidden mt-2 rounded-2xl bg-white text-slate-900 shadow-lg border border-slate-200 overflow-hidden"></div>
+              <p class="text-[12px] mt-1 font-medium" style="color:#dbeafe;">વસ્તી ગણતરી 2027 માટે સાવ સરળ & સંપૂર્ણ માર્ગદર્શિકા</p>
+              <div class="mt-3.5 hero-search-wrap flex items-center gap-1.5">
+                <span class="text-sm opacity-90 shrink-0" aria-hidden="true">🔍</span>
+                <input id="homeQuickSearch" type="search" value="${esc(state.globalSearch || '')}" placeholder="તાળું, Q19, કિચન, હોસ્ટેલ, સાક્ષી..." class="flex-1 min-w-0 bg-transparent outline-none text-white placeholder:text-blue-100 text-[12.5px] font-semibold py-1" aria-label="પ્રશ્ન અથવા નિયમ શોધો" />
+                <button type="button" id="btnHomeVoice" aria-label="ગુજરાતીમાં બોલીને શોધો" title="ગુજરાતીમાં બોલો" class="w-8 h-8 rounded-xl text-sm flex items-center justify-center shrink-0 active:scale-95 transition" style="background:rgba(255,255,255,0.18);color:#ffffff;">🎤</button>
+                <button type="button" id="btnHomeSearchGo" aria-label="શોધો" title="શોધો" class="px-3 h-8 rounded-xl text-[11.5px] font-extrabold flex items-center justify-center shrink-0 active:scale-95 transition shadow-sm" style="background:#ffffff;color:#0a2d54;">શોધો</button>
+              </div>
+              <div id="homeInstantResults" class="hidden mt-2 rounded-2xl bg-white text-slate-900 shadow-xl border border-slate-200 overflow-hidden"></div>
             </div>
-            <div class="premium-orb" aria-hidden="true"></div>
           </section>
 
           <section class="space-y-2">
             <div class="flex items-center justify-between px-1">
-              <div class="text-[14px] font-black text-slate-800">ઝડપી શરૂઆત</div>
-              <div class="text-[10px] font-bold text-slate-500">4 મુખ્ય વિભાગ</div>
+              <div class="text-[13px] font-black text-slate-800">ઝડપી શરૂઆત</div>
+              <div class="text-[10.5px] font-bold text-slate-500">4 મુખ્ય વિભાગ</div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5">
               <button type="button" class="premium-action-card text-left" data-jump="questions:all">
                 <div class="flex items-center justify-between">
                   <span class="premium-icon blue">📋</span>
-                  ${readCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${readCount}/40 ✓</span>` : ''}
+                  ${readCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold mr-6">${readCount}/40</span>` : ''}
                 </div>
                 <span class="block text-[14px] font-black text-slate-900 mt-3">પ્રશ્નો 1–40</span>
-                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">Focus Mode • પ્રશ્નવાર નિયમો</span>
+                <span class="block text-[10.5px] font-semibold text-slate-500 mt-0.5">Focus Mode • ડુપ્લિકેટ વિના</span>
                 <span class="premium-card-arrow">↗</span>
               </button>
               <button type="button" class="premium-action-card text-left" data-jump="cases:all">
                 <span class="premium-icon violet">🧭</span>
                 <span class="block text-[14px] font-black text-slate-900 mt-3">ફિલ્ડ નિયમો</span>
-                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">ખાસ કિસ્સા અને એપ માર્ગદર્શન</span>
+                <span class="block text-[10.5px] font-semibold text-slate-500 mt-0.5">43 ખાસ કેસ & PE એપ ગાઇડ</span>
                 <span class="premium-card-arrow">↗</span>
               </button>
               <button type="button" id="btnHomeTrapGame" class="premium-action-card text-left">
                 <span class="premium-icon green">🎯</span>
                 <span class="block text-[14px] font-black text-slate-900 mt-3">${TRAP_GAME.length} પ્રશ્નોની ક્વિઝ</span>
-                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">20 સવાલ ટેસ્ટ • ટ્રેપ પ્રેક્ટિસ</span>
+                <span class="block text-[10.5px] font-semibold text-slate-500 mt-0.5">20 સવાલ ટેસ્ટ • ટ્રેપ પ્રેક્ટિસ</span>
                 <span class="premium-card-arrow">↗</span>
               </button>
               <button type="button" id="btnHomeAgeCalc" class="premium-action-card text-left">
                 <span class="premium-icon amber">🛠️</span>
                 <span class="block text-[14px] font-black text-slate-900 mt-3">સ્માર્ટ ટૂલ્સ</span>
-                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">ગણતરી, Q19 કોડ & ઉંમર</span>
+                <span class="block text-[10.5px] font-semibold text-slate-500 mt-0.5">વિઝાર્ડ, ઉંમર & Q19 કોડ</span>
                 <span class="premium-card-arrow">↗</span>
               </button>
             </div>
           </section>
 
-<section class="space-y-2">
+          <section class="space-y-2">
             <div class="flex items-center justify-between px-1">
-              <div class="text-[12.5px] font-black text-slate-800">🎮 પ્રેક્ટિસ ઝોન (∞ Unlimited)</div>
-              <div class="text-[10px] font-extrabold text-emerald-700">${totalHouses} ઘર પૂર્ણ • શ્રેષ્ઠ ${prog.flashBest || 0}</div>
+              <div class="text-[13px] font-black text-slate-800">🎮 પ્રેક્ટિસ ઝોન</div>
+              <div class="text-[10.5px] font-extrabold text-emerald-700">${totalHouses} ઘર પૂર્ણ • શ્રેષ્ઠ ${prog.flashBest || 0}</div>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" id="btnHomeRoleplay" class="rounded-2xl p-3.5 text-left active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#047857 0%,#0f766e 100%);color:#ffffff;">
+              <button type="button" id="btnHomeRoleplay" class="practice-card" style="background:linear-gradient(135deg,#065f46 0%,#0b6e63 100%);color:#ffffff;">
                 <div class="flex items-center justify-between">
                   <span class="text-xl">🏡</span>
-                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold" style="background:rgba(255,255,255,0.2);color:#ffffff;">∞ અનલિમિટેડ</span>
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold" style="background:rgba(255,255,255,0.18);color:#ffffff;">∞</span>
                 </div>
-                <div class="text-[13px] font-extrabold mt-2" style="color:#ffffff;">અસલી ઘર ગણતરી</div>
-                <div class="text-[10.5px] mt-0.5 font-semibold" style="color:#d1fae5;">લાઇવ પરિવાર રોલપ્લે ગેમ</div>
+                <div class="text-[13px] font-extrabold mt-2.5" style="color:#ffffff;">અસલી ઘર ગણતરી</div>
+                <div class="text-[10.5px] mt-0.5 font-medium" style="color:#d1fae5;">18 લાઇવ પરિવાર સંવાદ</div>
               </button>
-              <button type="button" id="btnHomeFlashcards" class="rounded-2xl p-3.5 text-left active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#6d28d9 0%,#4338ca 100%);color:#ffffff;">
+              <button type="button" id="btnHomeFlashcards" class="practice-card" style="background:linear-gradient(135deg,#0a2d54 0%,#134e8e 100%);color:#ffffff;">
                 <div class="flex items-center justify-between">
                   <span class="text-xl">⚡</span>
-                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold" style="background:rgba(255,255,255,0.2);color:#ffffff;">∞ અનલિમિટેડ</span>
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold" style="background:rgba(255,255,255,0.18);color:#ffffff;">∞</span>
                 </div>
-                <div class="text-[13px] font-extrabold mt-2" style="color:#ffffff;">સાચું કે ટ્રેપ?</div>
-                <div class="text-[10.5px] mt-0.5 font-semibold" style="color:#e9d5ff;">60-સેકન્ડ સ્વાઇપ રિવિઝન</div>
+                <div class="text-[13px] font-extrabold mt-2.5" style="color:#ffffff;">સાચું કે ટ્રેપ?</div>
+                <div class="text-[10.5px] mt-0.5 font-medium" style="color:#bae6fd;">34 સ્વાઇપ ફ્લેશકાર્ડ</div>
               </button>
             </div>
           </section>
 
-          <section class="m3-card p-3">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[12px] font-black text-slate-800">📅 ગુજરાત ફેઝ-2 સમયપત્રક (2027)</span>
-              <span class="text-[9px] font-extrabold px-2 py-1 rounded-full bg-amber-100 text-amber-900">મહત્વની તારીખો</span>
+          <section class="m3-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[12.5px] font-black text-slate-900">📅 ગુજરાત ફેઝ-2 સમયપત્રક (2027)</span>
+              <span class="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">સત્તાવાર</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div class="p-2 rounded-xl bg-blue-50 border border-blue-100"><div class="text-[9px] font-bold text-slate-500">સ્વ-ગણતરી</div><div class="text-[11px] font-extrabold text-[#0f4c81]">10–24 જાન્યુ.</div></div>
-              <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-100"><div class="text-[9px] font-bold text-slate-500">ઘેર-ઘેર PE</div><div class="text-[11px] font-extrabold text-emerald-800">25 જાન્યુ.–28 ફેબ્રુ.</div></div>
-              <div class="p-2 rounded-xl bg-rose-50 border border-rose-100"><div class="text-[9px] font-bold text-slate-500">બેઘર રાત્રિ</div><div class="text-[11px] font-extrabold text-rose-800">28 ફેબ્રુ.</div></div>
-              <div class="p-2 rounded-xl bg-violet-50 border border-violet-100"><div class="text-[9px] font-bold text-slate-500">પુનરાવર્તન</div><div class="text-[11px] font-extrabold text-violet-800">1–5 માર્ચ</div></div>
-            </div>
-            <div class="text-[9px] text-slate-400 mt-2">સમયપત્રકની તારીખો સત્તાવાર સૂચના સાથે ચકાસવી.</div>
-          </section>
-          <section class="m3-card overflow-hidden">
-            <details class="group">
-              <summary class="p-3 cursor-pointer list-none flex items-center justify-between gap-2 hover:bg-slate-50">
+            <div class="timeline-grid">
+              <div class="timeline-pill">
+                <span class="timeline-dot" style="background:#134e8e;"></span>
                 <div class="min-w-0">
-                  <div class="text-[12.5px] font-black text-slate-900">🧭 1-ઘરનો સાવ સરળ 6-પગલાં રોડમેપ</div>
-                  <div class="text-[10.5px] font-semibold text-slate-500 mt-0.5">નવા ગણતરીદાર માટે: ઘરે જતાં જ શું કરવું? (ટચ કરીને જુઓ)</div>
+                  <div class="text-[9.5px] font-bold text-slate-500">સ્વ-ગણતરી (SE)</div>
+                  <div class="text-[11.5px] font-extrabold text-slate-900">10–24 જાન્યુ.</div>
                 </div>
-                <span class="text-[11px] font-extrabold px-2 py-1 rounded-full bg-blue-100 text-[#0f4c81] shrink-0">ખોલો ▼</span>
+              </div>
+              <div class="timeline-pill">
+                <span class="timeline-dot" style="background:#059669;"></span>
+                <div class="min-w-0">
+                  <div class="text-[9.5px] font-bold text-slate-500">ઘેર-ઘેર (PE)</div>
+                  <div class="text-[11.5px] font-extrabold text-slate-900">25 જા.–28 ફેબ્રુ.</div>
+                </div>
+              </div>
+              <div class="timeline-pill">
+                <span class="timeline-dot" style="background:#d97706;"></span>
+                <div class="min-w-0">
+                  <div class="text-[9.5px] font-bold text-slate-500">બેઘર રાત્રિ (6+)</div>
+                  <div class="text-[11.5px] font-extrabold text-slate-900">28 ફેબ્રુ. 2027</div>
+                </div>
+              </div>
+              <div class="timeline-pill">
+                <span class="timeline-dot" style="background:#0ea5e9;"></span>
+                <div class="min-w-0">
+                  <div class="text-[9.5px] font-bold text-slate-500">પુનરાવર્તન રાઉન્ડ</div>
+                  <div class="text-[11.5px] font-extrabold text-slate-900">1–5 માર્ચ</div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[10.5px] font-bold text-slate-600 px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <span>⏱️ સંદર્ભ સમય (Reference Moment)</span>
+              <span class="text-[#0f4c81] font-extrabold">1 માર્ચ 2027, 00:00</span>
+            </div>
+          </section>
+
+          <section class="m3-card overflow-hidden">
+            <details>
+              <summary class="p-3.5 cursor-pointer list-none flex items-center justify-between gap-2 hover:bg-slate-50">
+                <div class="min-w-0">
+                  <div class="text-[13px] font-black text-slate-900">🧭 1-ઘરનો સાવ સરળ 6-પગલાં રોડમેપ</div>
+                  <div class="text-[10.5px] font-semibold text-slate-500 mt-0.5">નવા ગણતરીદાર માટે: ઘરે જતાં જ શું કરવું?</div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-[#0f4c81] shrink-0 flex items-center gap-1">જુઓ <span class="chev-icon">▾</span></span>
               </summary>
-              <div class="px-3 pb-3 pt-2 border-t border-slate-100 space-y-2.5 bg-slate-50/50">
-                <ol class="space-y-1.5 text-[11.5px] text-slate-800 leading-relaxed list-decimal pl-5 font-semibold">
-                  <li><b>નમ્ર શરૂઆત:</b> ઓળખ આપી પૂછો — <i>“શું બીજે ગણતરી થઈ છે? શું ઓનલાઇન સ્વ-ગણતરી (SE) કરી છે?”</i></li>
-                  <li><b>મકાનની સ્થિતિ:</b> રહેણાંક (નિવાસ), સંસ્થાગત, બંધ (તાળું), ખાલી, ગેર-આવાસી કે ધ્વસ્ત — સાચું પસંદ કરો.</li>
-                  <li><b>પહેલાં Q1–Q6:</b> ઘરના <b>બધા સભ્યોના</b> નામ, સંબંધ, લિંગ, ઉંમર & લગ્ન પહેલાં ભરો.</li>
-                  <li><b>પછી Q7–Q40:</b> દરેક સભ્યનું વારાફરતી (તીર ➡️ થી) પૂરું કરો. <i>નામ/ઉંમર કહે તે જ લખો — દસ્તાવેજ ન માંગો.</i></li>
-                  <li><b>માત્ર 1 જ સહી:</b> માહિતી આપનાર <b>1 સભ્યની સહી</b> લો; કોઈ સહી ન કરી શકે તો <b>“સાક્ષી તરીકે”</b> ટિક કરી તમારી સહી કરો.</li>
-                  <li><b>તરત Sync:</b> Save કરી <b>“હમણાં સિંક કરો”</b> દબાવો. સાંજે ડેશબોર્ડમાં અપૂર્ણ/લંબિત ચકાસો.</li>
-                </ol>
+              <div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 space-y-2.5 bg-slate-50/50">
+                <div class="space-y-2 text-[11.5px] text-slate-800 leading-relaxed font-semibold">
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">1</span><span><b>નમ્ર શરૂઆત:</b> ઓળખ આપી પૂછો — <i>“શું બીજે ગણતરી થઈ છે? શું ઓનલાઇન સ્વ-ગણતરી (SE) કરી છે?”</i></span></div>
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">2</span><span><b>મકાનની સ્થિતિ:</b> નિવાસ, સંસ્થાગત, બંધ (તાળું), ખાલી, ગેર-આવાસી કે ધ્વસ્ત — સાચું પસંદ કરો.</span></div>
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">3</span><span><b>પહેલાં Q1–Q6:</b> ઘરના <b>બધા સભ્યોના</b> નામ, સંબંધ, લિંગ, ઉંમર & લગ્ન પહેલાં ભરો.</span></div>
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">4</span><span><b>પછી Q7–Q40:</b> દરેક સભ્યનું વારાફરતી (તીર ➡️ થી) પૂરું કરો. <i>કહે તે જ લખો — દસ્તાવેજ ન માંગો.</i></span></div>
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">5</span><span><b>માત્ર 1 જ સહી:</b> 1 ઉત્તરદાતાની સહી લો; કોઈ સહી ન કરી શકે તો <b>“સાક્ષી તરીકે”</b> ટિક કરી તમારી સહી કરો.</span></div>
+                  <div class="flex items-start gap-2.5"><span class="roadmap-step-num">6</span><span><b>તરત Sync:</b> Save કરી <b>“હમણાં સિંક કરો”</b> દબાવો. સાંજે અપૂર્ણ/લંબિત ચકાસો.</span></div>
+                </div>
                 <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-1 leading-snug">
-                  <div class="font-extrabold">⭐ 5 પાક્કા નિયમ (ક્યારેય ભૂલ ન થાય):</div>
+                  <div class="font-extrabold">⭐ 5 પાક્કા નિયમ:</div>
                   <div>• <b>નો-ડોક્યુમેન્ટ:</b> આધાર, રેશનકાર્ડ કે પાસબુક ક્યારેય ન માંગો.</div>
-                  <div>• <b>તાળું ≠ ખાલી:</b> પાછા આવવાના હોય તો <b>બંધ (Locked)</b> — અને Unlock <b>પરિવારની એન્ટ્રી</b> માંથી જ થાય!</div>
+                  <div>• <b>તાળું ≠ ખાલી:</b> Unlock માત્ર <b>પરિવારની એન્ટ્રી</b> માંથી જ થાય!</div>
                   <div>• <b>સારાંશ Read-Only:</b> સુધારો હંમેશા <b>ડેટા અપડેટ કરો</b> માંથી કરો.</div>
-                  <div>• <b>Sync વગર Logout નહીં:</b> નહીંતર ઓફલાઇન ડેટા ઊડી જશે.</div>
+                  <div>• <b>Sync વગર Logout નહીં:</b> ઓફલાઇન ડેટા ઊડી જશે.</div>
                   <div>• <b>શંકા હોય તો:</b> અંદાજ ન લગાવો — સુપરવાઈઝરને પૂછીને જ ભરો!</div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="btnHomeScriptQuick" class="py-2 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#125699,#0d3b66);color:#ffffff;">🗣️ ઘરે વાતચીત સ્ક્રિપ્ટ</button>
-                  <button type="button" id="btnHomeMapQuick" class="py-2 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#0f766e,#047857);color:#ffffff;">🗺️ નજરી નકશો & ચેકલિસ્ટ</button>
+                  <button type="button" id="btnHomeScriptQuick" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">🗣️ વાતચીત સ્ક્રિપ્ટ</button>
+                  <button type="button" id="btnHomeMapQuick" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#065f46,#0b6e63);color:#ffffff;">🗺️ નકશો & ચેકલિસ્ટ</button>
                 </div>
               </div>
             </details>
@@ -4204,9 +4714,9 @@ const box = body.querySelector('#fcBox');
 
       el.innerHTML = `
         <div class="view-anim space-y-2">
-          <div class="p-2.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2">
-            <div class="text-[11.5px] font-bold text-blue-950 leading-snug">💡 Q1–Q40 ના બધા નિયમો (એક પણ વાત બે વાર આવ્યા વિના!) સીધા <b>પ્રશ્નો 1–40</b> માં જ છે!</div>
-            <button type="button" onclick="state.tab='questions';render();" class="px-2.5 py-1.5 rounded-xl bg-[#125699] text-white text-[11px] font-extrabold shrink-0">Q1–40 →</button>
+          <div class="m3-card p-3 bg-blue-50/50 flex items-center justify-between gap-2.5">
+            <div class="text-[11.5px] font-bold text-blue-950 leading-snug">💡 Q1–Q40 ના બધા નિયમો (ડુપ્લિકેટ વિના!) સીધા <b>પ્રશ્નો 1–40</b> માં જ છે.</div>
+            <button type="button" onclick="state.tab='questions';render();" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 active:scale-95 transition" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">Q1–40 →</button>
           </div>
           <div class="chip-row">
             ${chips.map(ch => `<button type="button" data-cf="${ch.k}" class="chip ${state.caseFilter === ch.k ? 'active' : ''}">${esc(ch.l)}</button>`).join('')}
@@ -4222,7 +4732,7 @@ const box = body.querySelector('#fcBox');
               <div class="m3-card overflow-hidden">
                 <div class="p-3 flex items-start gap-2.5">
                   <button type="button" data-ctog="${c.id}" class="flex-1 min-w-0 flex items-start gap-2.5 text-left">
-                    <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-lg shrink-0">${c.icon || '📌'}</div>
+                    <div class="case-icon-well">${c.icon || '📌'}</div>
                     <div class="flex-1 min-w-0">
                       <div class="text-[13px] font-extrabold text-slate-900 leading-snug">${esc(c.title || c.q || '')}</div>
                       <div class="mt-1 inline-block px-2 py-0.5 rounded-full text-[10.5px] font-extrabold ${c.badgeColor || 'bg-blue-100 text-blue-900'}">${esc(c.verdict || c.ans || '')}</div>
@@ -4235,7 +4745,7 @@ const box = body.querySelector('#fcBox');
                 </div>
                 ${open ? `
                   <div class="px-3.5 pb-3 pt-2 border-t border-slate-100 space-y-2 bg-slate-50/60">
-                    <ol class="text-[12px] text-slate-700 space-y-1 list-decimal pl-5 leading-relaxed">
+                    <ol class="case-expanded-steps text-[12px] text-slate-700 space-y-1 list-decimal pl-5 leading-relaxed">
                       ${c.steps.map(s => `<li>${esc(s)}</li>`).join('')}
                     </ol>
                     <div class="p-2.5 rounded-xl bg-rose-50/80 border border-rose-100 text-[11.5px] text-rose-900 leading-relaxed">
@@ -4289,12 +4799,12 @@ const box = body.querySelector('#fcBox');
               <select id="focusQJump" aria-label="સીધો પ્રશ્ન પસંદ કરો" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border border-blue-200 bg-blue-50/70 text-[#0f4c81] text-xs font-extrabold outline-none">
                 ${Q_MASTER.map(q => `<option value="${q.n}" ${q.n === focusedQ ? 'selected' : ''}>${state.readQs.includes(q.n) ? '✓ ' : ''}Q${q.n} — ${esc(q.t.slice(0, 26))}</option>`).join('')}
               </select>
-              <button type="button" id="btnMarkReadQ" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold shrink-0 active:scale-95 transition" style="${state.readQs.includes(focusedQ) ? 'background:#059669;color:#ffffff;' : 'background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;'}">${state.readQs.includes(focusedQ) ? '✓ વાંચ્યું' : '○ વાંચ્યું'}</button>
+              <button type="button" id="btnMarkReadQ" class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold shrink-0 active:scale-95 transition ${state.readQs.includes(focusedQ) ? '' : 'bg-slate-100 text-slate-700 border border-slate-200'}" ${state.readQs.includes(focusedQ) ? 'style="background:linear-gradient(135deg,#065f46,#059669);color:#ffffff;"' : ''}>${state.readQs.includes(focusedQ) ? '✓ વાંચ્યું' : '○ વાંચ્યું'}</button>
             </div>
           ` : `
             <div class="flex gap-2">
               <input type="search" id="qSearchInp" value="${esc(state.qSearch)}" placeholder="પ્રશ્ન નંબર કે શબ્દ શોધો (દા.ત. 21, SC, બેંક)..." class="field-input flex-1 !py-2 !text-xs" />
-              <button type="button" id="btnSkipInline" class="px-3 py-2 rounded-xl bg-[#125699] text-white text-xs font-extrabold shrink-0">⚡ સ્કિપ ચેકર</button>
+              <button type="button" id="btnSkipInline" class="px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 active:scale-95 transition" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">⚡ સ્કિપ ચેકર</button>
             </div>
             <div class="chip-row">
               ${groups.map(g => `<button type="button" data-qf="${g.k}" class="chip ${state.qFilter === g.k ? 'active' : ''}">${esc(g.l)}</button>`).join('')}
@@ -4341,14 +4851,10 @@ const box = body.querySelector('#fcBox');
                           હંમેશા <b>અપરિણીત (સ્તર-3)</b> પહેલાં અને <b>પરિણીત (સ્તર-4)</b> પછી જ આવે! એટલે ભલે મોટો દીકરો (28 વર્ષ) ઉંમરમાં મોટો હોય પણ કુંવારો હોવાથી <b>ક્રમ-3</b> પર આવશે, અને નાનો પરિણીત દીકરો (25 વર્ષ) + તેની પત્ની + તેમના બાળકો <b>ક્રમ-4, 5, 6</b> પર આવશે.
                         </div>
                       ` : ''}
-                      ${dp.codes ? `<div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-[11.5px] text-blue-950"><b>📱 એપ વિકલ્પો / કોડ:</b> ${esc(dp.codes)}</div>` : ''}
-                      ${dp.ask ? `<div class="p-2 rounded-xl bg-purple-50 border border-purple-200 text-[11.5px] text-purple-950"><b>🗣️ ઘરે કેવી રીતે પૂછવું:</b> ${esc(dp.ask)}</div>` : ''}
-                      <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11.5px] text-emerald-950">
-                        <b>✅ ફિલ્ડ ઉદાહરણ:</b> ${esc(x.ex)}
-                      </div>
-                      <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-950">
-                        <b>⚠️ ખાસ ધ્યાન & ટ્રેપ:</b> ${esc(x.warn)}${dp.tip ? ' • ' + esc(dp.tip) : ''}
-                      </div>
+                      ${dp.codes ? `<div class="q-info-block bg-blue-50 text-blue-950"><span class="q-info-label text-[#0f4c81]">📱 એપ વિકલ્પો / કોડ</span><div>${esc(dp.codes)}</div></div>` : ''}
+                      ${dp.ask ? `<div class="q-info-block bg-slate-50 text-slate-900"><span class="q-info-label text-slate-600">🗣️ ઘરે કેવી રીતે પૂછવું</span><div class="font-semibold">${esc(dp.ask)}</div></div>` : ''}
+                      <div class="q-info-block bg-emerald-50 text-emerald-950"><span class="q-info-label text-emerald-800">✅ ફિલ્ડ ઉદાહરણ</span><div>${esc(x.ex)}</div></div>
+                      <div class="q-info-block bg-amber-50 text-amber-950"><span class="q-info-label text-amber-800">⚠️ ખાસ ધ્યાન & ટ્રેપ</span><div>${esc(x.warn)}${dp.tip ? ' • ' + esc(dp.tip) : ''}</div></div>
                       ${qCases.length ? `
                         <div class="pt-1 space-y-1.5">
                           <div class="text-[11.5px] font-extrabold text-[#0b3a69] flex items-center gap-1">🧭 આ પ્રશ્નના ખાસ ફિલ્ડ કેસ (${qCases.length}):</div>
@@ -4371,10 +4877,10 @@ const box = body.querySelector('#fcBox');
                           `).join('')}
                         </div>
                       ` : ''}
-                      <div class="flex gap-1.5 pt-1 pb-1">
-                        <button type="button" data-qspeak="${x.n}" class="px-2.5 py-2 rounded-xl bg-[#125699] hover:bg-[#0b3a69] text-white text-[11px] font-extrabold active:scale-95 transition shrink-0">🔊 સાંભળો</button>
-                        <button type="button" data-qposter="${x.n}" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold active:scale-95 transition shrink-0">🖼️ ફોટો કાર્ડ</button>
-                        <button type="button" data-qshare="${x.n}" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold active:scale-95 transition">📤 WhatsApp</button>
+                      <div class="grid grid-cols-3 gap-1.5 pt-1.5 pb-1">
+                        <button type="button" data-qspeak="${x.n}" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">🔊 સાંભળો</button>
+                        <button type="button" data-qposter="${x.n}" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#334155,#1e293b);color:#ffffff;">🖼️ ફોટો કાર્ડ</button>
+                        <button type="button" data-qshare="${x.n}" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition shadow-sm" style="background:linear-gradient(135deg,#065f46,#059669);color:#ffffff;">📤 WhatsApp</button>
                       </div>
                     </div>
                   `; })() : ''}
@@ -4383,10 +4889,10 @@ const box = body.querySelector('#fcBox');
             }).join('')}
           </div>
           ${focusedQ !== null ? `
-            <div class="sticky bottom-0 z-20 grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur">
-              <button type="button" id="btnPrevQuestion" ${focusedQ <= 1 ? 'disabled' : ''} class="py-2.5 rounded-xl bg-slate-100 text-[#125699] text-xs font-extrabold disabled:opacity-40">← પાછળ</button>
-              <button type="button" id="btnQuestionList" class="py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-extrabold">1–40 યાદી</button>
-              <button type="button" id="btnNextQuestion" ${focusedQ >= 40 ? 'disabled' : ''} class="py-2.5 rounded-xl bg-[#125699] text-white text-xs font-extrabold disabled:opacity-40">આગળ →</button>
+            <div class="focus-pager-bar sticky bottom-0 z-20 grid grid-cols-3 gap-2 rounded-2xl p-2">
+              <button type="button" id="btnPrevQuestion" ${focusedQ <= 1 ? 'disabled' : ''} class="py-2.5 rounded-xl bg-slate-100 text-[#0f4c81] text-xs font-extrabold disabled:opacity-40 active:scale-95 transition">← પાછળ</button>
+              <button type="button" id="btnQuestionList" class="py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-extrabold active:scale-95 transition">1–40 યાદી</button>
+              <button type="button" id="btnNextQuestion" ${focusedQ >= 40 ? 'disabled' : ''} class="py-2.5 rounded-xl text-xs font-extrabold disabled:opacity-40 active:scale-95 transition" style="background:linear-gradient(135deg,#0a2d54,#134e8e);color:#ffffff;">આગળ →</button>
             </div>
           ` : ''}
         </div>
@@ -5681,7 +6187,7 @@ const box = body.querySelector('#fcBox');
     updateDrawerBadge();
     render();
   </script>
-  <div id="v3OverlayRoot"></div>
+    <div id="v3OverlayRoot"></div>
 
   <script>
     if ('serviceWorker' in navigator) {
