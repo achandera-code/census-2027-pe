@@ -339,6 +339,7 @@
     .dark-mode .text-violet-800 { color: #ddd6fe !important; }
     .dark-mode .bg-slate-200\/70 { background: #1e293b !important; }
     .dark-mode .bg-white\/80 { background: rgba(15, 23, 42, 0.72) !important; border-color: rgba(148, 163, 184, 0.32) !important; color: #f8fafc !important; }
+    .dark-mode .bg-white\/95 { background: rgba(15, 23, 42, 0.96) !important; border-color: #334155 !important; color: #f1f5f9 !important; }
 
     .dark-mode .bg-blue-50,
     .dark-mode .bg-blue-50\/50,
@@ -922,7 +923,7 @@
 
       <div class="flex-1 overflow-y-auto p-3 space-y-1">
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="home"><span>🏠</span><span>ફિલ્ડ હોમ અને ત્વરિત ઉકેલ</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>ફિલ્ડ & PE એપ કેસ (31)</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="cases"><span>🧭</span><span>ફિલ્ડ & PE એપ કેસ (43)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="tools"><span>🛠️</span><span>ગણતરી કરવી કે નહીં • પ્રશ્ન 19 કોડ • ઉંમર ટૂલ</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="saved"><span>⭐</span><span>મારા બુકમાર્ક કરેલા નિયમો</span><span id="drawerBmCount" class="ml-auto px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">0</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="questions"><span>📋</span><span>પ્રશ્ન 1 થી 40 માસ્ટર ગાઇડ</span></button>
@@ -930,7 +931,7 @@
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="script"><span>🗣️</span><span>ઘરે પૂછવાના 7 સીધા સવાલો</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="skip"><span>⚡</span><span>ઉંમર-સ્થિતિ સ્કિપ નિયમ ચેકર</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="agecalc"><span>🎂</span><span>અજ્ઞાત ઉંમર અંદાજ કેલ્ક્યુલેટર</span></button>
-        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="game"><span>🎯</span><span>Q1-40 ફિલ્ડ ક્વિઝ (100 પ્રશ્ન બેંક)</span></button>
+        <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="game"><span>🎯</span><span>Q1-40 ફિલ્ડ ક્વિઝ (126 પ્રશ્ન બેંક)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="roleplay"><span>🏡</span><span>અસલી ઘર ગણતરી (∞ રોલપ્લે)</span></button>
         <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="flashcards"><span>⚡</span><span>સાચું કે ટ્રેપ? (∞ ફ્લેશકાર્ડ)</span></button>
 <button type="button" class="drawer-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-blue-50 flex items-center gap-3 text-sm font-bold text-slate-800" data-go="map"><span>🗺️</span><span>નજરી નકશો, ચિન્હો & ચેકલિસ્ટ</span></button>
@@ -1730,6 +1731,8 @@
       {
         id: 'c56',
         cat: 'app',
+        icon: '🔒',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
         tags: ['EB Lock', 'મિલાન', 'Mark as Complete', 'આવર્ત પરિવાર', 'કુલ મકાન'],
         q: 'EB Lock (Mark as Complete) પહેલાં ભવન, મકાન અને પરિવારનું મિલાન કેવી રીતે કરવું?',
         ans: 'આવર્ત પરિવાર = માત્ર આબાદ આવાસી + સંસ્થાગત! Incomplete = 0 અને Pending = 0 હોય ત્યારે જ EB Lock કરો.',
@@ -1745,6 +1748,8 @@
       {
         id: 'c57',
         cat: 'app',
+        icon: '✏️',
+        badgeColor: 'bg-sky-100 text-sky-900',
         tags: ['સુધારો', 'Correction', 'Synced Edit', 'પેન્સિલ', 'તીર', 'નવો સભ્ય'],
         q: 'PE એપમાં ભૂલ થાય તો સુધારો (Correction) કેવી રીતે કરવો? (Fresh / અપૂર્ણ / Synced ડેટા)',
         ans: 'પેન્સિલ (✏️) = માત્ર Q1–Q6, તીર (➡️) = Q7–Q40! Synced ડેટા સુધારવા કારણ લખી ફરી સહી કરવી ફરજિયાત છે.',
@@ -1760,6 +1765,8 @@
       {
         id: 'c58',
         cat: 'house',
+        icon: '🏗️',
+        badgeColor: 'bg-amber-100 text-amber-900',
         tags: ['નવું ભવન', 'New BN', 'New CH', 'Repeat', 'મકાન નંબર', 'ભાઈઓના ભાગલા'],
         q: 'નવું ભવન (20/1), એક મકાનમાં ભાઈઓના ભાગલા, મકાન નંબર અને Repeat બટનની સાચી રીત?',
         ans: 'નવા ભવન માટે 3-બટન ક્રમ: New BN (20/1) → New CH (9001) → New HH! મહોલ્લા માટે "Repeat (દોહરાઓ)" વાપરો.',
@@ -1775,6 +1782,8 @@
       {
         id: 'c59',
         cat: 'app',
+        icon: '🏪',
+        badgeColor: 'bg-rose-100 text-rose-900',
         tags: ['Pending', 'લંબિત', 'દુકાનો', 'ગેર-આવાસી', 'AHL લાઇન', 'મલ્ટી શોપ'],
         q: 'બધા પરિવારો પૂરા થઈ ગયા છતાં "લંબિત (Pending)" શૂન્ય કેમ નથી થતું? (એક ભવનમાં અનેક દુકાનો)',
         ans: 'દરેક ગેર-આવાસી દુકાન, પશુશાળા, ખાલી અને ધ્વસ્ત મકાનને ભવન નંબરથી શોધી વારાફરતી વેરિફાય કરો ત્યારે જ Pending = 0 થશે!',
@@ -1790,6 +1799,8 @@
       {
         id: 'c60',
         cat: 'house',
+        icon: '🌙',
+        badgeColor: 'bg-purple-100 text-purple-900',
         tags: ['બેઘર', 'Houseless', 'AHL ભાગ 4', '28 ફેબ્રુઆરી', 'સાંજે 6 વાગ્યે', '000'],
         q: 'બેઘર (Houseless) પરિવારની AHL ભાગ-4 યાદી અને PE એપમાં 28 ફેબ્રુઆરીની રાત્રે એન્ટ્રી કેવી રીતે કરવી?',
         ans: 'પહેલા દિવસથી AHL ભાગ-4 માં કોલમ 1–4 નોંધો; 28 ફેબ્રુઆરી સાંજે 6:00 વાગ્યે એપ એક્ટિવ થતાં રાત્રે હાજર મળે તેની જ એન્ટ્રી (CH = 000) કરો!',
@@ -1805,6 +1816,8 @@
       {
         id: 'c61',
         cat: 'app',
+        icon: '👁️',
+        badgeColor: 'bg-teal-100 text-teal-900',
         tags: ['સુપરવાઈઝર', 'Supervisor', 'આંખ આઇકન', 'સિંક ટિપ્પણી', 'સર્કલ મેપ'],
         q: 'સુપરવાઈઝર PE એપમાં પ્રગણકનો ડેટા કેવી રીતે તપાસે અને સિંક કરે? (HLO થી મોટો ફેરફાર)',
         ans: '👁️ આંખ આઇકનથી દરેક સભ્યના Q1–Q40 ચકાસી સહી + ટિપ્પણી કરો — PE એપમાં ટિપ્પણી પ્રગણકને જતી નથી, ફોન કરીને ભૂલ સુધરાવવી!',
@@ -1820,6 +1833,8 @@
       {
         id: 'c62',
         cat: 'q',
+        icon: '🎯',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
         tags: ['Q34', 'Q35', 'Q36', 'Q37', 'Q39', 'Q40', 'ચેકબોક્સ', 'પોસ્ટ ઓફિસ', 'OCI'],
         q: 'Q34–Q40 ના બારીક નિયમો & Q26/27/30/37 ચેકબોક્સ ટ્રેપ (ફાઇનલ પ્રિસિઝન ગાઇડ)',
         ans: 'Q35 પોસ્ટ ઓફિસ બચત ગણાય (PACS/SHG નહીં), Q36 6–9 થી, Q37 2–9 થી, Q39 માત્ર 8-અક્ષર ભારતીય પાસપોર્ટ (OCI નહીં)!',
@@ -1835,6 +1850,8 @@
       {
         id: 'c63',
         cat: 'app',
+        icon: '✍️',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
         tags: ['સાક્ષી સહી', 'As Witness', 'સહી', 'પ્રતિજ્ઞા', 'ફર્સ્ટ લોગિન', '8GB RAM', 'સાફ કરો'],
         q: 'PE એપમાં ઉત્તરદાતા અભણ હોય કે સહી કરવાની ના પાડે તો શું કરવું? (1 સહી નિયમ & ફર્સ્ટ લોગિન)',
         ans: 'ઘરના માત્ર 1 જ ઉત્તરદાતાની સહી લો; કોઈ સહી ન કરી શકે તો "સાક્ષી તરીકે (As Witness)" ટિક કરી પ્રગણક પોતે સહી કરે!',
@@ -1850,6 +1867,8 @@
       {
         id: 'c64',
         cat: 'special',
+        icon: '🌐',
+        badgeColor: 'bg-indigo-100 text-indigo-900',
         tags: ['વિદેશી નાગરિક', 'રાજનયિક', 'Diplomat', 'ભારતીય સ્ટાફ', 'દૂતાવાસ'],
         q: 'વિદેશી નાગરિક, રાજનયિકો (Diplomats) અને તેમની સાથે રહેતા ભારતીય સ્ટાફની ગણતરી કેવી રીતે કરવી?',
         ans: 'પૂરા PE ગાળામાં ભારતમાં રહેનાર વિદેશી ગણાય; રાજનયિક & તેમનું પરિવાર બાકાત, પણ તેમના ભારતીય સ્ટાફની ગણતરી ફરજિયાત!',
@@ -1864,6 +1883,8 @@
       {
         id: 'c65',
         cat: 'house',
+        icon: '⛺',
+        badgeColor: 'bg-amber-100 text-amber-900',
         tags: ['2 મકાન', 'નવવિવાહિતા', 'ઘુમંતુ', 'ડેરા', 'હોટલ', 'ધર્મશાળા', 'મહેમાન'],
         q: 'એક પરિવારના 2 મકાન, નવવિવાહિતા પિયરમાં, હોટલ પ્રવાસી અને ઘુમંતુ (ડેરા vs ખુલ્લું આકાશ) પરિવારની ગણતરી?',
         ans: '2 મકાન = જ્યાં સૌથી વધુ રાત વિતાવે ત્યાં 1 જ વાર; ડેરામાં ઘુમંતુ = સામાન્ય પરિવાર, ખુલ્લા આકાશ નીચે = 28 ફેબ્રુઆરી રાત્રે બેઘર!',
@@ -1879,6 +1900,8 @@
       {
         id: 'c66',
         cat: 'app',
+        icon: '🔓',
+        badgeColor: 'bg-sky-100 text-sky-900',
         tags: ['Locked Unlock', 'બંધ મકાન બતાવો', 'સારાંશ', 'Read Only', 'HH બટન', 'પરિવાર બદલાયો', 'ડુપ્લિકેટ સભ્ય'],
         q: 'Locked મકાન Unlock કેવી રીતે કરવું, HLO ખાલી→આવાસી (HH બટન), પરિવાર બદલાયો & સારાંશ (Summary) નિયમ?',
         ans: 'Locked મકાન Update Data માં નહીં પણ "પરિવારની એન્ટ્રી" માંથી Unlock થાય; "સારાંશ" માત્ર જોવા માટે (Read-Only) છે!',
@@ -1894,6 +1917,8 @@
       {
         id: 'c67',
         cat: 'app',
+        icon: '⚖️',
+        badgeColor: 'bg-slate-200 text-slate-900',
         tags: ['1948 કાયદો', 'કલમ 8', 'કલમ 9', 'કલમ 10', 'કલમ 11', 'કલમ 15', 'CMMS', '31 ડિસેમ્બર 2025'],
         q: 'જનગણના કાયદો 1948: કલમ 8 (રિવાજ અપવાદ), 9, 10, 11 (દંડ), 15 (કોર્ટ પુરાવો નહીં!) & 3 ડિજિટલ ટૂલ્સ?',
         ans: 'કલમ 15 મુજબ ડેટા કોર્ટમાં પુરાવા તરીકે ન ચાલે; કલમ 8 મુજબ મહિલા/પતિનું નામ રિવાજ વિરુદ્ધ હોય તો દબાણ ન કરી શકાય!',
@@ -1909,6 +1934,8 @@
       {
         id: 'c68',
         cat: 'house',
+        icon: '🏨',
+        badgeColor: 'bg-purple-100 text-purple-900',
         tags: ['વધુ બેઘર', '1001', 'નામ ઉપલબ્ધ નથી', 'વોર્ડન', 'સંસ્થાગત મુખિયા', 'AHL ભાગ 4'],
         q: 'EB માં બેઘર વસ્તી બહુ વધારે હોય, નામ ન મળે, અથવા હોસ્ટેલનો વોર્ડન બહાર રહેતો હોય તો શું કરવું?',
         ans: 'વધુ બેઘર માટે અગાઉથી વધારાના પ્રગણક માંગો (HH = 1001+); નામ ન મળે તો "નામ ઉપલબ્ધ નથી"; બહાર રહેતો વોર્ડન સભ્ય ન ગણાય!',
@@ -1923,6 +1950,8 @@
       {
         id: 'c69',
         cat: 'q',
+        icon: '📚',
+        badgeColor: 'bg-blue-100 text-blue-900',
         tags: ['Q11', 'Q12', 'Q14', 'Q15', 'Q16', 'પુનર્લગ્ન', 'પ્રૌઢ શિક્ષણ', 'સાક્ષરતા કેન્દ્ર', 'વિદેશી ભાષા'],
         q: 'Q11/Q12 (બીજા ભાઈ સાથે માતા-પિતા / પુનર્લગ્ન), Q14 (માતાનું મૃત્યુ/વિદેશી ભાષા) & Q15–Q16 (પ્રૌઢ શિક્ષણ)?',
         ans: 'માતા-પિતા આ જ કુટુંબમાં હોય તો જ Q11/Q12 ટિક કરો; પ્રૌઢ શિક્ષણ = સાક્ષર; નિરક્ષર વ્યક્તિ સાક્ષરતા કેન્દ્રમાં જતી હોય તો Q16 = હા!',
@@ -1937,6 +1966,8 @@
       {
         id: 'c70',
         cat: 'q',
+        icon: '🌱',
+        badgeColor: 'bg-emerald-100 text-emerald-900',
         tags: ['Q18', 'Q20', 'Q25', 'Q31', 'Q32', 'કિચન ગાર્ડન', 'કેદી', 'દત્તક', 'સાવકા', 'સરપંચ', 'ધારાસભ્ય'],
         q: 'Q18 કિચન ગાર્ડન vs ડેરી, જેલના કેદીઓ, Q20 જનપ્રતિનિધિ, Q25 અનેક કાર્યસ્થળ & Q31 જૈવિક માતા નિયમ?',
         ans: 'કિચન ગાર્ડન = બિન-કામદાર (ડેરી = કામદાર!); Q31–Q32 માં માત્ર જૈવિક બાળકો જ ગણાય (દત્તક/સાવકા બાકાત)!',
@@ -1948,6 +1979,22 @@
           'Q31 & Q32 જૈવિક માતા નિયમ: માત્ર મહિલાએ પોતે જન્મ આપેલા (જૈવિક/સગા) બાળકોની જ ગણતરી કરો — દત્તક લીધેલા કે સાવકા (પતિના પહેલાં લગ્નના) બાળકો Q31–Q32 માં ગણવા નહીં.'
         ],
         dont: 'ઘરઆંગણાના કિચન ગાર્ડનને ખેતી (કોડ 1) ન ગણવું — અને Q31–Q32 માં દત્તક/સાવકા બાળકો ન ઉમેરવા!'
+      }      ,
+      {
+        id: 'c71',
+        cat: 'q',
+        icon: '⚧️',
+        badgeColor: 'bg-purple-100 text-purple-900',
+        tags: ['Q3', 'લિંગ', 'Gender', 'ટ્રાન્સજેન્ડર', 'નામ', 'અનુમાન'],
+        q: 'Q3 લિંગ (પુરુષ / સ્ત્રી / ટ્રાન્સજેન્ડર) નોંધતી વખતે કઈ ખાસ સાવચેતી રાખવી?',
+        ans: 'નામ કે દેખાવ પરથી ક્યારેય અનુમાન ન કરો — ખાસ કરીને બાળકો અને યુનિસેક્સ નામોમાં સન્માનપૂર્વક પૂછીને જ નોંધો!',
+        steps: [
+          '3 સત્તાવાર વિકલ્પો: 1 = પુરુષ (Male), 2 = સ્ત્રી (Female), 3 = ટ્રાન્સજેન્ડર (Transgender).',
+          'યુનિસેક્સ નામો & નાના બાળકો: "કિરણ", "હર્ષ", "કમલ", "સંજય/સંધ્યા" કે નાના શિશુનું લિંગ ક્યારેય નામ પરથી ધારી ન લો — હંમેશા પૂછીને લખો.',
+          'ટ્રાન્સજેન્ડર વ્યક્તિ માટે: વ્યક્તિ પોતે જે લિંગ જણાવે તેને જ આદરપૂર્વક નોંધો; કોઈ પુરાવો કે સર્ટિફિકેટ ન માંગશો.',
+          'સ્વ-ગણતરી (SE) ચકાસણી: SE ડેટામાં લિંગની ભૂલ લાગે તો બધા સામે મોટેથી બોલીને નહીં, પણ નમ્રતાથી ખાતરી કરી સુધારો.'
+        ],
+        dont: 'નામ, અવાજ કે કપડાં પરથી લિંગનું અનુમાન ક્યારેય ન કરો — અને કોઈ પણ સભ્યનું અપમાનજનક વર્તન/પ્રશ્ન ન કરો.'
       }
     ];
 
@@ -1955,11 +2002,12 @@
     const Q_ONLY_CASE_IDS = new Set([
       'c20','c21','c22','c23','c24','c25','c26','c27','c28','c29',
       'c33','c34','c35','c36','c37','c38','c39','c41','c42','c43','c44',
-      'c50','c51','c52','c69','c70'
+      'c50','c51','c52','c62','c69','c70','c71'
     ]);
     const Q_CASE_MAP = {
       1: ['c16','c17','c53'],
       2: ['c53'],
+      3: ['c71'],
       4: ['c20','c52'],
       5: ['c21','c36'],
       6: ['c21','c16'],
@@ -2426,7 +2474,7 @@
               <div class="text-xl font-extrabold text-[#0b3a69]">તમારો સ્કોર: ${score} / ${quizSet.length} (${pct}%)</div>
               <div class="text-xs font-bold text-slate-600 px-2">${esc(msg)}</div>
               <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-[11.5px] font-bold text-blue-950">
-                📚 કુલ 100 પ્રશ્નોની બેંકમાંથી દર વખતે નવા 20 અલગ-અલગ પ્રશ્નો આવશે!
+                📚 કુલ ${TRAP_GAME.length} પ્રશ્નોની બેંકમાંથી દર વખતે નવા 20 અલગ-અલગ પ્રશ્નો આવશે!
               </div>
               <div class="space-y-2 pt-1">
                 <button type="button" id="btnReplayGame" class="w-full py-3 rounded-xl bg-[#125699] text-white font-extrabold text-sm active:scale-95 transition">🔄 નવા 20 અલગ પ્રશ્નો રમો</button>
@@ -2440,7 +2488,7 @@
             renderStep();
           });
 document.getElementById('btnShareQuizScore').addEventListener('click', () => {
-            const txt = `🏆 *વસ્તી ગણતરી 2027 — ફિલ્ડ ક્વિઝ સ્કોર*\n\nમારો સ્કોર: *${score} / 20 (${pct}%)*\n(100 પ્રશ્નોની બેંકમાંથી 20 પ્રશ્નોની ટેસ્ટ)\n\n— તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)`;
+            const txt = `🏆 *વસ્તી ગણતરી 2027 — ફિલ્ડ ક્વિઝ સ્કોર*\n\nમારો સ્કોર: *${score} / 20 (${pct}%)*\n(${TRAP_GAME.length} પ્રશ્નોની બેંકમાંથી 20 પ્રશ્નોની ટેસ્ટ)\n\n— તૈયાર કરનાર: એ.વી.ચાંડેરા (7600960074)`;
             window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
           });
           return;
@@ -2900,7 +2948,7 @@ const pwaBtn = document.getElementById('btnInstallPwa');
         subEl.textContent = 'ગણતરીદાર ફિલ્ડ સમજૂતી માસ્ટર એપ';
         renderHome(main);
       } else if (state.tab === 'cases') {
-        titleEl.textContent = 'ફિલ્ડ & PE એપ કેસ (31)';
+        titleEl.textContent = `ફિલ્ડ & PE એપ કેસ (${getGeneralFieldCases().length})`;
         subEl.textContent = 'મકાન • વ્યક્તિ/હોસ્ટેલ • PE એપ & Sync';
         renderCases(main);
       } else if (state.tab === 'tools') {
@@ -3988,8 +4036,8 @@ const box = body.querySelector('#fcBox');
               </button>
               <button type="button" id="btnHomeTrapGame" class="premium-action-card text-left">
                 <span class="premium-icon green">🎯</span>
-                <span class="block text-[14px] font-black text-slate-900 mt-3">100 પ્રશ્નોની ક્વિઝ</span>
-                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">112+ પ્રશ્નો • ટ્રેપ પ્રેક્ટિસ</span>
+                <span class="block text-[14px] font-black text-slate-900 mt-3">${TRAP_GAME.length} પ્રશ્નોની ક્વિઝ</span>
+                <span class="block text-[10.5px] font-semibold text-slate-500 mt-1">20 સવાલ ટેસ્ટ • ટ્રેપ પ્રેક્ટિસ</span>
                 <span class="premium-card-arrow">↗</span>
               </button>
               <button type="button" id="btnHomeAgeCalc" class="premium-action-card text-left">
@@ -4039,6 +4087,39 @@ const box = body.querySelector('#fcBox');
             </div>
             <div class="text-[9px] text-slate-400 mt-2">સમયપત્રકની તારીખો સત્તાવાર સૂચના સાથે ચકાસવી.</div>
           </section>
+          <section class="m3-card overflow-hidden">
+            <details class="group">
+              <summary class="p-3 cursor-pointer list-none flex items-center justify-between gap-2 hover:bg-slate-50">
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-black text-slate-900">🧭 1-ઘરનો સાવ સરળ 6-પગલાં રોડમેપ</div>
+                  <div class="text-[10.5px] font-semibold text-slate-500 mt-0.5">નવા ગણતરીદાર માટે: ઘરે જતાં જ શું કરવું? (ટચ કરીને જુઓ)</div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2 py-1 rounded-full bg-blue-100 text-[#0f4c81] shrink-0">ખોલો ▼</span>
+              </summary>
+              <div class="px-3 pb-3 pt-2 border-t border-slate-100 space-y-2.5 bg-slate-50/50">
+                <ol class="space-y-1.5 text-[11.5px] text-slate-800 leading-relaxed list-decimal pl-5 font-semibold">
+                  <li><b>નમ્ર શરૂઆત:</b> ઓળખ આપી પૂછો — <i>“શું બીજે ગણતરી થઈ છે? શું ઓનલાઇન સ્વ-ગણતરી (SE) કરી છે?”</i></li>
+                  <li><b>મકાનની સ્થિતિ:</b> રહેણાંક (નિવાસ), સંસ્થાગત, બંધ (તાળું), ખાલી, ગેર-આવાસી કે ધ્વસ્ત — સાચું પસંદ કરો.</li>
+                  <li><b>પહેલાં Q1–Q6:</b> ઘરના <b>બધા સભ્યોના</b> નામ, સંબંધ, લિંગ, ઉંમર & લગ્ન પહેલાં ભરો.</li>
+                  <li><b>પછી Q7–Q40:</b> દરેક સભ્યનું વારાફરતી (તીર ➡️ થી) પૂરું કરો. <i>નામ/ઉંમર કહે તે જ લખો — દસ્તાવેજ ન માંગો.</i></li>
+                  <li><b>માત્ર 1 જ સહી:</b> માહિતી આપનાર <b>1 સભ્યની સહી</b> લો; કોઈ સહી ન કરી શકે તો <b>“સાક્ષી તરીકે”</b> ટિક કરી તમારી સહી કરો.</li>
+                  <li><b>તરત Sync:</b> Save કરી <b>“હમણાં સિંક કરો”</b> દબાવો. સાંજે ડેશબોર્ડમાં અપૂર્ણ/લંબિત ચકાસો.</li>
+                </ol>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950 space-y-1 leading-snug">
+                  <div class="font-extrabold">⭐ 5 પાક્કા નિયમ (ક્યારેય ભૂલ ન થાય):</div>
+                  <div>• <b>નો-ડોક્યુમેન્ટ:</b> આધાર, રેશનકાર્ડ કે પાસબુક ક્યારેય ન માંગો.</div>
+                  <div>• <b>તાળું ≠ ખાલી:</b> પાછા આવવાના હોય તો <b>બંધ (Locked)</b> — અને Unlock <b>પરિવારની એન્ટ્રી</b> માંથી જ થાય!</div>
+                  <div>• <b>સારાંશ Read-Only:</b> સુધારો હંમેશા <b>ડેટા અપડેટ કરો</b> માંથી કરો.</div>
+                  <div>• <b>Sync વગર Logout નહીં:</b> નહીંતર ઓફલાઇન ડેટા ઊડી જશે.</div>
+                  <div>• <b>શંકા હોય તો:</b> અંદાજ ન લગાવો — સુપરવાઈઝરને પૂછીને જ ભરો!</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnHomeScriptQuick" class="py-2 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#125699,#0d3b66);color:#ffffff;">🗣️ ઘરે વાતચીત સ્ક્રિપ્ટ</button>
+                  <button type="button" id="btnHomeMapQuick" class="py-2 px-2 rounded-xl text-[11px] font-extrabold active:scale-95 transition" style="background:linear-gradient(135deg,#0f766e,#047857);color:#ffffff;">🗺️ નજરી નકશો & ચેકલિસ્ટ</button>
+                </div>
+              </div>
+            </details>
+          </section>
         </div>
       `;
 
@@ -4051,6 +4132,10 @@ const box = body.querySelector('#fcBox');
       if (rpBtn) rpBtn.addEventListener('click', openRoleplayGame);
       const fcBtn = document.getElementById('btnHomeFlashcards');
       if (fcBtn) fcBtn.addEventListener('click', openFlashcards);
+      const scrBtn = document.getElementById('btnHomeScriptQuick');
+      if (scrBtn) scrBtn.addEventListener('click', openInterviewScript);
+      const mapBtn = document.getElementById('btnHomeMapQuick');
+      if (mapBtn) mapBtn.addEventListener('click', () => { state.tab = 'map'; render(); });
       document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
         const [t, f] = b.dataset.jump.split(':');
         state.tab = t;
@@ -4070,7 +4155,7 @@ const box = body.querySelector('#fcBox');
         }
         const low = val.toLowerCase();
         const qMatches = Q_MASTER.filter(x => (`q${x.n} ${x.n} ${x.t} ${x.who} ${x.desc} ${x.ex}`).toLowerCase().includes(low)).slice(0, 3);
-        const cMatches = FIELD_CASES.filter(c => (`${c.title} ${c.verdict} ${c.keywords || ''}`).toLowerCase().includes(low)).slice(0, 2);
+        const cMatches = FIELD_CASES.filter(c => (`${c.title || c.q || ''} ${c.verdict || c.ans || ''} ${c.keywords || (c.tags || []).join(' ')}`).toLowerCase().includes(low)).slice(0, 3);
         if (!qMatches.length && !cMatches.length) {
           instantBox.innerHTML = `<div class="p-2.5 text-[11.5px] font-bold text-slate-600 flex items-center justify-between gap-2"><span>સીધો પરિણામ નથી — AI સહાયકને પૂછો?</span><button type="button" id="btnSearchAskAi" class="px-2.5 py-1 rounded-lg bg-[#125699] text-white text-[11px] font-extrabold shrink-0">🤖 AI પૂછો</button></div>`;
           instantBox.classList.remove('hidden');
@@ -4087,8 +4172,8 @@ const box = body.querySelector('#fcBox');
           `).join('')}
           ${cMatches.map(c => `
             <button type="button" data-ic="${c.id}" class="w-full text-left px-3 py-2 border-b border-slate-100 hover:bg-amber-50 flex items-center gap-2">
-              <span class="text-sm shrink-0">${c.icon}</span>
-              <span class="text-[11.5px] font-bold text-slate-800 truncate">${esc(c.title)}</span>
+              <span class="text-sm shrink-0">${c.icon || '📌'}</span>
+              <span class="text-[11.5px] font-bold text-slate-800 truncate">${esc(c.title || c.q || '')}</span>
             </button>
           `).join('')}
         `;
@@ -4158,7 +4243,7 @@ const box = body.querySelector('#fcBox');
       el.innerHTML = `
         <div class="view-anim space-y-2">
           <div class="p-2.5 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2">
-            <div class="text-[11.5px] font-bold text-blue-950 leading-snug">💡 Q1–Q40 ના 24 ખાસ કેસ હવે સીધા <b>પ્રશ્નો 1–40</b> માં જે-તે પ્રશ્નની અંદર જ છે!</div>
+            <div class="text-[11.5px] font-bold text-blue-950 leading-snug">💡 Q1–Q40 ના ${Q_ONLY_CASE_IDS.size} ખાસ કેસ હવે સીધા <b>પ્રશ્નો 1–40</b> માં જે-તે પ્રશ્નની અંદર જ છે!</div>
             <button type="button" onclick="state.tab='questions';render();" class="px-2.5 py-1.5 rounded-xl bg-[#125699] text-white text-[11px] font-extrabold shrink-0">Q1–40 →</button>
           </div>
           <div class="chip-row">
@@ -4228,14 +4313,14 @@ const box = body.querySelector('#fcBox');
         if (focusedQ !== null && x.n !== focusedQ) return false;
         if (state.qFilter !== 'all' && x.g !== state.qFilter) return false;
         if (sq) {
-          const linkedTxt = getCasesForQ(x.n).map(c => `${c.title} ${c.verdict} ${c.keywords}`).join(' ');
+          const linkedTxt = getCasesForQ(x.n).map(c => `${c.title || c.q || ''} ${c.verdict || c.ans || ''} ${c.keywords || (c.tags || []).join(' ')}`).join(' ');
           if (!(`q${x.n} ${x.n} ${x.t} ${x.who} ${x.desc} ${x.ex} ${x.warn} ${linkedTxt}`).toLowerCase().includes(sq)) return false;
         }
         return true;
       });
 
       el.innerHTML = `
-        <div class="view-anim space-y-2.5 ${focusedQ !== null ? 'pb-24' : ''}">
+        <div class="view-anim space-y-2.5 ${focusedQ !== null ? 'pb-24' : ''}" ${focusedQ !== null ? 'style="padding-bottom:132px;"' : ''}>
           ${focusedQ !== null ? `
             <div class="focus-question-toolbar sticky top-0 z-20 flex items-center justify-between gap-2 rounded-2xl border border-blue-100 bg-white/95 p-2.5 shadow-sm backdrop-blur">
               <button type="button" id="btnAllQuestions" class="px-2.5 py-2 rounded-xl bg-slate-100 text-[#125699] text-[11.5px] font-extrabold shrink-0">← યાદી</button>
@@ -4324,7 +4409,7 @@ const box = body.querySelector('#fcBox');
                           `).join('')}
                         </div>
                       ` : ''}
-                      <div class="flex gap-1.5">
+                      <div class="flex gap-1.5 pt-1 pb-1">
                         <button type="button" data-qspeak="${x.n}" class="px-2.5 py-2 rounded-xl bg-[#125699] hover:bg-[#0b3a69] text-white text-[11px] font-extrabold active:scale-95 transition shrink-0">🔊 સાંભળો</button>
                         <button type="button" data-qposter="${x.n}" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold active:scale-95 transition shrink-0">🖼️ ફોટો કાર્ડ</button>
                         <button type="button" data-qshare="${x.n}" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold active:scale-95 transition">📤 WhatsApp</button>
@@ -4932,42 +5017,56 @@ const box = body.querySelector('#fcBox');
         ex: 'RTE 2009 કલમ 27 મુજબ દશકીય વસ્તી ગણતરીમાં શિક્ષકોની ફરજ કાયદેસર છે.'
       },
       {
+        id: 'eb_lock_formula', q: 'field', tag: 'PE એપ • EB Lock & મિલાન', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • EB પૂર્ણતા',
+        kw: 'eb lock mark as complete લોક મિલાન tally આવર્ત પરિવાર કુલ મકાન',
         keys: ['eb lock', 'mark as complete', 'લોક', 'મિલાન', 'tally', 'આવર્ત પરિવાર', 'કુલ મકાન'],
         title: 'EB Lock (Mark as Complete) & ભવન-મકાન-પરિવાર મિલાન ફોર્મ્યુલા',
         ans: 'ડેશબોર્ડ પર "આવર્ત પરિવાર (Households)" = માત્ર આબાદ આવાસી + સંસ્થાગત! ગેર-આવાસી, બંધ, ખાલી અને ધ્વસ્ત મકાનો કુલ જનગણના મકાનમાં ઉમેરાય છે (પરિવારમાં નહીં). EB Lock કરતા પહેલાં Incomplete = 0, Pending = 0 અને 100% Sync ફરજિયાત છે. Mark as Complete → ઘોષણા ટિક → સહી → Submit કરતા જ SMS અને Email કન્ફર્મેશન આવશે.',
         ex: 'PE એપના View Summary માં આવર્ત પરિવાર (Res+Inst), Incomplete=0 અને Pending=0 તપાસી Mark as Complete કરો!'
       },
       {
+        id: 'pending_multishop', q: 'field', tag: 'PE એપ • લંબિત (Pending = 0)', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • Pending Summary',
+        kw: 'pending લંબિત દુકાન શોપ મલ્ટી શોપ બધા પરિવાર શૂન્ય',
         keys: ['pending', 'લંબિત', 'દુકાન', 'શોપ', 'મલ્ટી શોપ', 'બધા પરિવાર'],
         title: 'બધા પરિવારો પૂરા કર્યા છતાં લંબિત (Pending) શૂન્ય કેમ નથી થતું?',
         ans: 'AHL યાદીમાં રહેલી દરેક ગેર-આવાસી દુકાન, પશુશાળા, શાળા, ખાલી અને ધ્વસ્ત મકાનને વેરિફાય કર્યા વિના Pending = 0 નહીં થાય! ગેર-આવાસી મકાનને મુખિયાના નામથી નહીં પણ ભવન નંબર (BN) → CH નંબર → લાઇન નંબરથી શોધો. એક ભવનમાં 9 દુકાનો હોય તો દરેક CH ને વારાફરતી વેરિફાય કરો.',
         ex: 'AHL લાઇન 173 થી 243 હોય તો કુલ એન્ટ્રી = (243 - 173) + 1 = 71.'
       },
       {
+        id: 'synced_edit_guide', q: 'field', tag: 'PE એપ • સુધારો & Synced Edit', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • Update Data',
+        kw: 'સુધારો correction sync edit synced પેન્સિલ તીર નવો સભ્ય છૂટી ગયેલ',
         keys: ['સુધારો', 'correction', 'sync edit', 'synced', 'પેન્સિલ', 'તીર', 'નવો સભ્ય', 'છૂટી ગયેલ'],
         title: 'PE એપમાં Synced કે Incomplete ડેટામાં સુધારો / નવો સભ્ય કેવી રીતે ઉમેરવો?',
         ans: 'પેન્સિલ (✏️) = માત્ર Q1–Q6 અને તીર (➡️) = Q7–Q40! Synced ડેટા સુધારવા કે છૂટી ગયેલો સભ્ય ઉમેરવા: Update Data (ડેટા અપડેટ કરો) → Show Synced Records ટિક કરો → પરિવાર ખોલો → નવો સભ્ય ઉમેરો અથવા પેન્સિલ/તીર દબાવો → ફરજિયાત સંશોધનનું કારણ લખો → ઉત્તરદાતા + ગણતરીદારની ફરી સહી લઈ Sync કરો.',
         ex: 'Synced સુધારા માટે ક્યારેય Sync બટનમાં નહીં, Update Data માં જવું!'
       },
       {
+        id: 'new_bn_ch_hh', q: 'field', tag: 'મકાન • નવું ભવન (20/1 → 9001)', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • નંબરિંગ',
+        kw: 'નવું ભવન new bn new ch new hh 20/1 repeat દોહરાઓ મકાન નંબર ભાઈ ભાગલા',
         keys: ['નવું ભવન', 'new bn', 'new ch', 'new hh', '20/1', 'repeat', 'દોહરાઓ', 'મકાન નંબર', 'ભાઈ', 'ભાગલા'],
         title: 'નવું ભવન (20/1 → 9001), ભાઈઓના ભાગલા & Repeat બટન',
         ans: 'નવા ભવન માટે 3-બટન ક્રમ: New BN (20/1) → New CH (એપ ઓટો 9001 આપશે) → New HH. એક જ મકાનમાં ભાઈ અલગ રસોડું કરે તો તે જ ભવન નંબરમાં New CH (9001/9002) આપો. મકાન નંબર ન હોય તો: (1) પંચાયત નંબર → (2) વોટર ID નંબર → (3) જનગણના મકાન નંબર લખો. મહોલ્લા માટે "Repeat (દોહરાઓ)" બટન વાપરો.',
         ex: 'HLO માં 9 પછી સીધું 11 હોય તો જાતે 10 ન બનાવવું — AHL મુજબ જ ચાલવું.'
       },
       {
+        id: 'houseless_ahl4', q: 'field', tag: 'ખાસ • બેઘર (AHL ભાગ-4)', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • 28 ફેબ્રુઆરી રાત્રિ',
+        kw: 'બેઘર houseless ભાગ 4 section 4 28 ફેબ્રુઆરી સાંજે 6 000',
         keys: ['બેઘર', 'houseless', 'ભાગ 4', 'section 4', '28 ફેબ્રુઆરી', 'સાંજે 6', '000'],
         title: 'બેઘર (Houseless) પરિવાર: AHL ભાગ-4 (6 કોલમ) અને 28 ફેબ્રુઆરી સાંજે 6:00 નો નિયમ',
         ans: 'PE ના પહેલા દિવસથી AHL ભાગ-4 માં માત્ર કોલમ 1–4 (ક્રમ, સ્થળ, મુખિયા, અંદાજિત સભ્યો) નોંધો. કોલમ 5 (હા/ના) અને 6 (ટિપ્પણી) 28 ફેબ્રુઆરી 2027 સાંજે 6:00 વાગ્યા પછી ભરવા! તે સમયે PE એપમાં બેઘર વિકલ્પ ઓટો-એક્ટિવ થશે — રાત્રે હાજર મળે તેની જ એન્ટ્રી (CH = 000, Q1–Q40) કરવી, ગેરહાજરની નહીં.',
         ex: 'દિવસે પુલ નીચે મળેલો પરિવાર 28 ફેબ્રુઆરી રાત્રે ન મળે તો કોલમ-5 માં "ના" લખો અને એપમાં એન્ટ્રી ન કરો.'
       },
       {
+        id: 'supervisor_module', q: 'field', tag: 'સુપરવાઈઝર • 20% તપાસ & ટિપ્પણી', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • Supervisor Module',
+        kw: 'સુપરવાઈઝર supervisor આંખ સિંક ટિપ્પણી સર્કલ મેપ',
         keys: ['સુપરવાઈઝર', 'supervisor', 'આંખ', 'સિંક ટિપ્પણી', 'સર્કલ મેપ'],
         title: 'સુપરવાઈઝર PE એપ મોડ્યુલ & સિંક ટિપ્પણીનો મોટો ફેરફાર',
         ans: 'સુપરવાઈઝર પ્રગણક ID અને EB પસંદ કરી "તપાસવા માટે ક્લિક કરો" માં દરેક સભ્યની 👁️ આંખ આઇકનથી Q1–Q40 તપાસે અને સહી + સિંક ટિપ્પણી ("OK / બધો ડેટા સાચો છે") કરી Sync કરે. મહત્વનો ફેરફાર: PE એપમાં સુપરવાઈઝરની ટિપ્પણી પ્રગણકને જતી નથી — ભૂલ સુધરાવવા ફોન કે રૂબરૂ કહેવું પડે!',
         ex: 'ઉપરની 3 લાઇન (☰) માંથી સુપરવાઈઝર પાસવર્ડ બદલી અને સર્કલ મેપ ડાઉનલોડ કરી શકે.'
       },
       {
+        id: 'q34_40_precision', q: 35, tag: 'Q34–Q40 • પ્રિસિઝન & ચેકબોક્સ', ref: 'સત્તાવાર PE તાલીમ માર્ગદર્શિકા • પ્રશ્ન 34–40',
+        kw: 'પોસ્ટ ઓફિસ pacs સખી મંડળ shg oci વિદેશી પાસપોર્ટ બાલ આધાર ચેકબોક્સ pe.census.gov.in',
         keys: ['પોસ્ટ ઓફિસ', 'pacs', 'સખી મંડળ', 'shg', 'oci', 'વિદેશી પાસપોર્ટ', 'બાલ આધાર', 'ચેકબોક્સ', 'pe.census.gov.in'],
         title: 'Q34–Q40 પ્રિસિઝન નિયમો & ચેકબોક્સ ટ્રેપ',
         ans: 'Q34: રસી લીધાનું સ્થળ (વર્તમાન રહેઠાણ નહીં). Q35: પોસ્ટ ઓફિસ બચત & સંયુક્ત ખાતું ગણાય; PPF, FD, SHG, PACS બાકાત. Q36: 10 અંક 6–9 થી શરૂ. Q37: 12 અંક 2–9 થી શરૂ (બાલ આધાર માન્ય). Q39: માત્ર 8-અક્ષર ભારતીય પાસપોર્ટ (વિદેશી/OCI બાકાત). Q40: 16+ માત્ર હા/ના. Q37/38 માં નંબર ન હોય તો ચેકબોક્સ ટિક ન કરવું! પાસવર્ડ પોર્ટલ: pe.census.gov.in.',
