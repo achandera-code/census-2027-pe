@@ -1,5 +1,5 @@
 /* ભારતની જનગણના 2027 — PE એપ : offline cache */
-const CACHE = 'janganana-2027-pe-v51';
+const CACHE = 'janganana-2027-pe-v52';
 const LOCAL = [
   './', './index.html', './app.css?v=25', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
